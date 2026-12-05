@@ -8,42 +8,42 @@
     "rating": "MA15+",
     "releaseDate": "2026-12-04",
     "window": [
-      "2026-12-05",
       "2026-12-06",
-      "2026-12-07"
+      "2026-12-07",
+      "2026-12-08"
     ],
-    "totalShows": 67,
-    "totalSeats": 11569,
-    "totalSold": 520,
-    "totalAvailable": 10731,
-    "totalGross": 12881.0,
+    "totalShows": 70,
+    "totalSeats": 12134,
+    "totalSold": 427,
+    "totalAvailable": 11378,
+    "totalGross": 10095.0,
     "days": {
-      "2026-12-05": {
-        "shows": 22,
-        "seats": 3784,
-        "sold": 264,
-        "available": 3414,
-        "gross": 6818.0,
-        "occupancy": 6.976744186046512
-      },
       "2026-12-06": {
         "shows": 21,
         "seats": 3782,
-        "sold": 136,
-        "available": 3547,
-        "gross": 3236.0,
-        "occupancy": 3.5959809624537287
+        "sold": 140,
+        "available": 3543,
+        "gross": 3334.0,
+        "occupancy": 3.7017451084082498
       },
       "2026-12-07": {
         "shows": 24,
         "seats": 4003,
-        "sold": 120,
-        "available": 3770,
-        "gross": 2827.0,
-        "occupancy": 2.9977516862353237
+        "sold": 122,
+        "available": 3768,
+        "gross": 2875.0,
+        "occupancy": 3.0477142143392455
+      },
+      "2026-12-08": {
+        "shows": 25,
+        "seats": 4349,
+        "sold": 165,
+        "available": 4067,
+        "gross": 3886.0,
+        "occupancy": 3.7939756265808233
       }
     },
-    "occupancy": 4.49477050739044
+    "occupancy": 3.5190374155266193
   },
   "21459": {
     "movieName": "Ramayana - Rise of a Legend (Hindi)",
@@ -54,42 +54,42 @@
     "rating": "M",
     "releaseDate": "2026-11-05",
     "window": [
-      "2026-12-05",
       "2026-12-06",
-      "2026-12-07"
+      "2026-12-07",
+      "2026-12-08"
     ],
-    "totalShows": 49,
-    "totalSeats": 7322,
-    "totalSold": 670,
-    "totalAvailable": 6479,
-    "totalGross": 21352.0,
+    "totalShows": 57,
+    "totalSeats": 8648,
+    "totalSold": 582,
+    "totalAvailable": 7860,
+    "totalGross": 17876.0,
     "days": {
-      "2026-12-05": {
-        "shows": 13,
-        "seats": 1829,
-        "sold": 354,
-        "available": 1434,
-        "gross": 11871.0,
-        "occupancy": 19.35483870967742
-      },
       "2026-12-06": {
         "shows": 18,
         "seats": 2788,
-        "sold": 223,
-        "available": 2494,
-        "gross": 7001.0,
-        "occupancy": 7.998565279770445
+        "sold": 261,
+        "available": 2456,
+        "gross": 8054.0,
+        "occupancy": 9.36154949784792
       },
       "2026-12-07": {
         "shows": 18,
         "seats": 2705,
-        "sold": 93,
-        "available": 2551,
-        "gross": 2480.0,
-        "occupancy": 3.4380776340110906
+        "sold": 94,
+        "available": 2550,
+        "gross": 2529.0,
+        "occupancy": 3.475046210720887
+      },
+      "2026-12-08": {
+        "shows": 21,
+        "seats": 3155,
+        "sold": 227,
+        "available": 2854,
+        "gross": 7293.0,
+        "occupancy": 7.194928684627576
       }
     },
-    "occupancy": 9.150505326413548
+    "occupancy": 6.729879740980574
   },
   "21690": {
     "movieName": "Eetha",
@@ -100,42 +100,42 @@
     "rating": "CTC",
     "releaseDate": "2026-12-04",
     "window": [
-      "2026-12-05",
       "2026-12-06",
-      "2026-12-07"
+      "2026-12-07",
+      "2026-12-08"
     ],
-    "totalShows": 50,
-    "totalSeats": 9116,
-    "totalSold": 430,
-    "totalAvailable": 8453,
-    "totalGross": 10404.0,
+    "totalShows": 53,
+    "totalSeats": 9655,
+    "totalSold": 421,
+    "totalAvailable": 8983,
+    "totalGross": 10032.0,
     "days": {
-      "2026-12-05": {
-        "shows": 17,
-        "seats": 3052,
-        "sold": 195,
-        "available": 2778,
-        "gross": 4822.0,
-        "occupancy": 6.389252948885976
-      },
       "2026-12-06": {
         "shows": 15,
         "seats": 2905,
-        "sold": 134,
-        "available": 2701,
-        "gross": 3212.0,
-        "occupancy": 4.612736660929432
+        "sold": 152,
+        "available": 2683,
+        "gross": 3663.0,
+        "occupancy": 5.232358003442341
       },
       "2026-12-07": {
         "shows": 18,
         "seats": 3159,
-        "sold": 101,
-        "available": 2974,
-        "gross": 2370.0,
-        "occupancy": 3.1972143083254196
+        "sold": 103,
+        "available": 2972,
+        "gross": 2422.0,
+        "occupancy": 3.2605254827477053
+      },
+      "2026-12-08": {
+        "shows": 20,
+        "seats": 3591,
+        "sold": 166,
+        "available": 3328,
+        "gross": 3947.0,
+        "occupancy": 4.622667780562518
       }
     },
-    "occupancy": 4.716981132075472
+    "occupancy": 4.360435007767996
   },
   "21751": {
     "movieName": "Mayan Chapter 1 - Beyond the Shadows",
@@ -146,42 +146,42 @@
     "rating": "MA15+",
     "releaseDate": "2026-12-03",
     "window": [
-      "2026-12-05",
       "2026-12-06",
-      "2026-12-07"
+      "2026-12-07",
+      "2026-12-08"
     ],
     "totalShows": 31,
-    "totalSeats": 6294,
-    "totalSold": 634,
-    "totalAvailable": 5492,
-    "totalGross": 16551.0,
+    "totalSeats": 6094,
+    "totalSold": 320,
+    "totalAvailable": 5614,
+    "totalGross": 8002.0,
     "days": {
-      "2026-12-05": {
-        "shows": 11,
-        "seats": 2328,
-        "sold": 483,
-        "available": 1781,
-        "gross": 12792.0,
-        "occupancy": 20.747422680412374
-      },
       "2026-12-06": {
         "shows": 9,
         "seats": 2078,
-        "sold": 81,
-        "available": 1944,
-        "gross": 2075.0,
-        "occupancy": 3.897978825794033
+        "sold": 130,
+        "available": 1895,
+        "gross": 3331.0,
+        "occupancy": 6.256015399422522
       },
       "2026-12-07": {
         "shows": 11,
         "seats": 1888,
-        "sold": 70,
-        "available": 1767,
-        "gross": 1684.0,
-        "occupancy": 3.7076271186440675
+        "sold": 81,
+        "available": 1756,
+        "gross": 1948.0,
+        "occupancy": 4.290254237288135
+      },
+      "2026-12-08": {
+        "shows": 11,
+        "seats": 2128,
+        "sold": 109,
+        "available": 1963,
+        "gross": 2723.0,
+        "occupancy": 5.12218045112782
       }
     },
-    "occupancy": 10.073085478233237
+    "occupancy": 5.2510666229077785
   },
   "21384": {
     "movieName": "Train",
@@ -192,31 +192,23 @@
     "rating": "CTC",
     "releaseDate": "2026-12-04",
     "window": [
-      "2026-12-05",
       "2026-12-06",
-      "2026-12-07"
+      "2026-12-07",
+      "2026-12-08"
     ],
-    "totalShows": 21,
-    "totalSeats": 2665,
+    "totalShows": 24,
+    "totalSeats": 2970,
     "totalSold": 176,
-    "totalAvailable": 2399,
-    "totalGross": 4112.0,
+    "totalAvailable": 2691,
+    "totalGross": 4104.0,
     "days": {
-      "2026-12-05": {
-        "shows": 6,
-        "seats": 794,
-        "sold": 73,
-        "available": 695,
-        "gross": 1732.0,
-        "occupancy": 9.193954659949624
-      },
       "2026-12-06": {
         "shows": 7,
         "seats": 954,
-        "sold": 57,
-        "available": 864,
-        "gross": 1337.0,
-        "occupancy": 5.9748427672955975
+        "sold": 64,
+        "available": 857,
+        "gross": 1519.0,
+        "occupancy": 6.708595387840671
       },
       "2026-12-07": {
         "shows": 8,
@@ -225,9 +217,17 @@
         "available": 840,
         "gross": 1043.0,
         "occupancy": 5.0163576881134135
+      },
+      "2026-12-08": {
+        "shows": 9,
+        "seats": 1099,
+        "sold": 66,
+        "available": 994,
+        "gross": 1542.0,
+        "occupancy": 6.005459508644222
       }
     },
-    "occupancy": 6.6041275797373356
+    "occupancy": 5.9259259259259265
   },
   "21752": {
     "movieName": "Vrushakarma",
@@ -238,31 +238,23 @@
     "rating": "MA15+",
     "releaseDate": "2026-12-04",
     "window": [
-      "2026-12-05",
       "2026-12-06",
-      "2026-12-07"
+      "2026-12-07",
+      "2026-12-08"
     ],
-    "totalShows": 17,
-    "totalSeats": 2857,
-    "totalSold": 295,
-    "totalAvailable": 2469,
-    "totalGross": 7657.0,
+    "totalShows": 21,
+    "totalSeats": 3223,
+    "totalSold": 160,
+    "totalAvailable": 2955,
+    "totalGross": 4098.0,
     "days": {
-      "2026-12-05": {
-        "shows": 4,
-        "seats": 887,
-        "sold": 191,
-        "available": 671,
-        "gross": 4936.0,
-        "occupancy": 21.53325817361894
-      },
       "2026-12-06": {
         "shows": 8,
         "seats": 1156,
-        "sold": 72,
-        "available": 1046,
-        "gross": 1953.0,
-        "occupancy": 6.228373702422145
+        "sold": 81,
+        "available": 1037,
+        "gross": 2177.0,
+        "occupancy": 7.006920415224914
       },
       "2026-12-07": {
         "shows": 5,
@@ -271,9 +263,17 @@
         "available": 752,
         "gross": 768.0,
         "occupancy": 3.9312039312039313
+      },
+      "2026-12-08": {
+        "shows": 8,
+        "seats": 1253,
+        "sold": 47,
+        "available": 1166,
+        "gross": 1153.0,
+        "occupancy": 3.750997605746209
       }
     },
-    "occupancy": 10.325516275813792
+    "occupancy": 4.964318957493019
   },
   "21757": {
     "movieName": "Alias Rukmini",
@@ -284,31 +284,23 @@
     "rating": "M",
     "releaseDate": "2026-12-04",
     "window": [
-      "2026-12-05",
       "2026-12-06",
-      "2026-12-07"
+      "2026-12-07",
+      "2026-12-08"
     ],
     "totalShows": 17,
     "totalSeats": 2621,
-    "totalSold": 113,
-    "totalAvailable": 2424,
-    "totalGross": 2899.0,
+    "totalSold": 67,
+    "totalAvailable": 2470,
+    "totalGross": 1694.0,
     "days": {
-      "2026-12-05": {
-        "shows": 6,
-        "seats": 941,
-        "sold": 72,
-        "available": 839,
-        "gross": 1861.0,
-        "occupancy": 7.65143464399575
-      },
       "2026-12-06": {
         "shows": 6,
         "seats": 941,
-        "sold": 22,
-        "available": 889,
-        "gross": 558.0,
-        "occupancy": 2.3379383634431457
+        "sold": 26,
+        "available": 885,
+        "gross": 658.0,
+        "occupancy": 2.763018065887354
       },
       "2026-12-07": {
         "shows": 5,
@@ -317,9 +309,17 @@
         "available": 696,
         "gross": 480.0,
         "occupancy": 2.571041948579161
+      },
+      "2026-12-08": {
+        "shows": 6,
+        "seats": 941,
+        "sold": 22,
+        "available": 889,
+        "gross": 556.0,
+        "occupancy": 2.3379383634431457
       }
     },
-    "occupancy": 4.311331552842427
+    "occupancy": 2.556276230446395
   },
   "21643": {
     "movieName": "Hail Mary",
@@ -330,16 +330,24 @@
     "rating": "MA15+",
     "releaseDate": "2026-11-26",
     "window": [
-      "2026-12-05",
       "2026-12-06",
-      "2026-12-07"
+      "2026-12-07",
+      "2026-12-08"
     ],
-    "totalShows": 9,
-    "totalSeats": 1040,
-    "totalSold": 93,
-    "totalAvailable": 906,
-    "totalGross": 2258.0,
+    "totalShows": 11,
+    "totalSeats": 1272,
+    "totalSold": 76,
+    "totalAvailable": 1145,
+    "totalGross": 1830.0,
     "days": {
+      "2026-12-07": {
+        "shows": 3,
+        "seats": 362,
+        "sold": 23,
+        "available": 326,
+        "gross": 552.0,
+        "occupancy": 6.353591160220995
+      },
       "2026-12-06": {
         "shows": 4,
         "seats": 455,
@@ -348,24 +356,16 @@
         "gross": 654.0,
         "occupancy": 5.934065934065933
       },
-      "2026-12-05": {
-        "shows": 2,
-        "seats": 223,
-        "sold": 43,
-        "available": 171,
-        "gross": 1052.0,
-        "occupancy": 19.282511210762333
-      },
-      "2026-12-07": {
-        "shows": 3,
-        "seats": 362,
-        "sold": 23,
-        "available": 326,
-        "gross": 552.0,
-        "occupancy": 6.353591160220995
+      "2026-12-08": {
+        "shows": 4,
+        "seats": 455,
+        "sold": 26,
+        "available": 410,
+        "gross": 624.0,
+        "occupancy": 5.714285714285714
       }
     },
-    "occupancy": 8.942307692307692
+    "occupancy": 5.9748427672955975
   },
   "21548": {
     "movieName": "Yeh Prem Mol Liya",
@@ -376,31 +376,23 @@
     "rating": "PG",
     "releaseDate": "2026-11-27",
     "window": [
-      "2026-12-05",
       "2026-12-06",
-      "2026-12-07"
+      "2026-12-07",
+      "2026-12-08"
     ],
     "totalShows": 6,
     "totalSeats": 589,
-    "totalSold": 57,
-    "totalAvailable": 509,
-    "totalGross": 1498.0,
+    "totalSold": 26,
+    "totalAvailable": 536,
+    "totalGross": 682.0,
     "days": {
-      "2026-12-05": {
-        "shows": 2,
-        "seats": 196,
-        "sold": 46,
-        "available": 145,
-        "gross": 1212.0,
-        "occupancy": 23.46938775510204
-      },
       "2026-12-06": {
         "shows": 2,
         "seats": 197,
-        "sold": 10,
-        "available": 178,
-        "gross": 260.0,
-        "occupancy": 5.0761421319796955
+        "sold": 13,
+        "available": 175,
+        "gross": 344.0,
+        "occupancy": 6.598984771573605
       },
       "2026-12-07": {
         "shows": 2,
@@ -409,47 +401,17 @@
         "available": 186,
         "gross": 26.0,
         "occupancy": 0.5102040816326531
-      }
-    },
-    "occupancy": 9.67741935483871
-  },
-  "21648": {
-    "movieName": "Ramayana - Rise of a Legend (Tamil)",
-    "slug": "ramayana-rise-of-a-legend-tamil",
-    "languages": [
-      "tamil"
-    ],
-    "rating": "M",
-    "releaseDate": "2026-11-05",
-    "window": [
-      "2026-12-05",
-      "2026-12-06",
-      "2026-12-07"
-    ],
-    "totalShows": 2,
-    "totalSeats": 336,
-    "totalSold": 41,
-    "totalAvailable": 288,
-    "totalGross": 1061.0,
-    "days": {
-      "2026-12-07": {
-        "shows": 1,
-        "seats": 178,
-        "sold": 5,
-        "available": 169,
-        "gross": 125.0,
-        "occupancy": 2.8089887640449436
       },
-      "2026-12-05": {
-        "shows": 1,
-        "seats": 158,
-        "sold": 36,
-        "available": 119,
-        "gross": 936.0,
-        "occupancy": 22.78481012658228
+      "2026-12-08": {
+        "shows": 2,
+        "seats": 196,
+        "sold": 12,
+        "available": 175,
+        "gross": 312.0,
+        "occupancy": 6.122448979591836
       }
     },
-    "occupancy": 12.202380952380953
+    "occupancy": 4.4142614601018675
   },
   "21447": {
     "movieName": "King (Hindi)",
@@ -466,9 +428,9 @@
     ],
     "totalShows": 27,
     "totalSeats": 7205,
-    "totalSold": 214,
-    "totalAvailable": 6817,
-    "totalGross": 5924.0,
+    "totalSold": 217,
+    "totalAvailable": 6814,
+    "totalGross": 6020.0,
     "days": {
       "2026-12-24": {
         "shows": 8,
@@ -489,42 +451,50 @@
       "2026-12-26": {
         "shows": 17,
         "seats": 4361,
-        "sold": 116,
-        "available": 4130,
-        "gross": 3334.0,
-        "occupancy": 2.6599403806466406
+        "sold": 119,
+        "available": 4127,
+        "gross": 3430.0,
+        "occupancy": 2.7287319422150884
       }
     },
-    "occupancy": 2.9701596113809856
+    "occupancy": 3.011797362942401
   },
-  "21712": {
-    "movieName": "Cosmic Samson",
-    "slug": "cosmic-samson",
+  "21648": {
+    "movieName": "Ramayana - Rise of a Legend (Tamil)",
+    "slug": "ramayana-rise-of-a-legend-tamil",
     "languages": [
-      "malayalam"
+      "tamil"
     ],
     "rating": "M",
-    "releaseDate": "2026-11-27",
+    "releaseDate": "2026-11-05",
     "window": [
-      "2026-12-05",
       "2026-12-06",
-      "2026-12-07"
+      "2026-12-07",
+      "2026-12-08"
     ],
-    "totalShows": 1,
-    "totalSeats": 104,
-    "totalSold": 8,
-    "totalAvailable": 93,
-    "totalGross": 224.0,
+    "totalShows": 2,
+    "totalSeats": 356,
+    "totalSold": 14,
+    "totalAvailable": 334,
+    "totalGross": 350.0,
     "days": {
-      "2026-12-05": {
+      "2026-12-07": {
         "shows": 1,
-        "seats": 104,
-        "sold": 8,
-        "available": 93,
-        "gross": 224.0,
-        "occupancy": 7.6923076923076925
+        "seats": 178,
+        "sold": 5,
+        "available": 169,
+        "gross": 125.0,
+        "occupancy": 2.8089887640449436
+      },
+      "2026-12-08": {
+        "shows": 1,
+        "seats": 178,
+        "sold": 9,
+        "available": 165,
+        "gross": 225.0,
+        "occupancy": 5.056179775280898
       }
     },
-    "occupancy": 7.6923076923076925
+    "occupancy": 3.932584269662921
   }
 }
