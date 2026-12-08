@@ -2,21 +2,39 @@
   "HO00011554": {
     "movieName": "Eetha (Hindi, Eng Sub)",
     "slug": "eetha-hindi-eng-sub",
-    "totalShows": 103,
-    "totalSeats": 9615,
-    "totalSold": 617,
+    "totalShows": 92,
+    "totalSeats": 8509,
+    "totalSold": 545,
     "days": {
-      "2026-12-07": {
-        "shows": 11,
-        "seats": 1106,
-        "sold": 273,
-        "occupancy": 24.68354430379747
-      },
       "2026-12-12": {
         "shows": 11,
         "seats": 976,
-        "sold": 6,
-        "occupancy": 0.6147540983606558
+        "sold": 16,
+        "occupancy": 1.639344262295082
+      },
+      "2026-12-15": {
+        "shows": 9,
+        "seats": 802,
+        "sold": 2,
+        "occupancy": 0.24937655860349126
+      },
+      "2026-12-10": {
+        "shows": 11,
+        "seats": 976,
+        "sold": 4,
+        "occupancy": 0.4098360655737705
+      },
+      "2026-12-08": {
+        "shows": 14,
+        "seats": 1375,
+        "sold": 470,
+        "occupancy": 34.18181818181818
+      },
+      "2026-12-09": {
+        "shows": 14,
+        "seats": 1436,
+        "sold": 39,
+        "occupancy": 2.715877437325905
       },
       "2026-12-14": {
         "shows": 11,
@@ -24,69 +42,39 @@
         "sold": 2,
         "occupancy": 0.20325203252032523
       },
-      "2026-12-08": {
-        "shows": 14,
-        "seats": 1375,
-        "sold": 299,
-        "occupancy": 21.745454545454546
-      },
-      "2026-12-11": {
-        "shows": 11,
-        "seats": 984,
-        "sold": 8,
-        "occupancy": 0.8130081300813009
-      },
       "2026-12-13": {
         "shows": 11,
         "seats": 976,
         "sold": 0,
         "occupancy": 0.0
       },
-      "2026-12-09": {
-        "shows": 14,
-        "seats": 1436,
-        "sold": 25,
-        "occupancy": 1.7409470752089138
-      },
-      "2026-12-10": {
+      "2026-12-11": {
         "shows": 11,
-        "seats": 976,
-        "sold": 2,
-        "occupancy": 0.20491803278688525
-      },
-      "2026-12-15": {
-        "shows": 9,
-        "seats": 802,
-        "sold": 2,
-        "occupancy": 0.24937655860349126
+        "seats": 984,
+        "sold": 12,
+        "occupancy": 1.2195121951219512
       }
     },
-    "occupancy": 6.41705668226729
+    "occupancy": 6.40498295921965
   },
   "HO00011651": {
     "movieName": "Hail Mary (Malayalam, Eng sub)",
     "slug": "hail-mary-malayalam-eng-sub",
-    "totalShows": 18,
-    "totalSeats": 1138,
-    "totalSold": 22,
+    "totalShows": 17,
+    "totalSeats": 1062,
+    "totalSold": 24,
     "days": {
       "2026-12-08": {
         "shows": 2,
         "seats": 137,
-        "sold": 15,
-        "occupancy": 10.948905109489052
+        "sold": 22,
+        "occupancy": 16.05839416058394
       },
       "2026-12-09": {
         "shows": 2,
         "seats": 114,
-        "sold": 0,
-        "occupancy": 0.0
-      },
-      "2026-12-07": {
-        "shows": 1,
-        "seats": 76,
-        "sold": 7,
-        "occupancy": 9.210526315789473
+        "sold": 2,
+        "occupancy": 1.7543859649122806
       },
       "2026-12-10": {
         "shows": 2,
@@ -125,7 +113,7 @@
         "occupancy": 0.0
       }
     },
-    "occupancy": 1.9332161687170473
+    "occupancy": 2.2598870056497176
   },
   "HO00011757": {
     "movieName": "Idupu Kayitham (Telugu, Eng Sub)",
@@ -134,11 +122,11 @@
     "totalSeats": 1468,
     "totalSold": 7,
     "days": {
-      "2026-12-11": {
+      "2026-12-14": {
         "shows": 3,
         "seats": 367,
-        "sold": 7,
-        "occupancy": 1.9073569482288828
+        "sold": 0,
+        "occupancy": 0.0
       },
       "2026-12-12": {
         "shows": 3,
@@ -146,11 +134,11 @@
         "sold": 0,
         "occupancy": 0.0
       },
-      "2026-12-14": {
+      "2026-12-11": {
         "shows": 3,
         "seats": 367,
-        "sold": 0,
-        "occupancy": 0.0
+        "sold": 7,
+        "occupancy": 1.9073569482288828
       },
       "2026-12-13": {
         "shows": 3,
@@ -164,85 +152,67 @@
   "HO00011253": {
     "movieName": "King (Hindi, Eng Sub)",
     "slug": "king-hindi",
-    "totalShows": 317,
-    "totalSeats": 39107,
-    "totalSold": 1414,
+    "totalShows": 323,
+    "totalSeats": 39529,
+    "totalSold": 1505,
     "days": {
-      "2026-12-27": {
-        "shows": 47,
-        "seats": 5794,
-        "sold": 54,
-        "occupancy": 0.9319986192613048
-      },
       "2026-12-24": {
         "shows": 42,
         "seats": 5337,
-        "sold": 802,
-        "occupancy": 15.027168821435263
+        "sold": 858,
+        "occupancy": 16.076447442383362
       },
-      "2026-12-30": {
-        "shows": 46,
-        "seats": 5714,
-        "sold": 13,
-        "occupancy": 0.22751137556877846
-      },
-      "2026-12-29": {
-        "shows": 45,
-        "seats": 5559,
-        "sold": 86,
-        "occupancy": 1.5470408346824969
-      },
-      "2026-12-26": {
-        "shows": 47,
-        "seats": 5794,
-        "sold": 194,
-        "occupancy": 3.3482913358646877
-      },
-      "2026-12-28": {
-        "shows": 47,
-        "seats": 5794,
-        "sold": 17,
-        "occupancy": 0.2934069727304108
+      "2026-12-27": {
+        "shows": 48,
+        "seats": 5857,
+        "sold": 71,
+        "occupancy": 1.2122246884070342
       },
       "2026-12-25": {
-        "shows": 43,
-        "seats": 5115,
-        "sold": 248,
-        "occupancy": 4.848484848484849
+        "shows": 44,
+        "seats": 5222,
+        "sold": 258,
+        "occupancy": 4.940635771734968
+      },
+      "2026-12-26": {
+        "shows": 48,
+        "seats": 5857,
+        "sold": 196,
+        "occupancy": 3.3464230834898414
+      },
+      "2026-12-29": {
+        "shows": 46,
+        "seats": 5622,
+        "sold": 91,
+        "occupancy": 1.6186410530060475
+      },
+      "2026-12-28": {
+        "shows": 48,
+        "seats": 5857,
+        "sold": 17,
+        "occupancy": 0.29025098173126174
+      },
+      "2026-12-30": {
+        "shows": 47,
+        "seats": 5777,
+        "sold": 14,
+        "occupancy": 0.24234031504240958
       }
     },
-    "occupancy": 3.6157209706702123
+    "occupancy": 3.8073313263679833
   },
   "HO00011726": {
     "movieName": "Maatrubhumi: May War Rest in Peace (Hindi, Eng Sub)",
     "slug": "maatrubhumi-may-war-rest-in-peace-hindi-eng-sub",
-    "totalShows": 119,
-    "totalSeats": 12705,
-    "totalSold": 331,
+    "totalShows": 100,
+    "totalSeats": 10552,
+    "totalSold": 161,
     "days": {
-      "2026-12-07": {
-        "shows": 20,
-        "seats": 2223,
-        "sold": 212,
-        "occupancy": 9.536662168241115
-      },
-      "2026-12-08": {
-        "shows": 19,
-        "seats": 2214,
-        "sold": 115,
-        "occupancy": 5.194218608852755
-      },
       "2026-12-09": {
         "shows": 19,
         "seats": 2000,
-        "sold": 2,
-        "occupancy": 0.1
-      },
-      "2026-12-10": {
-        "shows": 11,
-        "seats": 1191,
-        "sold": 0,
-        "occupancy": 0.0
+        "sold": 4,
+        "occupancy": 0.2
       },
       "2026-12-11": {
         "shows": 9,
@@ -250,9 +220,21 @@
         "sold": 2,
         "occupancy": 0.22624434389140274
       },
+      "2026-12-10": {
+        "shows": 11,
+        "seats": 1191,
+        "sold": 0,
+        "occupancy": 0.0
+      },
+      "2026-12-08": {
+        "shows": 19,
+        "seats": 2214,
+        "sold": 155,
+        "occupancy": 7.000903342366757
+      },
       "2026-12-12": {
-        "shows": 8,
-        "seats": 814,
+        "shows": 9,
+        "seats": 884,
         "sold": 0,
         "occupancy": 0.0
       },
@@ -262,15 +244,15 @@
         "sold": 0,
         "occupancy": 0.0
       },
-      "2026-12-13": {
-        "shows": 9,
-        "seats": 884,
-        "sold": 0,
-        "occupancy": 0.0
-      },
       "2026-12-15": {
         "shows": 11,
         "seats": 1137,
+        "sold": 0,
+        "occupancy": 0.0
+      },
+      "2026-12-13": {
+        "shows": 9,
+        "seats": 884,
         "sold": 0,
         "occupancy": 0.0
       },
@@ -281,66 +263,48 @@
         "occupancy": 0.0
       }
     },
-    "occupancy": 2.6052735143644234
+    "occupancy": 1.5257771038665655
   },
   "HO00011702": {
     "movieName": "MAYAN (Malayalam, Eng Sub)",
     "slug": "mayan-malayalam-eng-sub",
-    "totalShows": 54,
-    "totalSeats": 5031,
-    "totalSold": 434,
+    "totalShows": 51,
+    "totalSeats": 4782,
+    "totalSold": 297,
     "days": {
-      "2026-12-07": {
-        "shows": 5,
-        "seats": 362,
-        "sold": 203,
-        "occupancy": 56.07734806629834
-      },
-      "2026-12-09": {
-        "shows": 5,
-        "seats": 371,
-        "sold": 38,
-        "occupancy": 10.242587601078167
-      },
-      "2026-12-08": {
-        "shows": 5,
-        "seats": 435,
-        "sold": 169,
-        "occupancy": 38.85057471264368
-      },
-      "2026-12-11": {
-        "shows": 6,
-        "seats": 599,
-        "sold": 10,
-        "occupancy": 1.669449081803005
-      },
       "2026-12-10": {
         "shows": 6,
         "seats": 610,
-        "sold": 12,
-        "occupancy": 1.9672131147540985
+        "sold": 19,
+        "occupancy": 3.114754098360656
+      },
+      "2026-12-09": {
+        "shows": 6,
+        "seats": 431,
+        "sold": 40,
+        "occupancy": 9.280742459396752
+      },
+      "2026-12-08": {
+        "shows": 6,
+        "seats": 488,
+        "sold": 220,
+        "occupancy": 45.08196721311475
       },
       "2026-12-12": {
         "shows": 7,
         "seats": 645,
-        "sold": 2,
-        "occupancy": 0.31007751937984496
+        "sold": 4,
+        "occupancy": 0.6201550387596899
+      },
+      "2026-12-11": {
+        "shows": 6,
+        "seats": 599,
+        "sold": 12,
+        "occupancy": 2.003338898163606
       },
       "2026-12-13": {
         "shows": 8,
         "seats": 721,
-        "sold": 0,
-        "occupancy": 0.0
-      },
-      "2026-12-15": {
-        "shows": 5,
-        "seats": 538,
-        "sold": 0,
-        "occupancy": 0.0
-      },
-      "2026-12-16": {
-        "shows": 1,
-        "seats": 140,
         "sold": 0,
         "occupancy": 0.0
       },
@@ -349,22 +313,34 @@
         "seats": 610,
         "sold": 0,
         "occupancy": 0.0
+      },
+      "2026-12-15": {
+        "shows": 5,
+        "seats": 538,
+        "sold": 2,
+        "occupancy": 0.37174721189591076
+      },
+      "2026-12-16": {
+        "shows": 1,
+        "seats": 140,
+        "sold": 0,
+        "occupancy": 0.0
       }
     },
-    "occupancy": 8.62651560325979
+    "occupancy": 6.210790464240904
   },
   "HO00011698": {
     "movieName": "Vrushakarma (Telugu, Eng Sub)",
     "slug": "vrushakarma-telugu-eng-sub",
-    "totalShows": 80,
-    "totalSeats": 8987,
-    "totalSold": 392,
+    "totalShows": 70,
+    "totalSeats": 7790,
+    "totalSold": 173,
     "days": {
       "2026-12-08": {
         "shows": 14,
         "seats": 1539,
-        "sold": 108,
-        "occupancy": 7.017543859649122
+        "sold": 164,
+        "occupancy": 10.656270305393111
       },
       "2026-12-10": {
         "shows": 7,
@@ -378,23 +354,11 @@
         "sold": 3,
         "occupancy": 0.20632737276478677
       },
-      "2026-12-07": {
-        "shows": 11,
-        "seats": 1254,
-        "sold": 277,
-        "occupancy": 22.08931419457735
-      },
       "2026-12-12": {
         "shows": 7,
         "seats": 812,
         "sold": 4,
         "occupancy": 0.49261083743842365
-      },
-      "2026-12-11": {
-        "shows": 7,
-        "seats": 812,
-        "sold": 0,
-        "occupancy": 0.0
       },
       "2026-12-13": {
         "shows": 7,
@@ -408,9 +372,15 @@
         "sold": 0,
         "occupancy": 0.0
       },
+      "2026-12-11": {
+        "shows": 7,
+        "seats": 812,
+        "sold": 2,
+        "occupancy": 0.24630541871921183
+      },
       "2026-12-15": {
-        "shows": 6,
-        "seats": 536,
+        "shows": 7,
+        "seats": 593,
         "sold": 0,
         "occupancy": 0.0
       },
@@ -421,54 +391,48 @@
         "occupancy": 0.0
       }
     },
-    "occupancy": 4.361856014242795
+    "occupancy": 2.220795892169448
   },
   "HO00011614": {
     "movieName": "Yeh Prem Mol Liya (Hindi, Eng Sub)",
     "slug": "yeh-prem-mol-liya-hindi-eng-sub",
-    "totalShows": 74,
-    "totalSeats": 7085,
-    "totalSold": 147,
+    "totalShows": 61,
+    "totalSeats": 6088,
+    "totalSold": 124,
     "days": {
-      "2026-12-07": {
-        "shows": 8,
-        "seats": 727,
-        "sold": 63,
-        "occupancy": 8.665749656121045
-      },
       "2026-12-08": {
         "shows": 12,
         "seats": 1190,
-        "sold": 54,
-        "occupancy": 4.53781512605042
+        "sold": 86,
+        "occupancy": 7.226890756302522
       },
       "2026-12-09": {
         "shows": 12,
         "seats": 1196,
-        "sold": 22,
-        "occupancy": 1.839464882943144
-      },
-      "2026-12-10": {
-        "shows": 7,
-        "seats": 646,
-        "sold": 2,
-        "occupancy": 0.30959752321981426
+        "sold": 28,
+        "occupancy": 2.341137123745819
       },
       "2026-12-11": {
-        "shows": 7,
-        "seats": 620,
+        "shows": 6,
+        "seats": 566,
         "sold": 2,
-        "occupancy": 0.3225806451612903
+        "occupancy": 0.35335689045936397
       },
-      "2026-12-12": {
-        "shows": 7,
-        "seats": 696,
-        "sold": 4,
-        "occupancy": 0.5747126436781609
+      "2026-12-10": {
+        "shows": 6,
+        "seats": 592,
+        "sold": 2,
+        "occupancy": 0.33783783783783783
       },
       "2026-12-13": {
-        "shows": 7,
-        "seats": 696,
+        "shows": 6,
+        "seats": 642,
+        "sold": 2,
+        "occupancy": 0.3115264797507788
+      },
+      "2026-12-14": {
+        "shows": 6,
+        "seats": 566,
         "sold": 0,
         "occupancy": 0.0
       },
@@ -478,11 +442,11 @@
         "sold": 0,
         "occupancy": 0.0
       },
-      "2026-12-14": {
-        "shows": 7,
-        "seats": 620,
-        "sold": 0,
-        "occupancy": 0.0
+      "2026-12-12": {
+        "shows": 6,
+        "seats": 642,
+        "sold": 4,
+        "occupancy": 0.6230529595015576
       },
       "2026-12-16": {
         "shows": 1,
@@ -491,6 +455,6 @@
         "occupancy": 0.0
       }
     },
-    "occupancy": 2.0748059280169375
+    "occupancy": 2.036793692509855
   }
 }
