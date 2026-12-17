@@ -4,7 +4,20 @@ on:
   schedule:
     # Runs every 6 hours UTC
     - cron: "0 */6 * * *"
-  workflow_dispatch: {}   # manual trigger button only, no options
+  workflow_dispatch:
+    inputs:
+      date:
+        description: "Override target date (YYYY-MM-DD). Leave empty to use TARGET_DATE_OVERRIDE env."
+        required: false
+        default: ""
+
+env:
+  # ─────────────────────────────────────────────────────────────────────
+  # CUSTOM TARGET DATE (YYYY-MM-DD)
+  # Default when neither manual input nor override is set.
+  # Set to "" (empty) to fall back to today's UTC date (realtime mode).
+  # ─────────────────────────────────────────────────────────────────────
+  TARGET_DATE_OVERRIDE: "2026-12-24"
 
 permissions:
   contents: write
@@ -30,8 +43,13 @@ jobs:
           python -m patchright install chromium
 
       - name: Run ODEON UK live box-office tracker (realtime, Indian, 3 passes, merge-preserve)
+        env:
+          INPUT_DATE: ${{ github.event.inputs.date }}
         run: |
-          TARGET_DATE="$(date -u +%Y-%m-%d)"
+          # Precedence: manual input > TARGET_DATE_OVERRIDE env > today UTC
+          TARGET_DATE="${INPUT_DATE:-${TARGET_DATE_OVERRIDE:-$(date -u +%Y-%m-%d)}}"
+          echo "Tracking date: $TARGET_DATE"
+          echo "  (INPUT_DATE='${INPUT_DATE}', TARGET_DATE_OVERRIDE='${TARGET_DATE_OVERRIDE}')"
           python main.py \
             --date "$TARGET_DATE" \
             --scope indian \
