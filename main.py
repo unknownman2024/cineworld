@@ -299,7 +299,7 @@ def clear_caches(target: str = "all") -> None:
             ODEON_UK_SEAT_PROXIES_DISK_CACHE,
             Path("/tmp/odeon_uk_seat_proxies.json"),
             ODEON_UK_CIDR_DISK_CACHE,
-            Path("/tmp/odeon_uk_ocapi_jwt.json"),
+            ODEON_UK_JWT_DISK_CACHE,
         ):
             try:
                 p.unlink(missing_ok=True)
@@ -528,6 +528,13 @@ def _ensure_patchright_chrome_path() -> Optional[str]:
     return fallback if os.path.exists(fallback) else None
 
 
+# ---------------------------------------------------------------------------
+# TURNSTILE JWT HARVESTER (v2 — showtimes pages + response/cookie capture)
+# ---------------------------------------------------------------------------
+
+ODEON_UK_PROFILE_DIR = "/tmp/odeon_uk_py_prof"
+
+
 def _harvest_odeon_uk_jwt_with_browser(proxy_url: Optional[str]) -> Optional[str]:
     sync_pw = None
     try:
@@ -538,6 +545,7 @@ def _harvest_odeon_uk_jwt_with_browser(proxy_url: Optional[str]) -> Optional[str
             from playwright.sync_api import sync_playwright as _pw_sync  # type: ignore
             sync_pw = _pw_sync
         except ImportError:
+            _log("error", "system", "  No Playwright/Patchright available")
             return None
 
     srv: Optional[_ThreadedHTTPServer] = None
@@ -546,11 +554,14 @@ def _harvest_odeon_uk_jwt_with_browser(proxy_url: Optional[str]) -> Optional[str
         try:
             srv, lport = _start_connect_forwarder(proxy_url)
             proxy_cfg = {"server": f"http://127.0.0.1:{lport}"}
-        except Exception:
+            _log("info", "system", f"  Local CONNECT forwarder ready on port {lport}")
+        except Exception as exc:
+            _log("warn", "system", f"  Forwarder start failed: {type(exc).__name__}")
             srv = None
             proxy_cfg = None
 
-    prof_dir = f"/tmp/odeon_uk_py_prof_{int(time.time() * 1000)}_{os.getpid()}"
+    # Stable path — actions/cache persists Turnstile clearance across runs
+    prof_dir = ODEON_UK_PROFILE_DIR
     os.makedirs(prof_dir, exist_ok=True)
     exec_path = _ensure_patchright_chrome_path()
     captured: dict[str, Optional[str]] = {"token": None}
@@ -562,14 +573,39 @@ def _harvest_odeon_uk_jwt_with_browser(proxy_url: Optional[str]) -> Optional[str
         if not re.match(r"^eyJ[A-Za-z0-9_-]{30,}\.[A-Za-z0-9_-]{20,}\.[A-Za-z0-9_-]{20,}$", clean):
             return
         exp = _decode_odeon_uk_jwt_exp(clean)
-        if exp and (exp - time.time()) > 1800:
+        if exp and (exp - time.time()) > 600:
             captured["token"] = clean
+            _log("ok", "system", f"  JWT captured ({(exp - time.time()) / 60:.0f}m valid)")
+
+    def capture_request(req) -> None:
+        try:
+            auth = req.headers.get("authorization")
+            if auth:
+                consider_tok(auth)
+        except Exception:
+            pass
+
+    def capture_response(resp) -> None:
+        try:
+            if resp.status >= 500:
+                return
+            cl = resp.headers.get("content-length")
+            if cl and cl.isdigit() and int(cl) > 5_000_000:
+                return
+            body = resp.text()
+            if "eyJ" in body:
+                for tok in re.findall(r"eyJ[A-Za-z0-9_-]{30,}\.[A-Za-z0-9_-]{20,}\.[A-Za-z0-9_-]{20,}", body):
+                    consider_tok(tok)
+        except Exception:
+            pass
+
+    overall_deadline = time.time() + 150.0
 
     try:
         with sync_pw() as p:
             launch_kwargs: dict[str, Any] = {
-                "headless": False,
-                "args": ["--headless=new", "--no-sandbox", f"--user-agent={ODEON_UK_UA}"],
+                "headless": False,  # xvfb-run provides display on CI
+                "args": ["--no-sandbox", f"--user-agent={ODEON_UK_UA}"],
                 "locale": "en-GB",
                 "timezone_id": "Europe/London",
                 "viewport": {"width": 1366, "height": 768},
@@ -579,69 +615,118 @@ def _harvest_odeon_uk_jwt_with_browser(proxy_url: Optional[str]) -> Optional[str
             if proxy_cfg:
                 launch_kwargs["proxy"] = proxy_cfg
 
+            _log("info", "system", "  Launching Chromium...")
             ctx = p.chromium.launch_persistent_context(prof_dir, **launch_kwargs)
+            _log("ok", "system", "  Chromium launched")
             try:
                 page = ctx.pages[0] if ctx.pages else ctx.new_page()
-                page.on("request", lambda req: consider_tok(req.headers.get("authorization")))
-                page.goto("https://www.odeon.co.uk/", wait_until="domcontentloaded", timeout=22000)
+                page.on("request", capture_request)
+                page.on("response", capture_response)
 
-                last_click_step = -10
-                for step in range(22):
-                    if captured["token"]:
-                        return captured["token"]
-                    html = page.content()
-                    for tok in re.findall(r"eyJ[A-Za-z0-9_-]{30,}\.[A-Za-z0-9_-]{20,}\.[A-Za-z0-9_-]{20,}", html):
-                        consider_tok(tok)
-                    if captured["token"]:
-                        return captured["token"]
+                # Showtimes / cinema detail pages fire OCAPI requests with JWT
+                target_urls = [
+                    "https://www.odeon.co.uk/cinemas/odeon-luxe-leicester-square/",
+                    "https://www.odeon.co.uk/cinemas/odeon-tottenham-court-road/",
+                    "https://www.odeon.co.uk/cinemas/",
+                    "https://www.odeon.co.uk/",
+                ]
 
+                for url in target_urls:
+                    if captured["token"] or time.time() > overall_deadline:
+                        break
                     try:
-                        storage_toks = page.evaluate(
-                            """() => {
-                                const out = [];
-                                for (const s of [window.localStorage, window.sessionStorage]) {
-                                    for (let k = 0; k < s.length; k++) {
-                                        const v = s.getItem(s.key(k)) || '';
-                                        const ms = v.match(/eyJ[A-Za-z0-9_-]{30,}\\.[A-Za-z0-9_-]{20,}\\.[A-Za-z0-9_-]{20,}/g);
-                                        if (ms) out.push(...ms);
-                                    }
-                                }
-                                return out;
-                            }"""
-                        )
-                        for tok in storage_toks or []:
-                            consider_tok(tok)
-                    except Exception:
-                        pass
-                    if captured["token"]:
-                        return captured["token"]
+                        _log("info", "system", f"  -> goto {_short_url(url, 60)}")
+                        page.goto(url, wait_until="domcontentloaded", timeout=25000)
+                    except Exception as exc:
+                        _log("warn", "system", f"  -> goto failed: {type(exc).__name__}")
+                        continue
 
-                    if step - last_click_step >= 3:
-                        for fr in page.frames:
-                            if "challenges.cloudflare.com" in fr.url:
-                                try:
-                                    box = fr.locator("input[type=checkbox], label, body").first.bounding_box()
-                                    if box:
-                                        cx = box["x"] + (28 if box["width"] > 100 else box["width"] / 2)
-                                        cy = box["y"] + box["height"] / 2
-                                        page.mouse.move(cx, cy, steps=6)
-                                        page.mouse.click(cx, cy)
-                                        last_click_step = step
-                                        break
-                                except Exception:
-                                    pass
-                    if step == 11 and not captured["token"]:
+                    last_click_step = -10
+                    for step in range(22):
+                        if captured["token"]:
+                            return captured["token"]
+                        if time.time() > overall_deadline:
+                            _log("warn", "system", "  Overall deadline reached")
+                            break
+
+                        # Storage inspection
                         try:
-                            page.goto("https://www.odeon.co.uk/cinemas/", wait_until="domcontentloaded", timeout=15000)
+                            storage_toks = page.evaluate(
+                                """() => {
+                                    const out = [];
+                                    for (const s of [window.localStorage, window.sessionStorage]) {
+                                        try {
+                                            for (let k = 0; k < s.length; k++) {
+                                                const v = s.getItem(s.key(k)) || '';
+                                                const ms = v.match(/eyJ[A-Za-z0-9_-]{30,}\\.[A-Za-z0-9_-]{20,}\\.[A-Za-z0-9_-]{20,}/g);
+                                                if (ms) out.push(...ms);
+                                            }
+                                        } catch (e) {}
+                                    }
+                                    return out;
+                                }"""
+                            )
+                            for tok in storage_toks or []:
+                                consider_tok(tok)
                         except Exception:
                             pass
-                    page.wait_for_timeout(1000)
+                        if captured["token"]:
+                            return captured["token"]
+
+                        # Cookies
+                        try:
+                            for c in ctx.cookies():
+                                if c.value and "eyJ" in c.value:
+                                    for tok in re.findall(r"eyJ[A-Za-z0-9_-]{30,}\.[A-Za-z0-9_-]{20,}\.[A-Za-z0-9_-]{20,}", c.value):
+                                        consider_tok(tok)
+                        except Exception:
+                            pass
+
+                        # Click visible Turnstile challenge
+                        if step - last_click_step >= 3:
+                            for fr in page.frames:
+                                try:
+                                    if "challenges.cloudflare.com" in fr.url or "turnstile" in fr.url.lower():
+                                        box = fr.locator("input[type=checkbox], label, body").first.bounding_box()
+                                        if box:
+                                            cx = box["x"] + (28 if box["width"] > 100 else box["width"] / 2)
+                                            cy = box["y"] + box["height"] / 2
+                                            page.mouse.move(cx, cy, steps=6)
+                                            page.mouse.click(cx, cy)
+                                            last_click_step = step
+                                            _log("info", "system", f"  Clicked challenge at ({cx:.0f}, {cy:.0f})")
+                                            break
+                                except Exception:
+                                    pass
+
+                        # Scroll to trigger lazy API calls
+                        if step == 6:
+                            try:
+                                page.evaluate("() => window.scrollTo(0, document.body.scrollHeight)")
+                            except Exception:
+                                pass
+
+                        # Click "Book" to force showtimes API fetch
+                        if step == 12:
+                            try:
+                                btns = page.locator("a[href*='book'], button:has-text('Book'), button:has-text('Book tickets')")
+                                if btns.count() > 0:
+                                    btns.first.click(timeout=2500)
+                                    _log("info", "system", "  Clicked Book button")
+                            except Exception:
+                                pass
+
+                        page.wait_for_timeout(1000)
             finally:
-                ctx.close()
-    except Exception:
+                try:
+                    ctx.close()
+                except Exception:
+                    pass
+    except Exception as exc:
+        _log("warn", "system", f"  Browser harvest exception: {type(exc).__name__}: {str(exc)[:200]}")
         return None
     finally:
-        shutil.rmtree(prof_dir, ignore_errors=True)
+        # NOTE: do NOT rmtree profile dir — it is cached across runs by actions/cache
         if srv is not None:
             try:
                 srv.shutdown()
@@ -649,6 +734,11 @@ def _harvest_odeon_uk_jwt_with_browser(proxy_url: Optional[str]) -> Optional[str
             except Exception:
                 pass
     return captured["token"]
+
+
+# ---------------------------------------------------------------------------
+# GENERAL PROXY POOL
+# ---------------------------------------------------------------------------
 
 
 def _get_odeon_uk_general_proxies() -> list[str]:
@@ -720,6 +810,11 @@ def _get_odeon_uk_general_proxies() -> list[str]:
     return healthy
 
 
+# ---------------------------------------------------------------------------
+# SESSION (JWT) — direct-first, then proxies
+# ---------------------------------------------------------------------------
+
+
 def get_odeon_uk_session(force_refresh: bool = False) -> Optional[dict[str, Any]]:
     env_tok = os.environ.get("ODEON_UK_OCAPI_TOKEN", "").strip()
     if not force_refresh and env_tok:
@@ -738,14 +833,17 @@ def get_odeon_uk_session(force_refresh: bool = False) -> Optional[dict[str, Any]
                 exp = _decode_odeon_uk_jwt_exp(tok) if tok else None
                 if tok and exp and (exp - time.time()) > 600:
                     _ODEON_UK_SESSION_MEM.update({"token": tok, "exp": exp, "proxy_url": cached.get("proxyUrl") or cached.get("proxy_url")})
+                    _log("ok", "system", f"Reused cached Turnstile JWT ({(exp - time.time()) / 60:.0f}m remaining)")
                     return dict(_ODEON_UK_SESSION_MEM)
             except Exception:
                 pass
 
+        # Try direct FIRST (GH Actions IP usually better rep than free proxies), then proxies
         healthy = _get_odeon_uk_general_proxies()
-        candidates: list[Optional[str]] = [*healthy[:5], None]
+        candidates: list[Optional[str]] = [None, *healthy[:5]]
         for px in candidates:
-            _log("info", "system", f"Harvesting Turnstile JWT via browser{' + proxy ' + _extract_odeon_proxy_ip(px) if px else ' (direct)'}...")
+            label = f"proxy {_extract_odeon_proxy_ip(px)}" if px else "direct"
+            _log("info", "system", f"Harvesting Turnstile JWT via browser ({label})...")
             tok = _harvest_odeon_uk_jwt_with_browser(px)
             if tok:
                 exp = _decode_odeon_uk_jwt_exp(tok) or (time.time() + 10.5 * 3600)
@@ -815,6 +913,11 @@ def _odeon_uk_ocapi_get(endpoint_path: str, timeout: int = 12, preferred_host: s
             continue
         raise last_exc or RuntimeError("ODEON OCAPI request failed")
     raise RuntimeError("ODEON OCAPI auth retry failed")
+
+
+# ---------------------------------------------------------------------------
+# CIDR + IP helpers
+# ---------------------------------------------------------------------------
 
 
 def _ipv4_to_int(ip_str: str) -> int:
@@ -918,6 +1021,11 @@ def _tcp_probe_host_port(hp: str, timeout_sec: float = 1.5) -> Optional[str]:
             return hp
     except Exception:
         return None
+
+
+# ---------------------------------------------------------------------------
+# SEAT-AVAIL PROXY SCANNER (Tier 1 + Tier 2 + per-source logs)
+# ---------------------------------------------------------------------------
 
 
 def _get_odeon_uk_seat_avail_proxies(
@@ -1051,9 +1159,6 @@ def _get_odeon_uk_seat_avail_proxies(
     for k in [*env_extra, *disk_known, *sorted(_ODEON_UK_KNOWN_SEAT_PROXIES)]:
         add_px_url(k, 0)
 
-    # -----------------------------------------------------------------------
-    # fetch_src: parses one source URL, logs per-source results
-    # -----------------------------------------------------------------------
     def fetch_src(url: str, mode: str, tier: int = 1) -> int:
         parsed_cnt = [0]
         t0 = time.time()
@@ -1305,10 +1410,7 @@ def _get_odeon_uk_seat_avail_proxies(
         _log("info", "proxy", f"HTTP probe: {len(healthy)}/{len(ordered)} healthy exit IPs")
         return healthy
 
-    tier1_all_hps = [
-        hp for hp in list(by_hp.keys())
-        if _has_any_uncooled_odeon_host(f"{next(iter(by_hp[hp]), 'http')}://{hp}")
-    ]
+    tier1_all_hps = [hp for hp in list(by_hp.keys()) if _has_any_uncooled_odeon_host(f"{next(iter(by_hp[hp]), 'http')}://{hp}")]
     tier1_hps = interleave_by_ip(tier1_all_hps, 3)[:750]
     _log("info", "proxy", f"Tier 1 probing {len(tier1_hps)} candidates (interleaved by /24)...")
     tier1_healthy = probe_tier_and_score(tier1_hps, 110, 1.3, 320)
@@ -1431,6 +1533,11 @@ def _extract_odeon_uk_spoken_langs(attr_ids: list[str], attr_by_id: dict[str, An
     return langs
 
 
+# ---------------------------------------------------------------------------
+# MAIN ODEON SHOW FETCH
+# ---------------------------------------------------------------------------
+
+
 def fetch_odeon_uk_shows(
     date: str,
     scope: str,
@@ -1497,13 +1604,13 @@ def fetch_odeon_uk_shows(
 
     _log("info", "schedule", f"ODEON UK {date}: {uk_raw_cnt} total shows across {len(uk_sites)} cinemas -> {len(uk_matched)} matched ({scope})")
 
-    def _interleave_movie_cinema(rows: list[tuple[dict[str, Any], dict[str, Any], str, list[str], bool]]) -> list[tuple[dict[str, Any], dict[str, Any], str, list[str], bool]]:
-        def _rr(sub: list[tuple[dict[str, Any], dict[str, Any], str, list[str], bool]]) -> list[tuple[dict[str, Any], dict[str, Any], str, list[str], bool]]:
-            by_movie: dict[str, list[tuple[dict[str, Any], dict[str, Any], str, list[str], bool]]] = {}
+    def _interleave_movie_cinema(rows):
+        def _rr(sub):
+            by_movie = {}
             for r in sub:
                 by_movie.setdefault(r[2].lower(), []).append(r)
             queues = list(by_movie.values())
-            out: list[tuple[dict[str, Any], dict[str, Any], str, list[str], bool]] = []
+            out = []
             idx = 0
             while True:
                 added = False
@@ -1527,7 +1634,7 @@ def fetch_odeon_uk_shows(
         if extras:
             _log("info", "retry", f"Added {len(extras)} explicit retry-left shows beyond primary cap")
 
-    # 1. Fetch GBP ticket prices via general proxies
+    # ---- PRICING ----
     price_map: dict[str, Optional[float]] = {}
     price_misses = []
     now_s = time.time()
@@ -1542,14 +1649,14 @@ def fetch_odeon_uk_shows(
         else:
             price_misses.append(item)
 
-    def fetch_price_one(item: tuple[dict[str, Any], dict[str, Any], str, list[str], bool]) -> tuple[str, Optional[float]]:
+    def fetch_price_one(item):
         sid = item[0]["id"]
-        tprice: Optional[float] = None
+        tprice = None
         try:
             tp_resp = _odeon_uk_ocapi_get(f"/showtimes/{urllib.parse.quote(sid)}/ticket-prices", timeout=7, preferred_host=ODEON_UK_OCAPI_BASE)
             type_by_id = {t["id"]: t for t in ((tp_resp.get("relatedData") or {}).get("ticketTypes") or [])}
-            adult_cands: list[tuple[int, float]] = []
-            fallback_price: Optional[float] = None
+            adult_cands = []
+            fallback_price = None
             for p in tp_resp.get("ticketPrices") or []:
                 val = (p.get("price") or {}).get("valueIncludingTax")
                 if not isinstance(val, (int, float)) or val <= 0:
@@ -1585,7 +1692,7 @@ def fetch_odeon_uk_shows(
         priced_cnt = sum(1 for v in price_map.values() if v is not None)
         _log("info", "pricing", f"Pricing complete: {priced_cnt}/{len(price_map)} shows have GBP price")
 
-    # 2. Prepare seat-availability queue
+    # ---- SEATMAP QUEUE PREP ----
     if ODEON_USE_CACHE:
         _load_odeon_uk_avail_disk()
     avail_map: dict[str, tuple[dict[str, Any], bool, int]] = {}
@@ -1594,7 +1701,7 @@ def fetch_odeon_uk_shows(
     cached_preserved_cnt = 0
     now_s = time.time()
 
-    def show_label(item: tuple[dict[str, Any], dict[str, Any], str, list[str], bool]) -> str:
+    def show_label(item):
         st, _, title, _, _ = item
         site = uk_site_by_id.get(st.get("siteId") or "") or {}
         sname = (site.get("name") or {}).get("text") or "ODEON UK"
@@ -1789,7 +1896,7 @@ def fetch_odeon_uk_shows(
     layout_lock = threading.Lock()
     layout_probes = {"left": 10}
 
-    def build_odeon_record(item: tuple[dict[str, Any], dict[str, Any], str, list[str], bool]) -> ShowtimeRecord:
+    def build_odeon_record(item):
         st, film, title, langs, indian = item
         rec_id = f"oduk-{st['id']}"
         site = uk_site_by_id.get(st.get("siteId") or "") or {}
@@ -1807,10 +1914,10 @@ def fetch_odeon_uk_shows(
         time_local = starts_at[11:16] or "00:00"
 
         ticket_price = price_map.get(st["id"])
-        total_seats: Optional[int] = None
-        avail_seats: Optional[int] = None
-        sold_seats: Optional[int] = None
-        occ: Optional[float] = None
+        total_seats = None
+        avail_seats = None
+        sold_seats = None
+        occ = None
         status = "schedule_only"
         note = "Live schedule & GBP pricing via ODEON UK OCAPI v1"
 
@@ -1885,7 +1992,7 @@ def fetch_odeon_uk_shows(
 
 
 # ---------------------------------------------------------------------------
-# MERGE PRESERVING MAPPED SHOWS (RETRY LEFT STATE)
+# MERGE PRESERVING MAPPED SHOWS
 # ---------------------------------------------------------------------------
 
 
@@ -1911,9 +2018,9 @@ def merge_preserving_mapped(prev_rows: list[dict[str, Any]], next_records: list[
     if not prev_rows:
         return next_records
 
-    prev_by_key: dict[str, dict[str, Any]] = {_record_key(r): r for r in prev_rows}
+    prev_by_key = {_record_key(r): r for r in prev_rows}
     next_dicts = [asdict(r) for r in next_records]
-    next_by_key: dict[str, dict[str, Any]] = {_record_key(r): r for r in next_dicts}
+    next_by_key = {_record_key(r): r for r in next_dicts}
     merged_dicts: dict[str, dict[str, Any]] = {}
 
     for key, prev_r in prev_by_key.items():
@@ -1962,7 +2069,7 @@ def merge_preserving_mapped(prev_rows: list[dict[str, Any]], next_records: list[
 
 
 # ---------------------------------------------------------------------------
-# CLI ENTRYPOINT & INCREMENTAL RETRY LEFT LOOP
+# CLI ENTRYPOINT
 # ---------------------------------------------------------------------------
 
 
@@ -1992,7 +2099,7 @@ def main() -> int:
     json_path = out_dir / f"boxoffice_{args.date}_uk_{args.scope}.json"
     csv_path = out_dir / f"boxoffice_{args.date}_uk_{args.scope}.csv"
 
-    prev_rows: list[dict[str, Any]] = [] if args.fresh else load_existing_report_shows(json_path)
+    prev_rows = [] if args.fresh else load_existing_report_shows(json_path)
     if prev_rows:
         prev_mapped = sum(1 for r in prev_rows if r.get("telemetry_status") in MAPPED_STATUSES)
         _log("info", "retry", f"Loaded existing UK report: {prev_mapped}/{len(prev_rows)} shows already mapped")
@@ -2049,7 +2156,7 @@ def main() -> int:
         uk_note = re.sub(r"\d+/\d+\s+with live seatmaps", f"{mapped_cnt}/{len(all_shows)} with live seatmaps", uk_note)
     meta_notes = [f"UK — ODEON UK: {uk_note or f'{mapped_cnt}/{len(all_shows)} mapped'}"]
 
-    payload: dict[str, Any] = {
+    payload = {
         "date": args.date,
         "country": "uk",
         "scope": args.scope,
