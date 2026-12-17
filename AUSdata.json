@@ -2,105 +2,105 @@
   "HO00011697": {
     "movieName": "Athimanoharam (Malayalam, Eng Sub)",
     "slug": "athimanoharam",
-    "totalShows": 30,
-    "totalSeats": 2703,
-    "totalSold": 210,
+    "totalShows": 37,
+    "totalSeats": 3260,
+    "totalSold": 319,
     "days": {
-      "2026-12-25": {
-        "shows": 7,
-        "seats": 613,
-        "sold": 44,
-        "occupancy": 7.177814029363784
-      },
       "2026-12-24": {
-        "shows": 6,
-        "seats": 461,
-        "sold": 140,
-        "occupancy": 30.36876355748373
+        "shows": 7,
+        "seats": 562,
+        "sold": 182,
+        "occupancy": 32.38434163701068
       },
-      "2026-12-26": {
-        "shows": 4,
-        "seats": 373,
-        "sold": 16,
-        "occupancy": 4.289544235924933
+      "2026-12-25": {
+        "shows": 8,
+        "seats": 704,
+        "sold": 98,
+        "occupancy": 13.920454545454545
       },
       "2026-12-27": {
-        "shows": 3,
-        "seats": 305,
+        "shows": 4,
+        "seats": 371,
         "sold": 0,
         "occupancy": 0.0
+      },
+      "2026-12-26": {
+        "shows": 5,
+        "seats": 439,
+        "sold": 28,
+        "occupancy": 6.378132118451026
       },
       "2026-12-28": {
-        "shows": 4,
-        "seats": 365,
-        "sold": 0,
-        "occupancy": 0.0
-      },
-      "2026-12-30": {
-        "shows": 3,
-        "seats": 293,
-        "sold": 0,
-        "occupancy": 0.0
+        "shows": 5,
+        "seats": 431,
+        "sold": 1,
+        "occupancy": 0.23201856148491878
       },
       "2026-12-29": {
-        "shows": 3,
-        "seats": 293,
+        "shows": 4,
+        "seats": 359,
         "sold": 10,
-        "occupancy": 3.4129692832764507
+        "occupancy": 2.785515320334262
+      },
+      "2026-12-30": {
+        "shows": 4,
+        "seats": 394,
+        "sold": 0,
+        "occupancy": 0.0
       }
     },
-    "occupancy": 7.769145394006658
+    "occupancy": 9.785276073619633
   },
   "HO00011253": {
     "movieName": "King (Hindi, Eng Sub)",
     "slug": "king-hindi",
-    "totalShows": 621,
-    "totalSeats": 71103,
-    "totalSold": 5887,
+    "totalShows": 645,
+    "totalSeats": 73036,
+    "totalSold": 6712,
     "days": {
       "2026-12-24": {
-        "shows": 96,
-        "seats": 11137,
-        "sold": 2714,
-        "occupancy": 24.36921971805693
+        "shows": 100,
+        "seats": 11527,
+        "sold": 3085,
+        "occupancy": 26.76325149648651
       },
       "2026-12-25": {
-        "shows": 133,
-        "seats": 15824,
-        "sold": 1427,
-        "occupancy": 9.017947421638018
+        "shows": 139,
+        "seats": 16450,
+        "sold": 1648,
+        "occupancy": 10.01823708206687
       },
       "2026-12-26": {
-        "shows": 83,
-        "seats": 9394,
-        "sold": 670,
-        "occupancy": 7.132212050244838
+        "shows": 86,
+        "seats": 9582,
+        "sold": 765,
+        "occupancy": 7.983719474013776
       },
       "2026-12-27": {
-        "shows": 81,
-        "seats": 9081,
-        "sold": 476,
-        "occupancy": 5.241713467679771
+        "shows": 84,
+        "seats": 9269,
+        "sold": 529,
+        "occupancy": 5.707196029776675
       },
       "2026-12-28": {
-        "shows": 77,
-        "seats": 8699,
-        "sold": 207,
-        "occupancy": 2.3795838602138177
+        "shows": 80,
+        "seats": 8887,
+        "sold": 231,
+        "occupancy": 2.599302351749747
       },
       "2026-12-29": {
-        "shows": 77,
-        "seats": 8635,
-        "sold": 319,
-        "occupancy": 3.694267515923567
+        "shows": 80,
+        "seats": 8823,
+        "sold": 371,
+        "occupancy": 4.204918961804375
       },
       "2026-12-30": {
-        "shows": 74,
-        "seats": 8333,
-        "sold": 74,
-        "occupancy": 0.8880355214208568
+        "shows": 76,
+        "seats": 8498,
+        "sold": 83,
+        "occupancy": 0.9767004000941397
       }
     },
-    "occupancy": 8.279538134818502
+    "occupancy": 9.1899884988225
   }
 }
