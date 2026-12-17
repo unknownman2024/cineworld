@@ -2,6 +2,10 @@
 # first and enhanced second lets the fork's files win the name collision.
 cloudscraper==1.2.71
 cloudscraper-enhanced
-requests
 brotli
 tzdata
+requests>=2.32.3
+urllib3>=2.2.0
+curl-cffi>=0.7.3
+pandas>=2.2.3
+patchright>=1.49.0
