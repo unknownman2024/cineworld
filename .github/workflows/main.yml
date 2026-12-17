@@ -1,9 +1,11 @@
+
 name: ODEON UK Box Office Tracker
 
 on:
   schedule:
     # Runs every 6 hours UTC
     - cron: "0 */6 * * *"
+
   workflow_dispatch:
     inputs:
       date:
@@ -76,6 +78,7 @@ EOF
           else
             echo "No JWT cache file (first run or expired)"
           fi
+
           if [ -d /tmp/odeon_uk_py_prof ]; then
             echo "Browser profile present ($(du -sh /tmp/odeon_uk_py_prof | cut -f1))"
           else
@@ -118,6 +121,7 @@ EOF
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add output/
+
           if ! git diff --cached --quiet; then
             git commit -m "chore(uk): update ODEON UK tracking reports"
             git pull --rebase || true
