@@ -1,0 +1,21 @@
+{
+  "date": "2026-12-24",
+  "country": "ireland",
+  "scope": "indian",
+  "generated_at": "2026-12-17T19:11:22.516784+00:00",
+  "notes": [
+    "Ireland — ODEON Ireland: ODEON Ireland Turnstile auto-JWT unavailable"
+  ],
+  "summary": {
+    "total_shows": 0,
+    "mapped_shows": 0,
+    "left_shows": 0,
+    "mapped_ratio": "0/0",
+    "total_tickets_sold_live": 0,
+    "total_seat_capacity_tracked": 0,
+    "gross_nok": 0.0,
+    "gross_eur": 0,
+    "gross_gbp": 0.0
+  },
+  "shows": []
+}
