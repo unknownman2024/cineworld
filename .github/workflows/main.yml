@@ -1,11 +1,9 @@
-
 name: ODEON UK Box Office Tracker
 
 on:
   schedule:
     # Runs every 6 hours UTC
     - cron: "0 */6 * * *"
-
   workflow_dispatch:
     inputs:
       date:
@@ -61,24 +59,10 @@ jobs:
         run: |
           if [ -f /tmp/odeon_uk_ocapi_jwt.json ]; then
             echo "JWT cache file present ($(stat -c%s /tmp/odeon_uk_ocapi_jwt.json) bytes)"
-            python - <<'EOF'
-import json, time, base64
-try:
-    d = json.load(open("/tmp/odeon_uk_ocapi_jwt.json"))
-    print("cached proxyUrl:", d.get("proxyUrl"))
-    tok = d.get("token","")
-    parts = tok.split(".")
-    if len(parts) == 3:
-        payload = json.loads(base64.urlsafe_b64decode(parts[1] + "=" * (-len(parts[1]) % 4)))
-        exp = payload.get("exp", 0)
-        print(f"expires in {(exp - time.time()) / 60:.0f} min")
-except Exception as e:
-    print("parse failed:", e)
-EOF
+            python3 -c 'import json,time,base64; d=json.load(open("/tmp/odeon_uk_ocapi_jwt.json")); print("proxyUrl:", d.get("proxyUrl")); tok=d.get("token",""); p=tok.split("."); pl=json.loads(base64.urlsafe_b64decode(p[1]+"="*(-len(p[1])%4))) if len(p)==3 else {}; exp=pl.get("exp",0); print("JWT expires in " + str(round((exp-time.time())/60)) + " min" if exp else "JWT has no exp")'
           else
             echo "No JWT cache file (first run or expired)"
           fi
-
           if [ -d /tmp/odeon_uk_py_prof ]; then
             echo "Browser profile present ($(du -sh /tmp/odeon_uk_py_prof | cut -f1))"
           else
@@ -121,7 +105,6 @@ EOF
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add output/
-
           if ! git diff --cached --quiet; then
             git commit -m "chore(uk): update ODEON UK tracking reports"
             git pull --rebase || true
