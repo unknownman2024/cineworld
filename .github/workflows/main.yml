@@ -36,26 +36,75 @@ jobs:
           python-version: "3.11"
           cache: "pip"
 
-      - name: Install dependencies
+      - name: Install xvfb + deps
         run: |
+          sudo apt-get update
+          sudo apt-get install -y xvfb
           python -m pip install --upgrade pip
           pip install -r requirements.txt
           python -m patchright install chromium
 
-      - name: Run ODEON UK live box-office tracker (realtime, Indian, 3 passes, merge-preserve)
+      - name: Restore JWT + browser profile cache
+        id: cache-restore
+        uses: actions/cache/restore@v4
+        with:
+          path: |
+            /tmp/odeon_uk_ocapi_jwt.json
+            /tmp/odeon_uk_py_prof
+          key: odeon-uk-browser-${{ github.run_number }}
+          restore-keys: |
+            odeon-uk-browser-
+
+      - name: Show cached JWT status
+        run: |
+          if [ -f /tmp/odeon_uk_ocapi_jwt.json ]; then
+            echo "JWT cache file present ($(stat -c%s /tmp/odeon_uk_ocapi_jwt.json) bytes)"
+            python - <<'EOF'
+import json, time, base64
+try:
+    d = json.load(open("/tmp/odeon_uk_ocapi_jwt.json"))
+    print("cached proxyUrl:", d.get("proxyUrl"))
+    tok = d.get("token","")
+    parts = tok.split(".")
+    if len(parts) == 3:
+        payload = json.loads(base64.urlsafe_b64decode(parts[1] + "=" * (-len(parts[1]) % 4)))
+        exp = payload.get("exp", 0)
+        print(f"expires in {(exp - time.time()) / 60:.0f} min")
+except Exception as e:
+    print("parse failed:", e)
+EOF
+          else
+            echo "No JWT cache file (first run or expired)"
+          fi
+          if [ -d /tmp/odeon_uk_py_prof ]; then
+            echo "Browser profile present ($(du -sh /tmp/odeon_uk_py_prof | cut -f1))"
+          else
+            echo "No browser profile yet"
+          fi
+
+      - name: Run ODEON UK live box-office tracker
         env:
           INPUT_DATE: ${{ github.event.inputs.date }}
         run: |
-          # Precedence: manual input > TARGET_DATE_OVERRIDE env > today UTC
           TARGET_DATE="${INPUT_DATE:-${TARGET_DATE_OVERRIDE:-$(date -u +%Y-%m-%d)}}"
           echo "Tracking date: $TARGET_DATE"
           echo "  (INPUT_DATE='${INPUT_DATE}', TARGET_DATE_OVERRIDE='${TARGET_DATE_OVERRIDE}')"
-          python main.py \
-            --date "$TARGET_DATE" \
-            --scope indian \
-            --retry-passes 3 \
-            --no-cache \
-            --out-dir output
+          xvfb-run -a --server-args="-screen 0 1366x768x24" \
+            python main.py \
+              --date "$TARGET_DATE" \
+              --scope indian \
+              --retry-passes 3 \
+              --no-cache \
+              --out-dir output
+
+      - name: Save JWT + browser profile cache
+        if: always()
+        uses: actions/cache/save@v4
+        with:
+          path: |
+            /tmp/odeon_uk_ocapi_jwt.json
+            /tmp/odeon_uk_py_prof
+          key: odeon-uk-browser-${{ github.run_number }}
 
       - name: Upload JSON and CSV artifacts
         uses: actions/upload-artifact@v4
