@@ -18,14 +18,6 @@
     "totalAvailable": 1123,
     "totalGross": 1951.0,
     "days": {
-      "2026-12-21": {
-        "shows": 3,
-        "seats": 414,
-        "sold": 26,
-        "available": 378,
-        "gross": 564.0,
-        "occupancy": 6.280193236714976
-      },
       "2026-12-20": {
         "shows": 3,
         "seats": 414,
@@ -33,6 +25,14 @@
         "available": 374,
         "gross": 655.0,
         "occupancy": 7.246376811594203
+      },
+      "2026-12-21": {
+        "shows": 3,
+        "seats": 414,
+        "sold": 26,
+        "available": 378,
+        "gross": 564.0,
+        "occupancy": 6.280193236714976
       },
       "2026-12-22": {
         "shows": 3,
@@ -64,13 +64,13 @@
     "totalAvailable": 431,
     "totalGross": 775.0,
     "days": {
-      "2026-12-20": {
+      "2026-12-21": {
         "shows": 1,
         "seats": 158,
-        "sold": 9,
-        "available": 145,
-        "gross": 225.0,
-        "occupancy": 5.69620253164557
+        "sold": 6,
+        "available": 148,
+        "gross": 150.0,
+        "occupancy": 3.79746835443038
       },
       "2026-12-22": {
         "shows": 1,
@@ -80,13 +80,13 @@
         "gross": 400.0,
         "occupancy": 10.126582278481013
       },
-      "2026-12-21": {
+      "2026-12-20": {
         "shows": 1,
         "seats": 158,
-        "sold": 6,
-        "available": 148,
-        "gross": 150.0,
-        "occupancy": 3.79746835443038
+        "sold": 9,
+        "available": 145,
+        "gross": 225.0,
+        "occupancy": 5.69620253164557
       }
     },
     "occupancy": 6.5400843881856545
@@ -106,25 +106,25 @@
     ],
     "totalShows": 120,
     "totalSeats": 25146,
-    "totalSold": 2562,
-    "totalAvailable": 21902,
-    "totalGross": 73696.0,
+    "totalSold": 2575,
+    "totalAvailable": 21889,
+    "totalGross": 74106.0,
     "days": {
       "2026-12-24": {
         "shows": 64,
         "seats": 13463,
-        "sold": 1384,
-        "available": 11719,
-        "gross": 38857.0,
-        "occupancy": 10.280026739953946
+        "sold": 1395,
+        "available": 11708,
+        "gross": 39165.0,
+        "occupancy": 10.361732154794623
       },
       "2026-12-25": {
         "shows": 20,
         "seats": 4069,
-        "sold": 427,
-        "available": 3528,
-        "gross": 12692.0,
-        "occupancy": 10.493978864585893
+        "sold": 429,
+        "available": 3526,
+        "gross": 12794.0,
+        "occupancy": 10.543130990415335
       },
       "2026-12-26": {
         "shows": 36,
@@ -135,7 +135,7 @@
         "occupancy": 9.86340950879958
       }
     },
-    "occupancy": 10.188499164877117
+    "occupancy": 10.240197248071265
   },
   "21756": {
     "movieName": "Athimanoharam",
@@ -152,17 +152,17 @@
     ],
     "totalShows": 35,
     "totalSeats": 6047,
-    "totalSold": 679,
-    "totalAvailable": 5189,
-    "totalGross": 17131.0,
+    "totalSold": 689,
+    "totalAvailable": 5179,
+    "totalGross": 17385.0,
     "days": {
       "2026-12-24": {
         "shows": 24,
         "seats": 4369,
-        "sold": 513,
-        "available": 3730,
-        "gross": 12769.0,
-        "occupancy": 11.741817349507896
+        "sold": 523,
+        "available": 3720,
+        "gross": 13023.0,
+        "occupancy": 11.970702677958343
       },
       "2026-12-25": {
         "shows": 9,
@@ -181,7 +181,7 @@
         "occupancy": 2.785515320334262
       }
     },
-    "occupancy": 11.22870845047131
+    "occupancy": 11.394079708946585
   },
   "21797": {
     "movieName": "Dada",
@@ -198,17 +198,17 @@
     ],
     "totalShows": 31,
     "totalSeats": 5475,
-    "totalSold": 284,
-    "totalAvailable": 5036,
-    "totalGross": 7010.0,
+    "totalSold": 292,
+    "totalAvailable": 5028,
+    "totalGross": 7213.0,
     "days": {
       "2026-12-24": {
         "shows": 24,
         "seats": 4081,
-        "sold": 231,
-        "available": 3726,
-        "gross": 5659.0,
-        "occupancy": 5.660377358490567
+        "sold": 239,
+        "available": 3718,
+        "gross": 5862.0,
+        "occupancy": 5.856407743200196
       },
       "2026-12-25": {
         "shows": 7,
@@ -219,6 +219,6 @@
         "occupancy": 3.802008608321377
       }
     },
-    "occupancy": 5.187214611872147
+    "occupancy": 5.333333333333334
   }
 }
