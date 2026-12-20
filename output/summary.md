@@ -1,4 +1,4 @@
-## ODEON UK Box Office Report — 2026-12-20 (indian)
+## ODEON UK Box Office Report — 2026-12-24 (indian)
 
 - **Mapped Seatmaps**: 0/0 (0 left)
 - **Live Tickets Sold**: 0 (across 0 mapped seats)
