@@ -7,17 +7,49 @@ on:
   workflow_dispatch:
     inputs:
       date:
-        description: "Override target date (YYYY-MM-DD). Leave empty to use TARGET_DATE_OVERRIDE env."
+        description: "Target date (YYYY-MM-DD). Leave blank for today."
         required: false
         default: ""
-
-env:
-  # ─────────────────────────────────────────────────────────────────────
-  # CUSTOM TARGET DATE (YYYY-MM-DD)
-  # Default when neither manual input nor override is set.
-  # Set to "" (empty) to fall back to today's UTC date (realtime mode).
-  # ─────────────────────────────────────────────────────────────────────
-  TARGET_DATE_OVERRIDE: "2026-12-24"
+      scope:
+        description: "Film scope"
+        type: choice
+        options:
+          - indian
+          - all
+        default: indian
+      movie:
+        description: "Optional movie title substring filter"
+        required: false
+        default: ""
+      retry_left:
+        description: "Retry Left only (preserve mapped shows from previous run)"
+        type: boolean
+        default: true
+      retry_passes:
+        description: "Automatic retry passes per run"
+        type: choice
+        options:
+          - "1"
+          - "2"
+          - "3"
+        default: "2"
+      fresh:
+        description: "Fresh wipe (ignore previous output report)"
+        type: boolean
+        default: false
+      use_cache:
+        description: "Use cached seatmaps & proxies (uncheck for 100% live)"
+        type: boolean
+        default: true
+      clear_cache:
+        description: "Clear cache before run"
+        type: choice
+        options:
+          - none
+          - data
+          - proxies
+          - all
+        default: none
 
 permissions:
   contents: write
@@ -36,62 +68,43 @@ jobs:
           python-version: "3.11"
           cache: "pip"
 
-      - name: Install xvfb + deps
+      - name: Install dependencies
         run: |
-          sudo apt-get update
-          sudo apt-get install -y xvfb
+          sudo apt-get update && sudo apt-get install -y xvfb
           python -m pip install --upgrade pip
           pip install -r requirements.txt
-          python -m patchright install chromium
-
-      - name: Restore JWT + browser profile cache
-        id: cache-restore
-        uses: actions/cache/restore@v4
-        with:
-          path: |
-            /tmp/odeon_uk_ocapi_jwt.json
-            /tmp/odeon_uk_py_prof
-          key: odeon-uk-browser-${{ github.run_number }}
-          restore-keys: |
-            odeon-uk-browser-
-
-      - name: Show cached JWT status
-        run: |
-          if [ -f /tmp/odeon_uk_ocapi_jwt.json ]; then
-            echo "JWT cache file present ($(stat -c%s /tmp/odeon_uk_ocapi_jwt.json) bytes)"
-            python3 -c 'import json,time,base64; d=json.load(open("/tmp/odeon_uk_ocapi_jwt.json")); print("proxyUrl:", d.get("proxyUrl")); tok=d.get("token",""); p=tok.split("."); pl=json.loads(base64.urlsafe_b64decode(p[1]+"="*(-len(p[1])%4))) if len(p)==3 else {}; exp=pl.get("exp",0); print("JWT expires in " + str(round((exp-time.time())/60)) + " min" if exp else "JWT has no exp")'
-          else
-            echo "No JWT cache file (first run or expired)"
-          fi
-          if [ -d /tmp/odeon_uk_py_prof ]; then
-            echo "Browser profile present ($(du -sh /tmp/odeon_uk_py_prof | cut -f1))"
-          else
-            echo "No browser profile yet"
-          fi
+          python -m patchright install --with-deps chromium || python -m patchright install chromium
 
       - name: Run ODEON UK live box-office tracker
         env:
           INPUT_DATE: ${{ github.event.inputs.date }}
+          INPUT_SCOPE: ${{ github.event.inputs.scope || 'indian' }}
+          INPUT_MOVIE: ${{ github.event.inputs.movie || '' }}
+          INPUT_RETRY_LEFT: ${{ github.event.inputs.retry_left || 'true' }}
+          INPUT_RETRY_PASSES: ${{ github.event.inputs.retry_passes || '2' }}
+          INPUT_FRESH: ${{ github.event.inputs.fresh || 'false' }}
+          INPUT_USE_CACHE: ${{ github.event.inputs.use_cache || 'true' }}
+          INPUT_CLEAR_CACHE: ${{ github.event.inputs.clear_cache || 'none' }}
         run: |
-          TARGET_DATE="${INPUT_DATE:-${TARGET_DATE_OVERRIDE:-$(date -u +%Y-%m-%d)}}"
-          echo "Tracking date: $TARGET_DATE"
-          echo "  (INPUT_DATE='${INPUT_DATE}', TARGET_DATE_OVERRIDE='${TARGET_DATE_OVERRIDE}')"
-          xvfb-run -a --server-args="-screen 0 1366x768x24" \
-            python main.py \
-              --date "$TARGET_DATE" \
-              --scope indian \
-              --retry-passes 3 \
-              --no-cache \
-              --out-dir output
-
-      - name: Save JWT + browser profile cache
-        if: always()
-        uses: actions/cache/save@v4
-        with:
-          path: |
-            /tmp/odeon_uk_ocapi_jwt.json
-            /tmp/odeon_uk_py_prof
-          key: odeon-uk-browser-${{ github.run_number }}
+          TARGET_DATE="${INPUT_DATE:-$(date -u +%Y-%m-%d)}"
+          CMD=(python main.py --date "$TARGET_DATE" --scope "$INPUT_SCOPE" --retry-passes "$INPUT_RETRY_PASSES" --clear-cache "$INPUT_CLEAR_CACHE" --out-dir output)
+          if [ -n "$INPUT_MOVIE" ]; then
+            CMD+=(--movie "$INPUT_MOVIE")
+          fi
+          if [ "$INPUT_RETRY_LEFT" = "true" ]; then
+            CMD+=(--retry-left)
+          fi
+          if [ "$INPUT_FRESH" = "true" ]; then
+            CMD+=(--fresh)
+          fi
+          if [ "$INPUT_USE_CACHE" != "true" ]; then
+            CMD+=(--no-cache)
+          fi
+          if command -v xvfb-run >/dev/null 2>&1; then
+            xvfb-run -a --server-args="-screen 0 1366x768x24" "${CMD[@]}"
+          else
+            "${CMD[@]}"
+          fi
 
       - name: Upload JSON and CSV artifacts
         uses: actions/upload-artifact@v4
@@ -101,6 +114,7 @@ jobs:
           retention-days: 30
 
       - name: Commit updated reports to repository
+        if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
