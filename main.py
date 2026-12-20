@@ -281,12 +281,15 @@ class _ThreadedHTTPServer(socketserver.ThreadingMixIn, socketserver.TCPServer):
     daemon_threads = True
 
 
-def _start_connect_forwarder(proxy_url: str) -> tuple[_ThreadedHTTPServer, int]:
+def _start_connect_forwarder(proxy_url: str) -> tuple[_ThreadedHTTPServer, int, dict[str, int]]:
     u = urllib.parse.urlparse(proxy_url)
     proto = (u.scheme or "http").lower()
     up_host = u.hostname or ""
     up_port = u.port or (443 if proto == "https" else 1080 if proto.startswith("socks") else 80)
     use_tls = proto == "https"
+    is_ip_literal = bool(re.match(r"^\d+\.\d+\.\d+\.\d+$", up_host))
+    stats: dict[str, int] = {"ok": 0, "err": 0}
+    stats_lock = threading.Lock()
 
     def _recv_exact(sock_obj: socket.socket, n: int) -> bytes:
         out = b""
@@ -296,6 +299,37 @@ def _start_connect_forwarder(proxy_url: str) -> tuple[_ThreadedHTTPServer, int]:
                 raise EOFError("unexpected EOF")
             out += chunk
         return out
+
+    def _relay_loop(client_sock: socket.socket, up_sock: socket.socket) -> None:
+        is_tls = isinstance(up_sock, ssl.SSLSocket)
+        conns = [client_sock, up_sock]
+        last_io = time.monotonic()
+        while True:
+            if is_tls:
+                while up_sock.pending() > 0:
+                    data = up_sock.recv(65536)
+                    if not data:
+                        return
+                    client_sock.sendall(data)
+                    last_io = time.monotonic()
+            rlist, _, _ = select.select(conns, [], [], 0.1 if is_tls else 20.0)
+            if not rlist:
+                if time.monotonic() - last_io > 25.0:
+                    return
+                continue
+            for s in rlist:
+                other = up_sock if s is client_sock else client_sock
+                data = s.recv(65536)
+                if not data:
+                    return
+                other.sendall(data)
+                last_io = time.monotonic()
+                if s is up_sock and is_tls:
+                    while up_sock.pending() > 0:
+                        more = up_sock.recv(65536)
+                        if not more:
+                            return
+                        client_sock.sendall(more)
 
     class ConnectHandler(BaseHTTPRequestHandler):
         def log_message(self, format: str, *args: Any) -> None:  # noqa: A002
@@ -317,7 +351,8 @@ def _start_connect_forwarder(proxy_url: str) -> tuple[_ThreadedHTTPServer, int]:
                 return
             up_sock: Optional[socket.socket] = None
             try:
-                raw_sock = socket.create_connection((up_host, up_port), timeout=14)
+                raw_sock = socket.create_connection((up_host, up_port), timeout=12)
+                raw_sock.settimeout(20)
                 rest = b""
                 if proto == "socks5":
                     up_sock = raw_sock
@@ -358,7 +393,10 @@ def _start_connect_forwarder(proxy_url: str) -> tuple[_ThreadedHTTPServer, int]:
                         ctx = ssl.create_default_context()
                         ctx.check_hostname = False
                         ctx.verify_mode = ssl.CERT_NONE
-                        up_sock = ctx.wrap_socket(raw_sock, server_hostname=up_host)
+                        up_sock = ctx.wrap_socket(
+                            raw_sock,
+                            server_hostname=None if is_ip_literal else up_host,
+                        )
                     else:
                         up_sock = raw_sock
                     up_sock.sendall(f"CONNECT {host_only}:{port_num} HTTP/1.1\r\nHost: {host_only}:{port_num}\r\n\r\n".encode("latin1"))
@@ -366,48 +404,43 @@ def _start_connect_forwarder(proxy_url: str) -> tuple[_ThreadedHTTPServer, int]:
                     while b"\r\n\r\n" not in buf:
                         chunk = up_sock.recv(4096)
                         if not chunk:
-                            up_sock.close()
-                            self.send_error(502)
-                            return
+                            raise RuntimeError("upstream EOF on CONNECT")
                         buf += chunk
                     hdr, rest = buf.split(b"\r\n\r\n", 1)
                     first_line = hdr.decode("latin1", errors="ignore").split("\r\n", 1)[0]
                     if "200" not in first_line:
-                        up_sock.close()
-                        self.send_error(502)
-                        return
+                        raise RuntimeError(f"upstream CONNECT rejected: {first_line[:60]}")
 
+                with stats_lock:
+                    stats["ok"] += 1
+                self.connection.settimeout(20)
                 self.connection.sendall(b"HTTP/1.1 200 Connection Established\r\n\r\n")
                 if rest:
                     self.connection.sendall(rest)
-                conns = [self.connection, up_sock]
-                while True:
-                    rlist, _, _ = select.select(conns, [], [], 20)
-                    if not rlist:
-                        break
-                    for s in rlist:
-                        other = up_sock if s is self.connection else self.connection
-                        data = s.recv(65536)
-                        if not data:
-                            up_sock.close()
-                            return
-                        other.sendall(data)
+                try:
+                    _relay_loop(self.connection, up_sock)
+                except Exception:
+                    pass
+                return
             except Exception:
+                with stats_lock:
+                    stats["err"] += 1
+                try:
+                    self.send_error(502)
+                except Exception:
+                    pass
+            finally:
                 if up_sock is not None:
                     try:
                         up_sock.close()
                     except Exception:
                         pass
-                try:
-                    self.send_error(502)
-                except Exception:
-                    pass
 
     srv = _ThreadedHTTPServer(("127.0.0.1", 0), ConnectHandler)
     port = srv.server_address[1]
     t = threading.Thread(target=srv.serve_forever, daemon=True)
     t.start()
-    return srv, port
+    return srv, port, stats
 
 
 # ---------------------------------------------------------------------------
@@ -804,10 +837,11 @@ def _harvest_odeon_uk_jwt_with_browser(
             return None
 
     srv: Optional[_ThreadedHTTPServer] = None
+    fwd_stats: dict[str, int] = {"ok": 0, "err": 0}
     proxy_cfg = None
     if proxy_url:
         try:
-            srv, lport = _start_connect_forwarder(proxy_url)
+            srv, lport, fwd_stats = _start_connect_forwarder(proxy_url)
             proxy_cfg = {"server": f"http://127.0.0.1:{lport}"}
         except Exception:
             srv = None
@@ -838,7 +872,6 @@ def _harvest_odeon_uk_jwt_with_browser(
                 "--no-sandbox",
                 "--disable-setuid-sandbox",
                 "--disable-dev-shm-usage",
-                "--disable-gpu",
                 f"--user-agent={ua}",
             ]
             attempts: list[tuple[bool, Optional[str]]] = []
@@ -885,6 +918,10 @@ def _harvest_odeon_uk_jwt_with_browser(
 
                 last_click_step = -10
                 tried_cinemas = False
+                last_title = ""
+                last_url = ""
+                last_len = 0
+                last_cf = False
                 for step in range(24):
                     if captured["token"]:
                         return captured["token"]
@@ -892,14 +929,24 @@ def _harvest_odeon_uk_jwt_with_browser(
                         title = page.title()
                     except Exception:
                         title = ""
+                    try:
+                        cur_url = page.url or ""
+                    except Exception:
+                        cur_url = ""
+                    last_title = title
+                    last_url = cur_url
                     if "Attention Required" in title:
                         _log("warn", "system", f"JWT route blocked by Cloudflare ({route_label} on {target_origin})")
+                        return None
+                    if cur_url.startswith("chrome-error://"):
+                        _log("warn", "system", f"JWT route proxy error page ({route_label} · fwd ok={fwd_stats['ok']} err={fwd_stats['err']})")
                         return None
 
                     try:
                         html = page.content()
                     except Exception:
                         html = ""
+                    last_len = len(html)
                     for tok in re.findall(r"eyJ[A-Za-z0-9_-]{30,}\.[A-Za-z0-9_-]{20,}\.[A-Za-z0-9_-]{20,}", html):
                         consider_tok(tok)
                     if captured["token"]:
@@ -927,9 +974,10 @@ def _harvest_odeon_uk_jwt_with_browser(
                         return captured["token"]
 
                     has_cf = any("challenges.cloudflare.com" in fr.url for fr in page.frames)
+                    last_cf = has_cf
                     on_challenge = ("Just a moment" in title) or has_cf
                     if step >= 7 and not on_challenge and not title and len(html) < 300:
-                        _log("warn", "system", f"JWT route returned empty page ({route_label} on {target_origin})")
+                        _log("warn", "system", f"JWT route empty page ({route_label} · fwd ok={fwd_stats['ok']} err={fwd_stats['err']})")
                         return None
 
                     if step - last_click_step >= 5:
@@ -954,6 +1002,12 @@ def _harvest_odeon_uk_jwt_with_browser(
                         except Exception:
                             pass
                     page.wait_for_timeout(1000)
+                if not captured["token"]:
+                    _log(
+                        "warn",
+                        "system",
+                        f"JWT route timed out ({route_label} on {target_origin}): title={last_title[:50]!r} url={last_url[:60]!r} len={last_len} cf={last_cf} fwd={fwd_stats['ok']}/{fwd_stats['err']}",
+                    )
             finally:
                 ctx.close()
     except Exception as exc:
@@ -1195,10 +1249,10 @@ def get_odeon_uk_session(force_refresh: bool = False) -> Optional[dict[str, Any]
             if isinstance(p, str) and p.startswith(("http://", "https://", "socks5://", "socks4://")) and _has_any_uncooled_odeon_host(p)
         ]
         candidates: list[Optional[str]] = []
-        for c in [*healthy[:10], *seat_fallback[:8], None]:
+        for c in [*healthy[:16], *seat_fallback[:6], None]:
             if c not in candidates:
                 candidates.append(c)
-        candidates = candidates[:14]
+        candidates = candidates[:18]
 
         _log("info", "system", f"Harvesting fresh ODEON Turnstile JWT across {len(candidates)} route candidate(s)...")
         winner: dict[str, Optional[dict[str, Any]]] = {"sess": None}
