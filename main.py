@@ -35,8 +35,18 @@ import urllib3
 
 urllib3.disable_warnings(urllib3.exceptions.InsecureRequestWarning)
 
+_CFFI_PROXY_CURL_OPTIONS: dict[Any, Any] = {}
 try:
     from curl_cffi import requests as cffi_requests  # type: ignore
+
+    try:
+        from curl_cffi.curl import CurlOpt as _CffiCurlOpt  # type: ignore
+    except ImportError:
+        from curl_cffi import CurlOpt as _CffiCurlOpt  # type: ignore
+
+    for _opt_name in ("PROXY_SSL_VERIFYPEER", "PROXY_SSL_VERIFYHOST", "SSL_VERIFYPEER", "SSL_VERIFYHOST"):
+        if hasattr(_CffiCurlOpt, _opt_name):
+            _CFFI_PROXY_CURL_OPTIONS[getattr(_CffiCurlOpt, _opt_name)] = 0
 except ImportError:
     cffi_requests = None
 
@@ -195,23 +205,57 @@ def is_indian_movie(
 # ---------------------------------------------------------------------------
 
 
+def _normalize_proxy_url_for_cffi(proxy_url: str) -> str:
+    if proxy_url.startswith("socks5://"):
+        return "socks5h://" + proxy_url[len("socks5://") :]
+    if proxy_url.startswith("socks4://"):
+        return "socks4a://" + proxy_url[len("socks4://") :]
+    return proxy_url
+
+
+def _cffi_request_via_proxy(
+    url: str,
+    proxy_url: str,
+    headers: Optional[dict[str, str]] = None,
+    timeout: int = 8,
+) -> Any:
+    norm_px = _normalize_proxy_url_for_cffi(proxy_url)
+    proxies = {"http": norm_px, "https": norm_px}
+    sess_kwargs: dict[str, Any] = {"impersonate": "chrome"}
+    use_curl_opts_kw = bool(_CFFI_PROXY_CURL_OPTIONS)
+    if use_curl_opts_kw:
+        sess_kwargs["curl_options"] = dict(_CFFI_PROXY_CURL_OPTIONS)
+    try:
+        sess_ctx = cffi_requests.Session(**sess_kwargs)
+    except TypeError:
+        use_curl_opts_kw = False
+        sess_ctx = cffi_requests.Session(impersonate="chrome")
+    with sess_ctx as s:
+        if _CFFI_PROXY_CURL_OPTIONS and not use_curl_opts_kw and getattr(s, "curl", None) is not None:
+            for opt_k, opt_v in _CFFI_PROXY_CURL_OPTIONS.items():
+                try:
+                    s.curl.setopt(opt_k, opt_v)
+                except Exception:
+                    pass
+        return s.get(
+            url,
+            proxies=proxies,
+            headers=headers,
+            verify=False,
+            timeout=timeout,
+        )
+
+
 def _http_via_proxy(
     url: str,
     proxy_url: str,
     headers: Optional[dict[str, str]] = None,
     timeout: int = 8,
 ) -> tuple[int, str, str]:
-    proxies = {"http": proxy_url, "https": proxy_url}
     if cffi_requests is not None:
-        r = cffi_requests.get(
-            url,
-            impersonate="chrome",
-            proxies=proxies,
-            headers=headers,
-            verify=False,
-            timeout=timeout,
-        )
+        r = _cffi_request_via_proxy(url, proxy_url, headers=headers, timeout=timeout)
         return r.status_code, str(r.url), r.text
+    proxies = {"http": proxy_url, "https": proxy_url}
     r = SESSION.get(url, proxies=proxies, headers=headers, verify=False, timeout=timeout)
     return r.status_code, str(r.url), r.text
 
@@ -222,17 +266,10 @@ def _http_via_proxy_ex(
     headers: Optional[dict[str, str]] = None,
     timeout: int = 8,
 ) -> tuple[int, str, str, Optional[int]]:
-    proxies = {"http": proxy_url, "https": proxy_url}
     if cffi_requests is not None:
-        r = cffi_requests.get(
-            url,
-            impersonate="chrome",
-            proxies=proxies,
-            headers=headers,
-            verify=False,
-            timeout=timeout,
-        )
+        r = _cffi_request_via_proxy(url, proxy_url, headers=headers, timeout=timeout)
     else:
+        proxies = {"http": proxy_url, "https": proxy_url}
         r = SESSION.get(url, proxies=proxies, headers=headers, verify=False, timeout=timeout)
     raw_ra = r.headers.get("retry-after") if getattr(r, "headers", None) else None
     ra_sec = int(raw_ra.strip()) if (raw_ra and raw_ra.strip().isdigit()) else None
@@ -794,23 +831,50 @@ def _harvest_odeon_uk_jwt_with_browser(
         if exp and (exp - time.time()) > 1800:
             captured["token"] = clean
 
+    route_label = proxy_url or "direct"
     try:
         with sync_pw() as p:
-            args = [] if has_display else ["--headless=new"]
-            args.extend(["--no-sandbox", f"--user-agent={ua}"])
-            launch_kwargs: dict[str, Any] = {
-                "headless": False,
-                "args": args,
-                "locale": "en-IE" if is_ie_target else "en-GB",
-                "timezone_id": "Europe/Dublin" if is_ie_target else "Europe/London",
-                "viewport": {"width": 1366, "height": 768},
-            }
+            base_args = [
+                "--no-sandbox",
+                "--disable-setuid-sandbox",
+                "--disable-dev-shm-usage",
+                "--disable-gpu",
+                f"--user-agent={ua}",
+            ]
+            attempts: list[tuple[bool, Optional[str]]] = []
+            if has_display:
+                attempts.append((True, exec_path))
+                if exec_path:
+                    attempts.append((True, None))
+            attempts.append((False, exec_path))
             if exec_path:
-                launch_kwargs["executable_path"] = exec_path
-            if proxy_cfg:
-                launch_kwargs["proxy"] = proxy_cfg
+                attempts.append((False, None))
 
-            ctx = p.chromium.launch_persistent_context(prof_dir, **launch_kwargs)
+            ctx = None
+            last_launch_err: Optional[Exception] = None
+            for use_disp, ep in attempts:
+                args = ([] if use_disp else ["--headless=new"]) + base_args
+                launch_kwargs: dict[str, Any] = {
+                    "headless": False,
+                    "args": args,
+                    "locale": "en-IE" if is_ie_target else "en-GB",
+                    "timezone_id": "Europe/Dublin" if is_ie_target else "Europe/London",
+                    "viewport": {"width": 1366, "height": 768},
+                }
+                if ep:
+                    launch_kwargs["executable_path"] = ep
+                if proxy_cfg:
+                    launch_kwargs["proxy"] = proxy_cfg
+                try:
+                    ctx = p.chromium.launch_persistent_context(prof_dir, **launch_kwargs)
+                    break
+                except Exception as lexc:
+                    last_launch_err = lexc
+
+            if ctx is None:
+                _log("warn", "system", f"JWT browser launch failed ({route_label}): {type(last_launch_err).__name__}: {str(last_launch_err)[:180]}")
+                return None
+
             try:
                 page = ctx.pages[0] if ctx.pages else ctx.new_page()
                 page.on("request", lambda req: consider_tok(req.headers.get("authorization")))
@@ -821,7 +885,7 @@ def _harvest_odeon_uk_jwt_with_browser(
 
                 last_click_step = -10
                 tried_cinemas = False
-                for step in range(22):
+                for step in range(24):
                     if captured["token"]:
                         return captured["token"]
                     try:
@@ -829,6 +893,7 @@ def _harvest_odeon_uk_jwt_with_browser(
                     except Exception:
                         title = ""
                     if "Attention Required" in title:
+                        _log("warn", "system", f"JWT route blocked by Cloudflare ({route_label} on {target_origin})")
                         return None
 
                     try:
@@ -864,6 +929,7 @@ def _harvest_odeon_uk_jwt_with_browser(
                     has_cf = any("challenges.cloudflare.com" in fr.url for fr in page.frames)
                     on_challenge = ("Just a moment" in title) or has_cf
                     if step >= 7 and not on_challenge and not title and len(html) < 300:
+                        _log("warn", "system", f"JWT route returned empty page ({route_label} on {target_origin})")
                         return None
 
                     if step - last_click_step >= 5:
@@ -890,7 +956,8 @@ def _harvest_odeon_uk_jwt_with_browser(
                     page.wait_for_timeout(1000)
             finally:
                 ctx.close()
-    except Exception:
+    except Exception as exc:
+        _log("warn", "system", f"JWT browser route error ({route_label}): {type(exc).__name__}: {str(exc)[:180]}")
         return None
     finally:
         shutil.rmtree(prof_dir, ignore_errors=True)
@@ -944,6 +1011,7 @@ def _get_odeon_uk_general_proxies() -> list[str]:
             for cc in pf_countries
         ],
         ("https://cdn.jsdelivr.net/gh/proxifly/free-proxy-list@main/proxies/protocols/https/data.json", "pf_proto", 1),
+        ("https://cdn.jsdelivr.net/gh/proxifly/free-proxy-list@main/proxies/protocols/socks5/data.json", "pf_proto", 1),
         (
             "https://api.proxyscrape.com/v4/free-proxy-list/get?request=display_proxies&proxy_format=protocolipport&format=json&timeout=6000&country=gb,ie,de,nl,fr,es,it,pl,se,fi,no,dk,us,ca",
             "ps4",
@@ -954,15 +1022,23 @@ def _get_odeon_uk_general_proxies() -> list[str]:
             "gn",
             1,
         ),
+        (
+            "https://proxylist.geonode.com/api/proxy-list?limit=400&page=2&sort_by=lastChecked&sort_type=desc&protocols=http%2Chttps%2Csocks5",
+            "gn",
+            1,
+        ),
+        ("https://api.lumiproxy.com/web_v1/free-proxy/list?page_size=200&page=1", "lumi", 1),
         ("https://raw.githubusercontent.com/iplocate/free-proxy-list/main/protocols/https.txt", "ipl_https", 1),
-        ("https://www.sslproxies.org/", "html_tbl", 1),
+        ("https://raw.githubusercontent.com/monosans/proxy-list/main/proxies/https.txt", "ipl_https", 1),
+        ("https://raw.githubusercontent.com/vakhov/fresh-proxy-list/master/https.txt", "ipl_https", 1),
+        ("https://raw.githubusercontent.com/r00tee/Proxy-List/main/Https.txt", "ipl_https", 1),
         ("https://free-proxy-list.net/uk-proxy.html", "html_tbl", 1),
     ]
 
     def fetch_gen_spec(spec: tuple[str, str, int]) -> None:
         u, kind, prio = spec
         try:
-            r = SESSION.get(u, headers={"User-Agent": "Mozilla/5.0"}, timeout=4.5)
+            r = SESSION.get(u, headers={"User-Agent": "Mozilla/5.0"}, timeout=5, allow_redirects=True)
             if not r.ok:
                 return
             if kind == "pf":
@@ -984,6 +1060,15 @@ def _get_odeon_uk_general_proxies() -> list[str]:
                     if g.get("ip") and g.get("port") and cc in good_cc:
                         for pr in (g.get("protocols") or ["http"]):
                             add_gen(f"{pr}://{g['ip']}:{g['port']}", prio)
+            elif kind == "lumi":
+                for row in ((r.json().get("data") or {}).get("list") or []):
+                    ip = str(row.get("ip") or "").strip()
+                    port = row.get("port")
+                    cc = str(row.get("country") or "").upper()
+                    if ip and port and (not cc or cc in good_cc):
+                        pr_code = int(row.get("protocol") or 1)
+                        pr = "https" if pr_code == 2 else "socks5" if pr_code == 8 else "http"
+                        add_gen(f"{pr}://{ip}:{port}", prio)
             elif kind == "ipl_https":
                 for line in r.text.splitlines():
                     hp = re.sub(r"^https?://", "", line.strip(), flags=re.I)
@@ -1005,44 +1090,70 @@ def _get_odeon_uk_general_proxies() -> list[str]:
     with concurrent.futures.ThreadPoolExecutor(max_workers=14) as gp:
         list(gp.map(fetch_gen_spec, fetch_specs))
 
-    ranked = sorted(by_hp.items(), key=lambda kv: kv[1][1])[:750]
-    tcp_alive_urls: list[str] = []
-    tcp_lock = threading.Lock()
-
-    def tcp_check(item: tuple[str, tuple[str, int]]) -> None:
-        with tcp_lock:
-            if len(tcp_alive_urls) >= 85:
-                return
-        hp, (u, _) = item
-        if _tcp_probe_host_port(hp, 1.4):
-            with tcp_lock:
-                if len(tcp_alive_urls) < 85:
-                    tcp_alive_urls.append(u)
-
-    with concurrent.futures.ThreadPoolExecutor(max_workers=42) as tcp_pool:
-        list(tcp_pool.map(tcp_check, ranked))
-
+    ranked = sorted(by_hp.items(), key=lambda kv: kv[1][1])[:1800]
     healthy: list[str] = []
+    healthy_set: set[str] = set()
     h_lock = threading.Lock()
+    total_tcp_alive = 0
+    sample_err: list[str] = []
 
     def probe_px(px: str) -> None:
         with h_lock:
             if len(healthy) >= 20:
                 return
-        try:
-            hdrs = _odeon_rotating_headers(ODEON_UK_OCAPI_BASE)
-            st, _, txt = _http_via_proxy(f"{ODEON_UK_OCAPI_BASE}/sites", px, headers=hdrs, timeout=4)
-            if _is_valid_odeon_sites_probe(st, txt):
-                with h_lock:
-                    if len(healthy) < 20:
-                        healthy.append(px)
-        except Exception:
-            pass
+        last_exc: Optional[str] = None
+        for host_base in (ODEON_UK_OCAPI_BASE, ODEON_IE_OCAPI_BASE):
+            try:
+                hdrs = _odeon_rotating_headers(host_base)
+                st, _, txt = _http_via_proxy(f"{host_base}/sites", px, headers=hdrs, timeout=4.5)
+                if _is_valid_odeon_sites_probe(st, txt):
+                    with h_lock:
+                        if px not in healthy_set and len(healthy) < 20:
+                            healthy_set.add(px)
+                            healthy.append(px)
+                    return
+                last_exc = f"HTTP {st}"
+            except Exception as exc:
+                last_exc = f"{type(exc).__name__}: {str(exc)[:90]}"
+        if last_exc:
+            with h_lock:
+                if len(sample_err) < 2:
+                    sample_err.append(f"{px} -> {last_exc}")
 
-    with concurrent.futures.ThreadPoolExecutor(max_workers=32) as pool:
-        list(pool.map(probe_px, tcp_alive_urls[:85]))
+    waves = [(0, 800, 100), (800, 1800, 120)]
+    for start_i, end_i, tcp_cap in waves:
+        if len(healthy) >= 8:
+            break
+        slice_items = ranked[start_i:end_i]
+        if not slice_items:
+            continue
+        tcp_alive_urls: list[str] = []
+        tcp_lock = threading.Lock()
 
-    _log("info", "proxy", f"JWT/OCAPI general proxy probe: {len(by_hp)} collected, {len(tcp_alive_urls)} TCP alive -> {len(healthy)} healthy")
+        def tcp_check(item: tuple[str, tuple[str, int]]) -> None:
+            with tcp_lock:
+                if len(tcp_alive_urls) >= tcp_cap:
+                    return
+            hp, (u, _) = item
+            if _tcp_probe_host_port(hp, 1.4):
+                with tcp_lock:
+                    if len(tcp_alive_urls) < tcp_cap:
+                        tcp_alive_urls.append(u)
+
+        with concurrent.futures.ThreadPoolExecutor(max_workers=42) as tcp_pool:
+            list(tcp_pool.map(tcp_check, slice_items))
+        total_tcp_alive += len(tcp_alive_urls)
+
+        if tcp_alive_urls:
+            with concurrent.futures.ThreadPoolExecutor(max_workers=32) as pool:
+                list(pool.map(probe_px, tcp_alive_urls))
+
+    diag_suffix = f" · sample={'; '.join(sample_err)}" if (not healthy and sample_err) else ""
+    _log(
+        "info",
+        "proxy",
+        f"JWT/OCAPI general proxy probe: {len(by_hp)} collected, {total_tcp_alive} TCP alive -> {len(healthy)} healthy{diag_suffix}",
+    )
     _ODEON_UK_GEN_PROXIES_CACHE["proxies"] = healthy
     _ODEON_UK_GEN_PROXIES_CACHE["expires"] = time.time() + (720 if healthy else 60)
     return healthy
@@ -1084,10 +1195,10 @@ def get_odeon_uk_session(force_refresh: bool = False) -> Optional[dict[str, Any]
             if isinstance(p, str) and p.startswith(("http://", "https://", "socks5://", "socks4://")) and _has_any_uncooled_odeon_host(p)
         ]
         candidates: list[Optional[str]] = []
-        for c in [*healthy[:8], *seat_fallback[:6], None]:
+        for c in [*healthy[:10], *seat_fallback[:8], None]:
             if c not in candidates:
                 candidates.append(c)
-        candidates = candidates[:11]
+        candidates = candidates[:14]
 
         _log("info", "system", f"Harvesting fresh ODEON Turnstile JWT across {len(candidates)} route candidate(s)...")
         winner: dict[str, Optional[dict[str, Any]]] = {"sess": None}
@@ -1106,9 +1217,11 @@ def get_odeon_uk_session(force_refresh: bool = False) -> Optional[dict[str, Any]
                 tok = _harvest_odeon_uk_jwt_with_browser(px, site)
                 if tok:
                     exp = _decode_odeon_uk_jwt_exp(tok) or (time.time() + 10.5 * 3600)
+                    rem_m = max(1, int((exp - time.time()) / 60))
                     with idx_lock:
                         if winner["sess"] is None:
                             winner["sess"] = {"token": tok, "exp": exp, "proxy_url": px}
+                            _log("ok", "system", f"ODEON JWT harvested via {px or 'direct'} on {site} (~{rem_m}m valid)")
                     return
 
         workers = [0, 1] if len(candidates) > 1 else [0]
