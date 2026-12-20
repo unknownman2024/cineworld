@@ -47,25 +47,84 @@ USER_AGENT = (
 )
 
 INDIAN_LANGUAGES = {
-    "hindi", "tamil", "tamili", "telugu", "malayalam", "malajalam",
-    "punjabi", "panjabi", "pandžabi", "pundžabi", "kannada", "bengali",
-    "marathi", "gujarati", "urdu", "bhojpuri", "odia", "assamese",
-    "hi", "ta", "te", "ml", "pa", "kn",
+    "hindi",
+    "tamil",
+    "tamili",
+    "telugu",
+    "malayalam",
+    "malajalam",
+    "punjabi",
+    "panjabi",
+    "pandžabi",
+    "pundžabi",
+    "kannada",
+    "bengali",
+    "marathi",
+    "gujarati",
+    "urdu",
+    "bhojpuri",
+    "odia",
+    "assamese",
+    "hi",
+    "ta",
+    "te",
+    "ml",
+    "pa",
+    "kn",
 }
 
 KNOWN_INDIAN_TITLES = [
-    "eetha", "dhurandhar", "drishyam", "maatrubhumi", "manmadhan",
-    "ramayana: rise of a legend", "awarapan", "parasakthi", "bhoot bhangla",
-    "border 2", "mirzapur", "hanuman ansh", "operation mole", "cocktail 2",
-    "welcome to the jungle", "bethlehem kudumba unit", "o romeo", "toxic",
-    "carry on jatta", "dhamaal 4", "raja shivaji", "aadu 3", "rab da radio",
-    "jailer 2", "jana nayagan", "chhaava", "coolie", "saiyaara", "kantara",
-    "empuraan", "sitaare zameen par", "thudarum", "housefull 5", "sikandar",
-    "thug life", "good bad ugly", "vidaamuyarchi", "game changer",
-    "mardaani 3", "peddi", "sardar 2", "udta teer", "athiradi",
-    "pallichattambi", "mr bhaarath", "kabhi khushi kabhie gham",
-    "makkal kaavalan", "idupu kayitham", "gursheed mohamad singh",
-    "tamilfilm", "bollywood",
+    "eetha",
+    "dhurandhar",
+    "drishyam",
+    "maatrubhumi",
+    "manmadhan",
+    "ramayana: rise of a legend",
+    "awarapan",
+    "parasakthi",
+    "bhoot bhangla",
+    "border 2",
+    "mirzapur",
+    "hanuman ansh",
+    "operation mole",
+    "cocktail 2",
+    "welcome to the jungle",
+    "bethlehem kudumba unit",
+    "o romeo",
+    "toxic",
+    "carry on jatta",
+    "dhamaal 4",
+    "raja shivaji",
+    "aadu 3",
+    "rab da radio",
+    "jailer 2",
+    "jana nayagan",
+    "chhaava",
+    "coolie",
+    "saiyaara",
+    "kantara",
+    "empuraan",
+    "sitaare zameen par",
+    "thudarum",
+    "housefull 5",
+    "sikandar",
+    "thug life",
+    "good bad ugly",
+    "vidaamuyarchi",
+    "game changer",
+    "mardaani 3",
+    "peddi",
+    "sardar 2",
+    "udta teer",
+    "athiradi",
+    "pallichattambi",
+    "mr bhaarath",
+    "kabhi khushi kabhie gham",
+    "makkal kaavalan",
+    "idupu kayitham",
+    "gursheed mohamad singh",
+    "tamilfilm",
+    "bollywood",
 ]
 
 MAPPED_STATUSES = {"live_seatmap", "sold_out", "live_sales_count"}
@@ -74,15 +133,6 @@ MAPPED_STATUSES = {"live_seatmap", "sold_out", "live_sales_count"}
 def _log(level: str, category: str, msg: str) -> None:
     ts = dt.datetime.now(dt.timezone.utc).strftime("%H:%M:%S")
     print(f"[{ts}] [{level.upper():5s}] [{category:8s}] {msg}", flush=True)
-
-
-def _short_url(url: str, maxlen: int = 44) -> str:
-    s = url.split("://", 1)[-1]
-    if "?" in s:
-        s = s.split("?", 1)[0]
-    if len(s) > maxlen:
-        s = "..." + s[-(maxlen - 3):]
-    return s
 
 
 @dataclass
@@ -145,19 +195,43 @@ def is_indian_movie(
 # ---------------------------------------------------------------------------
 
 
-def _http_via_proxy(url: str, proxy_url: str, headers: Optional[dict[str, str]] = None, timeout: int = 8) -> tuple[int, str, str]:
+def _http_via_proxy(
+    url: str,
+    proxy_url: str,
+    headers: Optional[dict[str, str]] = None,
+    timeout: int = 8,
+) -> tuple[int, str, str]:
     proxies = {"http": proxy_url, "https": proxy_url}
     if cffi_requests is not None:
-        r = cffi_requests.get(url, impersonate="chrome", proxies=proxies, headers=headers, verify=False, timeout=timeout)
+        r = cffi_requests.get(
+            url,
+            impersonate="chrome",
+            proxies=proxies,
+            headers=headers,
+            verify=False,
+            timeout=timeout,
+        )
         return r.status_code, str(r.url), r.text
     r = SESSION.get(url, proxies=proxies, headers=headers, verify=False, timeout=timeout)
     return r.status_code, str(r.url), r.text
 
 
-def _http_via_proxy_ex(url: str, proxy_url: str, headers: Optional[dict[str, str]] = None, timeout: int = 8) -> tuple[int, str, str, Optional[int]]:
+def _http_via_proxy_ex(
+    url: str,
+    proxy_url: str,
+    headers: Optional[dict[str, str]] = None,
+    timeout: int = 8,
+) -> tuple[int, str, str, Optional[int]]:
     proxies = {"http": proxy_url, "https": proxy_url}
     if cffi_requests is not None:
-        r = cffi_requests.get(url, impersonate="chrome", proxies=proxies, headers=headers, verify=False, timeout=timeout)
+        r = cffi_requests.get(
+            url,
+            impersonate="chrome",
+            proxies=proxies,
+            headers=headers,
+            verify=False,
+            timeout=timeout,
+        )
     else:
         r = SESSION.get(url, proxies=proxies, headers=headers, verify=False, timeout=timeout)
     raw_ra = r.headers.get("retry-after") if getattr(r, "headers", None) else None
@@ -172,9 +246,19 @@ class _ThreadedHTTPServer(socketserver.ThreadingMixIn, socketserver.TCPServer):
 
 def _start_connect_forwarder(proxy_url: str) -> tuple[_ThreadedHTTPServer, int]:
     u = urllib.parse.urlparse(proxy_url)
+    proto = (u.scheme or "http").lower()
     up_host = u.hostname or ""
-    up_port = u.port or (443 if u.scheme == "https" else 80)
-    use_tls = u.scheme == "https"
+    up_port = u.port or (443 if proto == "https" else 1080 if proto.startswith("socks") else 80)
+    use_tls = proto == "https"
+
+    def _recv_exact(sock_obj: socket.socket, n: int) -> bytes:
+        out = b""
+        while len(out) < n:
+            chunk = sock_obj.recv(n - len(out))
+            if not chunk:
+                raise EOFError("unexpected EOF")
+            out += chunk
+        return out
 
     class ConnectHandler(BaseHTTPRequestHandler):
         def log_message(self, format: str, *args: Any) -> None:  # noqa: A002
@@ -182,34 +266,80 @@ def _start_connect_forwarder(proxy_url: str) -> tuple[_ThreadedHTTPServer, int]:
 
         def do_CONNECT(self) -> None:
             target = self.path
-            host_only = target.split(":")[0].lower()
-            if re.search(r"gvt1\.com|googleapis\.com|gstatic\.com|googletagmanager|google-analytics|facebook|doubleclick|cookielaw|onetrust|sentry", host_only):
+            raw_h, _, raw_p = target.rpartition(":")
+            host_only = (raw_h or target).strip("[]").lower()
+            try:
+                port_num = int(raw_p) if raw_p.isdigit() else 443
+            except Exception:
+                port_num = 443
+            if re.search(
+                r"gvt1\.com|googleapis\.com|gstatic\.com|googletagmanager|google-analytics|facebook|doubleclick|cookielaw|onetrust|sentry",
+                host_only,
+            ):
                 self.send_error(403)
                 return
+            up_sock: Optional[socket.socket] = None
             try:
-                raw_sock = socket.create_connection((up_host, up_port), timeout=12)
-                if use_tls:
-                    ctx = ssl.create_default_context()
-                    ctx.check_hostname = False
-                    ctx.verify_mode = ssl.CERT_NONE
-                    up_sock: socket.socket = ctx.wrap_socket(raw_sock, server_hostname=up_host)
-                else:
+                raw_sock = socket.create_connection((up_host, up_port), timeout=14)
+                rest = b""
+                if proto == "socks5":
                     up_sock = raw_sock
-                up_sock.sendall(f"CONNECT {target} HTTP/1.1\r\nHost: {target}\r\n\r\n".encode("latin1"))
-                buf = b""
-                while b"\r\n\r\n" not in buf:
-                    chunk = up_sock.recv(4096)
-                    if not chunk:
+                    up_sock.sendall(b"\x05\x01\x00")
+                    ver_rep = _recv_exact(up_sock, 2)
+                    if ver_rep[0] != 5 or ver_rep[1] == 0xFF:
+                        raise RuntimeError("SOCKS5 auth rejected")
+                    host_b = host_only.encode("utf-8")
+                    req = bytes([5, 1, 0, 3, len(host_b)]) + host_b + port_num.to_bytes(2, "big")
+                    up_sock.sendall(req)
+                    hdr4 = _recv_exact(up_sock, 4)
+                    if hdr4[1] != 0:
+                        raise RuntimeError("SOCKS5 connect failed")
+                    atyp = hdr4[3]
+                    if atyp == 1:
+                        _recv_exact(up_sock, 6)
+                    elif atyp == 4:
+                        _recv_exact(up_sock, 18)
+                    elif atyp == 3:
+                        dlen = _recv_exact(up_sock, 1)[0]
+                        _recv_exact(up_sock, dlen + 2)
+                    else:
+                        raise RuntimeError("SOCKS5 bad atyp")
+                elif proto == "socks4":
+                    up_sock = raw_sock
+                    if re.match(r"^\d+\.\d+\.\d+\.\d+$", host_only):
+                        ip_bytes = bytes(int(x) for x in host_only.split("."))
+                        up_sock.sendall(bytes([4, 1]) + port_num.to_bytes(2, "big") + ip_bytes + b"\x00")
+                    else:
+                        up_sock.sendall(
+                            bytes([4, 1]) + port_num.to_bytes(2, "big") + b"\x00\x00\x00\x01\x00" + host_only.encode("utf-8") + b"\x00"
+                        )
+                    rep8 = _recv_exact(up_sock, 8)
+                    if rep8[1] != 0x5A:
+                        raise RuntimeError("SOCKS4 connect rejected")
+                else:
+                    if use_tls:
+                        ctx = ssl.create_default_context()
+                        ctx.check_hostname = False
+                        ctx.verify_mode = ssl.CERT_NONE
+                        up_sock = ctx.wrap_socket(raw_sock, server_hostname=up_host)
+                    else:
+                        up_sock = raw_sock
+                    up_sock.sendall(f"CONNECT {host_only}:{port_num} HTTP/1.1\r\nHost: {host_only}:{port_num}\r\n\r\n".encode("latin1"))
+                    buf = b""
+                    while b"\r\n\r\n" not in buf:
+                        chunk = up_sock.recv(4096)
+                        if not chunk:
+                            up_sock.close()
+                            self.send_error(502)
+                            return
+                        buf += chunk
+                    hdr, rest = buf.split(b"\r\n\r\n", 1)
+                    first_line = hdr.decode("latin1", errors="ignore").split("\r\n", 1)[0]
+                    if "200" not in first_line:
                         up_sock.close()
                         self.send_error(502)
                         return
-                    buf += chunk
-                hdr, rest = buf.split(b"\r\n\r\n", 1)
-                first_line = hdr.decode("latin1", errors="ignore").split("\r\n", 1)[0]
-                if "200" not in first_line:
-                    up_sock.close()
-                    self.send_error(502)
-                    return
+
                 self.connection.sendall(b"HTTP/1.1 200 Connection Established\r\n\r\n")
                 if rest:
                     self.connection.sendall(rest)
@@ -226,6 +356,11 @@ def _start_connect_forwarder(proxy_url: str) -> tuple[_ThreadedHTTPServer, int]:
                             return
                         other.sendall(data)
             except Exception:
+                if up_sock is not None:
+                    try:
+                        up_sock.close()
+                    except Exception:
+                        pass
                 try:
                     self.send_error(502)
                 except Exception:
@@ -252,8 +387,17 @@ ODEON_UK_UA = (
 )
 ODEON_IE_SITE_IDS = {"031", "033", "061", "071", "072", "073", "074", "075", "076", "077", "078"}
 ODEON_IE_CITIES = {
-    "coolock", "blanchardstown", "newbridge", "cavan", "limerick",
-    "portlaoise", "naas", "waterford", "stillorgan", "dublin", "charlestown",
+    "coolock",
+    "blanchardstown",
+    "newbridge",
+    "cavan",
+    "limerick",
+    "portlaoise",
+    "naas",
+    "waterford",
+    "stillorgan",
+    "dublin",
+    "charlestown",
 }
 
 _ODEON_UK_JWT_LOCK = threading.Lock()
@@ -299,7 +443,7 @@ def clear_caches(target: str = "all") -> None:
             ODEON_UK_SEAT_PROXIES_DISK_CACHE,
             Path("/tmp/odeon_uk_seat_proxies.json"),
             ODEON_UK_CIDR_DISK_CACHE,
-            ODEON_UK_JWT_DISK_CACHE,
+            Path("/tmp/odeon_uk_ocapi_jwt.json"),
         ):
             try:
                 p.unlink(missing_ok=True)
@@ -307,14 +451,33 @@ def clear_caches(target: str = "all") -> None:
                 pass
     _log("info", "cache", f"Cleared {target} caches")
 
-
 _ODEON_ROTATING_PROFILES: tuple[dict[str, str], ...] = (
-    {"ua": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/133.0.0.0 Safari/537.36", "sec_ch_ua": '"Not(A:Brand";v="99", "Google Chrome";v="133", "Chromium";v="133"', "sec_ch_platform": '"Windows"'},
-    {"ua": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/132.0.0.0 Safari/537.36", "sec_ch_ua": '"Not A(Brand";v="8", "Chromium";v="132", "Google Chrome";v="132"', "sec_ch_platform": '"macOS"'},
-    {"ua": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/132.0.0.0 Safari/537.36 Edg/132.0.0.0", "sec_ch_ua": '"Not A(Brand";v="8", "Chromium";v="132", "Microsoft Edge";v="132"', "sec_ch_platform": '"Windows"'},
-    {"ua": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:135.0) Gecko/20100101 Firefox/135.0"},
-    {"ua": "Mozilla/5.0 (Macintosh; Intel Mac OS X 14.7; rv:134.0) Gecko/20100101 Firefox/134.0"},
-    {"ua": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36", "sec_ch_ua": '"Google Chrome";v="131", "Chromium";v="131", "Not_A Brand";v="24"', "sec_ch_platform": '"Linux"'},
+    {
+        "ua": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/133.0.0.0 Safari/537.36",
+        "sec_ch_ua": '"Not(A:Brand";v="99", "Google Chrome";v="133", "Chromium";v="133"',
+        "sec_ch_platform": '"Windows"',
+    },
+    {
+        "ua": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/132.0.0.0 Safari/537.36",
+        "sec_ch_ua": '"Not A(Brand";v="8", "Chromium";v="132", "Google Chrome";v="132"',
+        "sec_ch_platform": '"macOS"',
+    },
+    {
+        "ua": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/132.0.0.0 Safari/537.36 Edg/132.0.0.0",
+        "sec_ch_ua": '"Not A(Brand";v="8", "Chromium";v="132", "Microsoft Edge";v="132"',
+        "sec_ch_platform": '"Windows"',
+    },
+    {
+        "ua": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:135.0) Gecko/20100101 Firefox/135.0",
+    },
+    {
+        "ua": "Mozilla/5.0 (Macintosh; Intel Mac OS X 14.7; rv:134.0) Gecko/20100101 Firefox/134.0",
+    },
+    {
+        "ua": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
+        "sec_ch_ua": '"Google Chrome";v="131", "Chromium";v="131", "Not_A Brand";v="24"',
+        "sec_ch_platform": '"Linux"',
+    },
 )
 _ODEON_HEADER_SEQ = 0
 _ODEON_SEAT_RUN_SEQ = 0
@@ -338,7 +501,9 @@ def _odeon_origin_for_host(host_base: str) -> tuple[str, str]:
     return "https://www.odeon.co.uk", "https://www.odeon.co.uk/"
 
 
-def _odeon_rotating_headers(host_base: str, token: Optional[str] = None, seed: Optional[int] = None) -> dict[str, str]:
+def _odeon_rotating_headers(
+    host_base: str, token: Optional[str] = None, seed: Optional[int] = None
+) -> dict[str, str]:
     global _ODEON_HEADER_SEQ
     if seed is None:
         _ODEON_HEADER_SEQ = (_ODEON_HEADER_SEQ + 1) % len(_ODEON_ROTATING_PROFILES)
@@ -403,7 +568,9 @@ def _has_any_uncooled_odeon_host(px: str) -> bool:
     return any(not _is_odeon_uk_proxy_cooled(px, h) for h in ODEON_OCAPI_HOSTS)
 
 
-def _cool_odeon_uk_proxy(px: str, seconds: int, host_base: str = ODEON_UK_OCAPI_BASE, scope: str = "ip") -> None:
+def _cool_odeon_uk_proxy(
+    px: str, seconds: int, host_base: str = ODEON_UK_OCAPI_BASE, scope: str = "ip"
+) -> None:
     capped_sec = min(3600, max(15, seconds))
     nxt = time.time() + capped_sec
     key = f"{host_base}|{px}" if scope == "url" else _odeon_cooldown_key(host_base, px)
@@ -437,7 +604,11 @@ def _write_odeon_uk_avail_disk() -> None:
     try:
         cutoff_s = time.time() - ODEON_AVAIL_STALE_FALLBACK_SEC
         items = sorted(
-            [(sid, val) for sid, val in _ODEON_UK_AVAIL_CACHE.items() if val[1] > cutoff_s and (val[2].get("seatAvailabilities") or [])],
+            [
+                (sid, val)
+                for sid, val in _ODEON_UK_AVAIL_CACHE.items()
+                if val[1] > cutoff_s and (val[2].get("seatAvailabilities") or [])
+            ],
             key=lambda kv: kv[1][1],
             reverse=True,
         )[:800]
@@ -463,7 +634,11 @@ def _read_odeon_uk_seat_proxy_disk() -> list[str]:
                         _ODEON_UK_PROXY_COOLDOWN_UNTIL[norm_key] = until_sec
                 else:
                     _ODEON_UK_PROXY_COOLDOWN_UNTIL[_odeon_cooldown_key(ODEON_UK_OCAPI_BASE, key)] = until_sec
-        found = [p for p in (raw.get("proxies") or []) if isinstance(p, str) and p.startswith(("http://", "https://", "socks5://", "socks4://"))]
+        found = [
+            p
+            for p in (raw.get("proxies") or [])
+            if isinstance(p, str) and p.startswith(("http://", "https://", "socks5://", "socks4://"))
+        ]
         _ODEON_UK_KNOWN_SEAT_PROXIES.update(found)
         return found
     except Exception:
@@ -473,9 +648,15 @@ def _read_odeon_uk_seat_proxy_disk() -> list[str]:
 def _write_odeon_uk_seat_proxy_disk(proxies: list[str]) -> None:
     try:
         now_ms = int(time.time() * 1000)
-        cooldowns = {key: int(until * 1000) for key, until in _ODEON_UK_PROXY_COOLDOWN_UNTIL.items() if int(until * 1000) > now_ms}
-        all_known = list(dict.fromkeys([*proxies, *sorted(_ODEON_UK_KNOWN_SEAT_PROXIES)]))[:60]
-        ODEON_UK_SEAT_PROXIES_DISK_CACHE.write_text(json.dumps({"proxies": all_known, "cooldowns": cooldowns}), encoding="utf-8")
+        cooldowns = {
+            key: int(until * 1000)
+            for key, until in _ODEON_UK_PROXY_COOLDOWN_UNTIL.items()
+            if int(until * 1000) > now_ms
+        }
+        all_known = list(dict.fromkeys([*proxies, *sorted(_ODEON_UK_KNOWN_SEAT_PROXIES)]))[:150]
+        ODEON_UK_SEAT_PROXIES_DISK_CACHE.write_text(
+            json.dumps({"proxies": all_known, "cooldowns": cooldowns}), encoding="utf-8"
+        )
     except Exception:
         pass
 
@@ -495,7 +676,10 @@ def _decode_odeon_uk_jwt_exp(token: str) -> Optional[float]:
 
 def _resolve_patchright_chrome_path() -> Optional[str]:
     try:
-        candidates = [Path("/ms-playwright"), Path.home() / ".cache" / "ms-playwright"]
+        candidates = [
+            Path("/ms-playwright"),
+            Path.home() / ".cache" / "ms-playwright",
+        ]
         env_pw = os.environ.get("PLAYWRIGHT_BROWSERS_PATH", "").strip()
         if env_pw and env_pw != "0":
             candidates.insert(0, Path(env_pw))
@@ -518,7 +702,13 @@ def _ensure_patchright_chrome_path() -> Optional[str]:
     if existing:
         return existing
     try:
-        subprocess.run([sys.executable, "-m", "patchright", "install", "chromium"], timeout=120, check=False, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+        subprocess.run(
+            [sys.executable, "-m", "patchright", "install", "chromium"],
+            timeout=120,
+            check=False,
+            stdout=subprocess.DEVNULL,
+            stderr=subprocess.DEVNULL,
+        )
     except Exception:
         pass
     existing = _resolve_patchright_chrome_path()
@@ -528,24 +718,52 @@ def _ensure_patchright_chrome_path() -> Optional[str]:
     return fallback if os.path.exists(fallback) else None
 
 
-# ---------------------------------------------------------------------------
-# TURNSTILE JWT HARVESTER (v2 — showtimes pages + response/cookie capture)
-# ---------------------------------------------------------------------------
-
-ODEON_UK_PROFILE_DIR = "/tmp/odeon_uk_py_prof"
+_ODEON_BROWSER_UA_CACHE: Optional[str] = None
 
 
-def _harvest_odeon_uk_jwt_with_browser(proxy_url: Optional[str]) -> Optional[str]:
+def _resolve_odeon_browser_ua(exec_path: Optional[str]) -> str:
+    global _ODEON_BROWSER_UA_CACHE
+    if _ODEON_BROWSER_UA_CACHE:
+        return _ODEON_BROWSER_UA_CACHE
+    if exec_path:
+        try:
+            out = subprocess.check_output([exec_path, "--version"], text=True, timeout=4, stderr=subprocess.DEVNULL).strip()
+            m = re.search(r"(\d+)\.\d+\.\d+", out)
+            if m:
+                _ODEON_BROWSER_UA_CACHE = (
+                    f"Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/{m.group(1)}.0.0.0 Safari/537.36"
+                )
+                return _ODEON_BROWSER_UA_CACHE
+        except Exception:
+            pass
+    return ODEON_UK_UA
+
+
+def _is_valid_odeon_sites_probe(status: int, text: str) -> bool:
+    if not text or "Attention Required" in text or "Just a moment" in text:
+        return False
+    if status == 200:
+        return '"sites"' in text or '"correlationId"' in text
+    if status == 401:
+        return '"correlationId"' in text or "Vista" in text
+    return False
+
+
+def _harvest_odeon_uk_jwt_with_browser(
+    proxy_url: Optional[str], target_origin: str = "https://www.odeon.co.uk"
+) -> Optional[str]:
     sync_pw = None
     try:
         from patchright.sync_api import sync_playwright as _patchright_sync  # type: ignore
+
         sync_pw = _patchright_sync
     except ImportError:
         try:
             from playwright.sync_api import sync_playwright as _pw_sync  # type: ignore
+
             sync_pw = _pw_sync
         except ImportError:
-            _log("error", "system", "  No Playwright/Patchright available")
+            _log("error", "system", "Neither patchright nor playwright is installed for Turnstile JWT harvest")
             return None
 
     srv: Optional[_ThreadedHTTPServer] = None
@@ -554,16 +772,16 @@ def _harvest_odeon_uk_jwt_with_browser(proxy_url: Optional[str]) -> Optional[str
         try:
             srv, lport = _start_connect_forwarder(proxy_url)
             proxy_cfg = {"server": f"http://127.0.0.1:{lport}"}
-            _log("info", "system", f"  Local CONNECT forwarder ready on port {lport}")
-        except Exception as exc:
-            _log("warn", "system", f"  Forwarder start failed: {type(exc).__name__}")
+        except Exception:
             srv = None
             proxy_cfg = None
 
-    # Stable path — actions/cache persists Turnstile clearance across runs
-    prof_dir = ODEON_UK_PROFILE_DIR
+    prof_dir = f"/tmp/odeon_uk_py_prof_{int(time.time() * 1000)}_{os.getpid()}_{threading.get_ident()}"
     os.makedirs(prof_dir, exist_ok=True)
     exec_path = _ensure_patchright_chrome_path()
+    ua = _resolve_odeon_browser_ua(exec_path)
+    has_display = bool(os.environ.get("DISPLAY", "").strip())
+    is_ie_target = "odeoncinemas.ie" in target_origin
     captured: dict[str, Optional[str]] = {"token": None}
 
     def consider_tok(cand: Optional[str]) -> None:
@@ -573,41 +791,18 @@ def _harvest_odeon_uk_jwt_with_browser(proxy_url: Optional[str]) -> Optional[str
         if not re.match(r"^eyJ[A-Za-z0-9_-]{30,}\.[A-Za-z0-9_-]{20,}\.[A-Za-z0-9_-]{20,}$", clean):
             return
         exp = _decode_odeon_uk_jwt_exp(clean)
-        if exp and (exp - time.time()) > 600:
+        if exp and (exp - time.time()) > 1800:
             captured["token"] = clean
-            _log("ok", "system", f"  JWT captured ({(exp - time.time()) / 60:.0f}m valid)")
-
-    def capture_request(req) -> None:
-        try:
-            auth = req.headers.get("authorization")
-            if auth:
-                consider_tok(auth)
-        except Exception:
-            pass
-
-    def capture_response(resp) -> None:
-        try:
-            if resp.status >= 500:
-                return
-            cl = resp.headers.get("content-length")
-            if cl and cl.isdigit() and int(cl) > 5_000_000:
-                return
-            body = resp.text()
-            if "eyJ" in body:
-                for tok in re.findall(r"eyJ[A-Za-z0-9_-]{30,}\.[A-Za-z0-9_-]{20,}\.[A-Za-z0-9_-]{20,}", body):
-                    consider_tok(tok)
-        except Exception:
-            pass
-
-    overall_deadline = time.time() + 150.0
 
     try:
         with sync_pw() as p:
+            args = [] if has_display else ["--headless=new"]
+            args.extend(["--no-sandbox", f"--user-agent={ua}"])
             launch_kwargs: dict[str, Any] = {
-                "headless": False,  # xvfb-run provides display on CI
-                "args": ["--no-sandbox", f"--user-agent={ODEON_UK_UA}"],
-                "locale": "en-GB",
-                "timezone_id": "Europe/London",
+                "headless": False,
+                "args": args,
+                "locale": "en-IE" if is_ie_target else "en-GB",
+                "timezone_id": "Europe/Dublin" if is_ie_target else "Europe/London",
                 "viewport": {"width": 1366, "height": 768},
             }
             if exec_path:
@@ -615,118 +810,90 @@ def _harvest_odeon_uk_jwt_with_browser(proxy_url: Optional[str]) -> Optional[str
             if proxy_cfg:
                 launch_kwargs["proxy"] = proxy_cfg
 
-            _log("info", "system", "  Launching Chromium...")
             ctx = p.chromium.launch_persistent_context(prof_dir, **launch_kwargs)
-            _log("ok", "system", "  Chromium launched")
             try:
                 page = ctx.pages[0] if ctx.pages else ctx.new_page()
-                page.on("request", capture_request)
-                page.on("response", capture_response)
+                page.on("request", lambda req: consider_tok(req.headers.get("authorization")))
+                try:
+                    page.goto(f"{target_origin}/", wait_until="domcontentloaded", timeout=20000)
+                except Exception:
+                    pass
 
-                # Showtimes / cinema detail pages fire OCAPI requests with JWT
-                target_urls = [
-                    "https://www.odeon.co.uk/cinemas/odeon-luxe-leicester-square/",
-                    "https://www.odeon.co.uk/cinemas/odeon-tottenham-court-road/",
-                    "https://www.odeon.co.uk/cinemas/",
-                    "https://www.odeon.co.uk/",
-                ]
-
-                for url in target_urls:
-                    if captured["token"] or time.time() > overall_deadline:
-                        break
+                last_click_step = -10
+                tried_cinemas = False
+                for step in range(22):
+                    if captured["token"]:
+                        return captured["token"]
                     try:
-                        _log("info", "system", f"  -> goto {_short_url(url, 60)}")
-                        page.goto(url, wait_until="domcontentloaded", timeout=25000)
-                    except Exception as exc:
-                        _log("warn", "system", f"  -> goto failed: {type(exc).__name__}")
-                        continue
+                        title = page.title()
+                    except Exception:
+                        title = ""
+                    if "Attention Required" in title:
+                        return None
 
-                    last_click_step = -10
-                    for step in range(22):
-                        if captured["token"]:
-                            return captured["token"]
-                        if time.time() > overall_deadline:
-                            _log("warn", "system", "  Overall deadline reached")
-                            break
+                    try:
+                        html = page.content()
+                    except Exception:
+                        html = ""
+                    for tok in re.findall(r"eyJ[A-Za-z0-9_-]{30,}\.[A-Za-z0-9_-]{20,}\.[A-Za-z0-9_-]{20,}", html):
+                        consider_tok(tok)
+                    if captured["token"]:
+                        return captured["token"]
 
-                        # Storage inspection
-                        try:
-                            storage_toks = page.evaluate(
-                                """() => {
-                                    const out = [];
-                                    for (const s of [window.localStorage, window.sessionStorage]) {
-                                        try {
-                                            for (let k = 0; k < s.length; k++) {
-                                                const v = s.getItem(s.key(k)) || '';
-                                                const ms = v.match(/eyJ[A-Za-z0-9_-]{30,}\\.[A-Za-z0-9_-]{20,}\\.[A-Za-z0-9_-]{20,}/g);
-                                                if (ms) out.push(...ms);
-                                            }
-                                        } catch (e) {}
+                    try:
+                        storage_toks = page.evaluate(
+                            """() => {
+                                const out = [];
+                                for (const s of [window.localStorage, window.sessionStorage]) {
+                                    for (let k = 0; k < s.length; k++) {
+                                        const v = s.getItem(s.key(k)) || '';
+                                        const ms = v.match(/eyJ[A-Za-z0-9_-]{30,}\\.[A-Za-z0-9_-]{20,}\\.[A-Za-z0-9_-]{20,}/g);
+                                        if (ms) out.push(...ms);
                                     }
-                                    return out;
-                                }"""
-                            )
-                            for tok in storage_toks or []:
-                                consider_tok(tok)
-                        except Exception:
-                            pass
-                        if captured["token"]:
-                            return captured["token"]
+                                }
+                                return out;
+                            }"""
+                        )
+                        for tok in storage_toks or []:
+                            consider_tok(tok)
+                    except Exception:
+                        pass
+                    if captured["token"]:
+                        return captured["token"]
 
-                        # Cookies
-                        try:
-                            for c in ctx.cookies():
-                                if c.value and "eyJ" in c.value:
-                                    for tok in re.findall(r"eyJ[A-Za-z0-9_-]{30,}\.[A-Za-z0-9_-]{20,}\.[A-Za-z0-9_-]{20,}", c.value):
-                                        consider_tok(tok)
-                        except Exception:
-                            pass
+                    has_cf = any("challenges.cloudflare.com" in fr.url for fr in page.frames)
+                    on_challenge = ("Just a moment" in title) or has_cf
+                    if step >= 7 and not on_challenge and not title and len(html) < 300:
+                        return None
 
-                        # Click visible Turnstile challenge
-                        if step - last_click_step >= 3:
-                            for fr in page.frames:
+                    if step - last_click_step >= 5:
+                        for fr in page.frames:
+                            if "challenges.cloudflare.com" in fr.url:
                                 try:
-                                    if "challenges.cloudflare.com" in fr.url or "turnstile" in fr.url.lower():
-                                        box = fr.locator("input[type=checkbox], label, body").first.bounding_box()
-                                        if box:
-                                            cx = box["x"] + (28 if box["width"] > 100 else box["width"] / 2)
-                                            cy = box["y"] + box["height"] / 2
-                                            page.mouse.move(cx, cy, steps=6)
-                                            page.mouse.click(cx, cy)
-                                            last_click_step = step
-                                            _log("info", "system", f"  Clicked challenge at ({cx:.0f}, {cy:.0f})")
-                                            break
+                                    box = fr.locator("input[type=checkbox], label, body").first.bounding_box()
+                                    if box:
+                                        cx = box["x"] + (28 if box["width"] > 100 else box["width"] / 2)
+                                        cy = box["y"] + box["height"] / 2
+                                        page.mouse.move(cx, cy, steps=6)
+                                        page.mouse.click(cx, cy)
+                                        last_click_step = step
+                                        break
                                 except Exception:
                                     pass
 
-                        # Scroll to trigger lazy API calls
-                        if step == 6:
-                            try:
-                                page.evaluate("() => window.scrollTo(0, document.body.scrollHeight)")
-                            except Exception:
-                                pass
-
-                        # Click "Book" to force showtimes API fetch
-                        if step == 12:
-                            try:
-                                btns = page.locator("a[href*='book'], button:has-text('Book'), button:has-text('Book tickets')")
-                                if btns.count() > 0:
-                                    btns.first.click(timeout=2500)
-                                    _log("info", "system", "  Clicked Book button")
-                            except Exception:
-                                pass
-
-                        page.wait_for_timeout(1000)
+                    if not tried_cinemas and step >= 14 and not on_challenge and not captured["token"]:
+                        tried_cinemas = True
+                        try:
+                            page.goto(f"{target_origin}/cinemas/", wait_until="domcontentloaded", timeout=14000)
+                        except Exception:
+                            pass
+                    page.wait_for_timeout(1000)
             finally:
-                try:
-                    ctx.close()
-                except Exception:
-                    pass
-    except Exception as exc:
-        _log("warn", "system", f"  Browser harvest exception: {type(exc).__name__}: {str(exc)[:200]}")
+                ctx.close()
+    except Exception:
         return None
     finally:
-        # NOTE: do NOT rmtree profile dir — it is cached across runs by actions/cache
+        shutil.rmtree(prof_dir, ignore_errors=True)
         if srv is not None:
             try:
                 srv.shutdown()
@@ -736,83 +903,149 @@ def _harvest_odeon_uk_jwt_with_browser(proxy_url: Optional[str]) -> Optional[str
     return captured["token"]
 
 
-# ---------------------------------------------------------------------------
-# GENERAL PROXY POOL
-# ---------------------------------------------------------------------------
-
-
 def _get_odeon_uk_general_proxies() -> list[str]:
     if _ODEON_UK_GEN_PROXIES_CACHE["proxies"] and time.time() < _ODEON_UK_GEN_PROXIES_CACHE["expires"]:
         return list(_ODEON_UK_GEN_PROXIES_CACHE["proxies"])
 
     _read_odeon_uk_seat_proxy_disk()
-    raw_list: list[str] = []
+    good_cc = {
+        "GB", "UK", "IE", "DE", "NL", "FR", "ES", "IT", "PL", "SE", "FI", "NO", "DK", "CH", "AT", "BE", "PT", "CZ", "US", "CA",
+    }
+    by_hp: dict[str, tuple[str, int]] = {}
+    hp_lock = threading.Lock()
 
-    def add_gen(p: str) -> None:
-        clean = (p or "").strip()
-        if clean.startswith(("http://", "https://")) and clean not in raw_list:
-            raw_list.append(clean)
+    def add_gen(p: str, prio: int = 2) -> None:
+        m = re.match(r"^(https?|socks[45])://(\d+\.\d+\.\d+\.\d+:\d+)$", (p or "").strip(), re.I)
+        if not m:
+            return
+        proto = m.group(1).lower()
+        hp = m.group(2)
+        clean = f"{proto}://{hp}"
+        if clean in _ODEON_UK_KNOWN_SEAT_PROXIES:
+            return
+        adj = prio + (0 if proto == "https" else 1 if proto == "socks5" else 2)
+        with hp_lock:
+            prev = by_hp.get(hp)
+            if not prev or adj < prev[1]:
+                by_hp[hp] = (clean, adj)
 
     v = os.environ.get("NORDIC_PROXY_URL", "").strip()
     if v:
-        add_gen(v)
+        add_gen(v, 0)
 
-    urls = [
-        "https://cdn.jsdelivr.net/gh/proxifly/free-proxy-list@main/proxies/countries/DE/data.json",
-        "https://cdn.jsdelivr.net/gh/proxifly/free-proxy-list@main/proxies/countries/NL/data.json",
-        "https://cdn.jsdelivr.net/gh/proxifly/free-proxy-list@main/proxies/countries/FR/data.json",
-        "https://cdn.jsdelivr.net/gh/proxifly/free-proxy-list@main/proxies/countries/US/data.json",
-        "https://cdn.jsdelivr.net/gh/proxifly/free-proxy-list@main/proxies/countries/FI/data.json",
-        "https://cdn.jsdelivr.net/gh/proxifly/free-proxy-list@main/proxies/countries/SE/data.json",
-        "https://cdn.jsdelivr.net/gh/proxifly/free-proxy-list@main/proxies/countries/NO/data.json",
-        "https://cdn.jsdelivr.net/gh/proxifly/free-proxy-list@main/proxies/countries/GB/data.json",
+    pf_countries = ["GB", "IE", "DE", "NL", "FR", "ES", "IT", "PL", "SE", "FI", "NO", "DK", "CH", "AT", "US", "CA"]
+    fetch_specs: list[tuple[str, str, int]] = [
+        *[
+            (
+                f"https://cdn.jsdelivr.net/gh/proxifly/free-proxy-list@main/proxies/countries/{cc}/data.json",
+                "pf",
+                0 if cc in ("GB", "IE") else 1,
+            )
+            for cc in pf_countries
+        ],
+        ("https://cdn.jsdelivr.net/gh/proxifly/free-proxy-list@main/proxies/protocols/https/data.json", "pf_proto", 1),
+        (
+            "https://api.proxyscrape.com/v4/free-proxy-list/get?request=display_proxies&proxy_format=protocolipport&format=json&timeout=6000&country=gb,ie,de,nl,fr,es,it,pl,se,fi,no,dk,us,ca",
+            "ps4",
+            1,
+        ),
+        (
+            "https://proxylist.geonode.com/api/proxy-list?limit=400&page=1&sort_by=lastChecked&sort_type=desc&protocols=http%2Chttps%2Csocks5",
+            "gn",
+            1,
+        ),
+        ("https://raw.githubusercontent.com/iplocate/free-proxy-list/main/protocols/https.txt", "ipl_https", 1),
+        ("https://www.sslproxies.org/", "html_tbl", 1),
+        ("https://free-proxy-list.net/uk-proxy.html", "html_tbl", 1),
     ]
 
-    def fetch_gen(u: str) -> list[str]:
+    def fetch_gen_spec(spec: tuple[str, str, int]) -> None:
+        u, kind, prio = spec
         try:
-            r = SESSION.get(u, timeout=4.5)
-            if r.ok:
-                return [row.get("proxy") or "" for row in r.json()]
+            r = SESSION.get(u, headers={"User-Agent": "Mozilla/5.0"}, timeout=4.5)
+            if not r.ok:
+                return
+            if kind == "pf":
+                for row in r.json():
+                    if row.get("proxy"):
+                        add_gen(row["proxy"], prio)
+            elif kind == "pf_proto":
+                for row in r.json():
+                    cc = str((row.get("geolocation") or {}).get("country") or "").upper()
+                    if row.get("proxy"):
+                        add_gen(row["proxy"], 0 if cc in good_cc else 2)
+            elif kind == "ps4":
+                for row in (r.json().get("proxies") or []):
+                    if row.get("proxy"):
+                        add_gen(row["proxy"], prio)
+            elif kind == "gn":
+                for g in (r.json().get("data") or []):
+                    cc = str(g.get("country") or "").upper()
+                    if g.get("ip") and g.get("port") and cc in good_cc:
+                        for pr in (g.get("protocols") or ["http"]):
+                            add_gen(f"{pr}://{g['ip']}:{g['port']}", prio)
+            elif kind == "ipl_https":
+                for line in r.text.splitlines():
+                    hp = re.sub(r"^https?://", "", line.strip(), flags=re.I)
+                    if hp:
+                        add_gen(f"https://{hp}", prio)
+            elif kind == "html_tbl":
+                tb = r.text[max(0, r.text.rfind("<tbody>")) :]
+                for m in re.finditer(
+                    r"<tr><td[^>]*>(\d+\.\d+\.\d+\.\d+)</td><td>(\d+)</td><td>([A-Z]{2})</td>.*?<td[^>]*>(yes|no)</td>",
+                    tb,
+                    re.I,
+                ):
+                    if m.group(3).upper() in good_cc:
+                        pr = "https" if m.group(4).lower() == "yes" else "http"
+                        add_gen(f"{pr}://{m.group(1)}:{m.group(2)}", prio)
         except Exception:
             pass
-        return []
 
-    with concurrent.futures.ThreadPoolExecutor(max_workers=8) as gp:
-        for batch in gp.map(fetch_gen, urls):
-            for px in batch:
-                add_gen(px)
+    with concurrent.futures.ThreadPoolExecutor(max_workers=14) as gp:
+        list(gp.map(fetch_gen_spec, fetch_specs))
 
-    non_seat = [p for p in raw_list if p not in _ODEON_UK_KNOWN_SEAT_PROXIES]
-    https_pool = [p for p in non_seat if p.startswith("https://")]
-    http_pool = [p for p in non_seat if p.startswith("http://")]
-    interleaved_gen: list[str] = []
-    for i in range(max(len(https_pool), len(http_pool), 0)):
-        if i < len(https_pool):
-            interleaved_gen.append(https_pool[i])
-        if i < len(http_pool):
-            interleaved_gen.append(http_pool[i])
-    prioritized = interleaved_gen[:60]
+    ranked = sorted(by_hp.items(), key=lambda kv: kv[1][1])[:750]
+    tcp_alive_urls: list[str] = []
+    tcp_lock = threading.Lock()
 
-    def probe_px(px: str) -> Optional[str]:
+    def tcp_check(item: tuple[str, tuple[str, int]]) -> None:
+        with tcp_lock:
+            if len(tcp_alive_urls) >= 85:
+                return
+        hp, (u, _) = item
+        if _tcp_probe_host_port(hp, 1.4):
+            with tcp_lock:
+                if len(tcp_alive_urls) < 85:
+                    tcp_alive_urls.append(u)
+
+    with concurrent.futures.ThreadPoolExecutor(max_workers=42) as tcp_pool:
+        list(tcp_pool.map(tcp_check, ranked))
+
+    healthy: list[str] = []
+    h_lock = threading.Lock()
+
+    def probe_px(px: str) -> None:
+        with h_lock:
+            if len(healthy) >= 20:
+                return
         try:
             hdrs = _odeon_rotating_headers(ODEON_UK_OCAPI_BASE)
             st, _, txt = _http_via_proxy(f"{ODEON_UK_OCAPI_BASE}/sites", px, headers=hdrs, timeout=4)
-            return px if (st == 200 or (st == 401 and "Attention Required" not in txt)) else None
+            if _is_valid_odeon_sites_probe(st, txt):
+                with h_lock:
+                    if len(healthy) < 20:
+                        healthy.append(px)
         except Exception:
-            return None
+            pass
 
-    with concurrent.futures.ThreadPoolExecutor(max_workers=24) as pool:
-        healthy = [p for p in pool.map(probe_px, prioritized) if p]
+    with concurrent.futures.ThreadPoolExecutor(max_workers=32) as pool:
+        list(pool.map(probe_px, tcp_alive_urls[:85]))
 
+    _log("info", "proxy", f"JWT/OCAPI general proxy probe: {len(by_hp)} collected, {len(tcp_alive_urls)} TCP alive -> {len(healthy)} healthy")
     _ODEON_UK_GEN_PROXIES_CACHE["proxies"] = healthy
     _ODEON_UK_GEN_PROXIES_CACHE["expires"] = time.time() + (720 if healthy else 60)
-    _log("info", "proxy", f"General proxy pool refreshed: {len(healthy)} healthy (from {len(prioritized)} candidates)")
     return healthy
-
-
-# ---------------------------------------------------------------------------
-# SESSION (JWT) — direct-first, then proxies
-# ---------------------------------------------------------------------------
 
 
 def get_odeon_uk_session(force_refresh: bool = False) -> Optional[dict[str, Any]]:
@@ -820,7 +1053,11 @@ def get_odeon_uk_session(force_refresh: bool = False) -> Optional[dict[str, Any]
     if not force_refresh and env_tok:
         exp = _decode_odeon_uk_jwt_exp(env_tok)
         if exp and (exp - time.time()) > 300:
-            return {"token": env_tok, "exp": exp, "proxy_url": os.environ.get("UK_PROXY_URL", "").strip() or None}
+            return {
+                "token": env_tok,
+                "exp": exp,
+                "proxy_url": os.environ.get("UK_PROXY_URL", "").strip() or None,
+            }
 
     with _ODEON_UK_JWT_LOCK:
         if not force_refresh and _ODEON_UK_SESSION_MEM["token"] and (_ODEON_UK_SESSION_MEM["exp"] - time.time()) > 600:
@@ -832,32 +1069,68 @@ def get_odeon_uk_session(force_refresh: bool = False) -> Optional[dict[str, Any]
                 tok = (cached.get("token") or "").strip()
                 exp = _decode_odeon_uk_jwt_exp(tok) if tok else None
                 if tok and exp and (exp - time.time()) > 600:
-                    _ODEON_UK_SESSION_MEM.update({"token": tok, "exp": exp, "proxy_url": cached.get("proxyUrl") or cached.get("proxy_url")})
-                    _log("ok", "system", f"Reused cached Turnstile JWT ({(exp - time.time()) / 60:.0f}m remaining)")
+                    _ODEON_UK_SESSION_MEM.update(
+                        {"token": tok, "exp": exp, "proxy_url": cached.get("proxyUrl") or cached.get("proxy_url")}
+                    )
                     return dict(_ODEON_UK_SESSION_MEM)
             except Exception:
                 pass
 
-        # Try direct FIRST (GH Actions IP usually better rep than free proxies), then proxies
+        disk_known = _read_odeon_uk_seat_proxy_disk()
         healthy = _get_odeon_uk_general_proxies()
-        candidates: list[Optional[str]] = [None, *healthy[:5]]
-        for px in candidates:
-            label = f"proxy {_extract_odeon_proxy_ip(px)}" if px else "direct"
-            _log("info", "system", f"Harvesting Turnstile JWT via browser ({label})...")
-            tok = _harvest_odeon_uk_jwt_with_browser(px)
-            if tok:
-                exp = _decode_odeon_uk_jwt_exp(tok) or (time.time() + 10.5 * 3600)
-                _ODEON_UK_SESSION_MEM.update({"token": tok, "exp": exp, "proxy_url": px})
-                try:
-                    ODEON_UK_JWT_DISK_CACHE.write_text(json.dumps({"token": tok, "proxyUrl": px}), encoding="utf-8")
-                except Exception:
-                    pass
-                _log("ok", "system", f"Turnstile JWT harvested ({(exp - time.time()) / 60:.0f}m valid)")
-                return dict(_ODEON_UK_SESSION_MEM)
+        seat_fallback = [
+            p
+            for p in dict.fromkeys([*(_ODEON_UK_SEAT_PROXIES_CACHE.get("proxies") or []), *disk_known, *sorted(_ODEON_UK_KNOWN_SEAT_PROXIES)])
+            if isinstance(p, str) and p.startswith(("http://", "https://", "socks5://", "socks4://")) and _has_any_uncooled_odeon_host(p)
+        ]
+        candidates: list[Optional[str]] = []
+        for c in [*healthy[:8], *seat_fallback[:6], None]:
+            if c not in candidates:
+                candidates.append(c)
+        candidates = candidates[:11]
+
+        _log("info", "system", f"Harvesting fresh ODEON Turnstile JWT across {len(candidates)} route candidate(s)...")
+        winner: dict[str, Optional[dict[str, Any]]] = {"sess": None}
+        next_idx = [0]
+        idx_lock = threading.Lock()
+
+        def worker(worker_id: int) -> None:
+            while True:
+                with idx_lock:
+                    if winner["sess"] is not None or next_idx[0] >= len(candidates):
+                        return
+                    idx = next_idx[0]
+                    next_idx[0] += 1
+                px = candidates[idx]
+                site = "https://www.odeoncinemas.ie" if (worker_id % 2 == 1 and idx > 1) else "https://www.odeon.co.uk"
+                tok = _harvest_odeon_uk_jwt_with_browser(px, site)
+                if tok:
+                    exp = _decode_odeon_uk_jwt_exp(tok) or (time.time() + 10.5 * 3600)
+                    with idx_lock:
+                        if winner["sess"] is None:
+                            winner["sess"] = {"token": tok, "exp": exp, "proxy_url": px}
+                    return
+
+        workers = [0, 1] if len(candidates) > 1 else [0]
+        with concurrent.futures.ThreadPoolExecutor(max_workers=len(workers)) as wp:
+            list(wp.map(worker, workers))
+
+        if winner["sess"]:
+            _ODEON_UK_SESSION_MEM.update(winner["sess"])
+            try:
+                ODEON_UK_JWT_DISK_CACHE.write_text(
+                    json.dumps({"token": winner["sess"]["token"], "proxyUrl": winner["sess"]["proxy_url"]}),
+                    encoding="utf-8",
+                )
+            except Exception:
+                pass
+            return dict(_ODEON_UK_SESSION_MEM)
     return None
 
 
-def _odeon_uk_ocapi_get(endpoint_path: str, timeout: int = 12, preferred_host: str = ODEON_UK_OCAPI_BASE) -> Any:
+def _odeon_uk_ocapi_get(
+    endpoint_path: str, timeout: int = 12, preferred_host: str = ODEON_UK_OCAPI_BASE
+) -> Any:
     sess = get_odeon_uk_session(force_refresh=False)
     if not sess:
         raise RuntimeError("ODEON UK OCAPI JWT unavailable")
@@ -870,7 +1143,7 @@ def _odeon_uk_ocapi_get(endpoint_path: str, timeout: int = 12, preferred_host: s
         if pref_sess_px and (pref_sess_px in _ODEON_UK_KNOWN_SEAT_PROXIES or not _has_any_uncooled_odeon_host(pref_sess_px)):
             pref_sess_px = None
         proxy_list: list[Optional[str]] = []
-        for cand in [pref_sess_px, *general[:6], None]:
+        for cand in [pref_sess_px, *general[:10], None]:
             if cand not in proxy_list:
                 proxy_list.append(cand)
 
@@ -878,7 +1151,11 @@ def _odeon_uk_ocapi_get(endpoint_path: str, timeout: int = 12, preferred_host: s
         last_exc: Optional[Exception] = None
 
         for px_idx, px in enumerate(proxy_list):
-            host_to_use = alt_host if (px and _is_odeon_uk_proxy_cooled(px, preferred_host) and not _is_odeon_uk_proxy_cooled(px, alt_host)) else preferred_host
+            host_to_use = (
+                alt_host
+                if (px and _is_odeon_uk_proxy_cooled(px, preferred_host) and not _is_odeon_uk_proxy_cooled(px, alt_host))
+                else preferred_host
+            )
             hdrs = _odeon_rotating_headers(host_to_use, sess["token"], px_idx + attempt)
             url = f"{host_to_use}{endpoint_path}"
             try:
@@ -894,7 +1171,9 @@ def _odeon_uk_ocapi_get(endpoint_path: str, timeout: int = 12, preferred_host: s
                     if px and st == 429:
                         _cool_odeon_uk_proxy(px, 180, host_to_use)
                     elif px:
-                        _ODEON_UK_GEN_PROXIES_CACHE["proxies"] = [p for p in _ODEON_UK_GEN_PROXIES_CACHE["proxies"] if p != px]
+                        _ODEON_UK_GEN_PROXIES_CACHE["proxies"] = [
+                            p for p in _ODEON_UK_GEN_PROXIES_CACHE["proxies"] if p != px
+                        ]
                     last_exc = RuntimeError(f"ODEON OCAPI proxy {px or 'direct'} returned HTTP {st}")
                     continue
                 if st >= 400:
@@ -913,11 +1192,6 @@ def _odeon_uk_ocapi_get(endpoint_path: str, timeout: int = 12, preferred_host: s
             continue
         raise last_exc or RuntimeError("ODEON OCAPI request failed")
     raise RuntimeError("ODEON OCAPI auth retry failed")
-
-
-# ---------------------------------------------------------------------------
-# CIDR + IP helpers
-# ---------------------------------------------------------------------------
 
 
 def _ipv4_to_int(ip_str: str) -> int:
@@ -944,7 +1218,6 @@ def _get_odeon_gb_ie_cidr_ranges() -> list[tuple[int, int]]:
             parsed = json.loads(ODEON_UK_CIDR_DISK_CACHE.read_text(encoding="utf-8"))
             if isinstance(parsed, list) and len(parsed) > 100:
                 _ODEON_UK_CIDR_RANGES = [(int(a), int(b)) for a, b in parsed]
-                _log("info", "proxy", f"Loaded {len(_ODEON_UK_CIDR_RANGES)} GB/IE CIDR ranges from disk")
                 return _ODEON_UK_CIDR_RANGES
     except Exception:
         pass
@@ -986,7 +1259,6 @@ def _get_odeon_gb_ie_cidr_ranges() -> list[tuple[int, int]]:
     ranges.sort(key=lambda x: x[0])
     if len(ranges) > 100:
         _ODEON_UK_CIDR_RANGES = ranges
-        _log("info", "proxy", f"Fetched {len(ranges)} GB/IE CIDR ranges (fresh)")
         try:
             ODEON_UK_CIDR_DISK_CACHE.write_text(json.dumps(ranges), encoding="utf-8")
         except Exception:
@@ -1023,11 +1295,6 @@ def _tcp_probe_host_port(hp: str, timeout_sec: float = 1.5) -> Optional[str]:
         return None
 
 
-# ---------------------------------------------------------------------------
-# SEAT-AVAIL PROXY SCANNER (Tier 1 + Tier 2 + per-source logs)
-# ---------------------------------------------------------------------------
-
-
 def _get_odeon_uk_seat_avail_proxies(
     token: str,
     sample_showtime_id: str,
@@ -1052,7 +1319,7 @@ def _get_odeon_uk_seat_avail_proxies(
 
     cached_healthy = dedupe_by_exit_ip(_ODEON_UK_SEAT_PROXIES_CACHE["proxies"])
     if time.time() < _ODEON_UK_SEAT_PROXIES_CACHE["expires"] and cached_healthy:
-        _log("info", "proxy", f"Reusing {len(cached_healthy)} active GB/IE exit IPs (cached)")
+        _log("info", "proxy", f"Reusing {len(cached_healthy)} active GB/IE exit IPs")
         return cached_healthy, None
     if not cached_healthy and time.time() < _ODEON_UK_SEAT_PROXIES_CACHE.get("empty_until", 0.0):
         _log("warn", "proxy", "Proxy discovery cooling down (0 clean exit IPs in recent scan)")
@@ -1114,7 +1381,12 @@ def _get_odeon_uk_seat_avail_proxies(
 
     known_uncooled: list[str] = []
     for k in [*env_extra, *disk_known, *sorted(_ODEON_UK_KNOWN_SEAT_PROXIES), *gen_cached]:
-        if k and k.startswith(("http://", "https://", "socks5://", "socks4://")) and k not in known_uncooled and _has_any_uncooled_odeon_host(k):
+        if (
+            k
+            and k.startswith(("http://", "https://", "socks5://", "socks4://"))
+            and k not in known_uncooled
+            and _has_any_uncooled_odeon_host(k)
+        ):
             known_uncooled.append(k)
 
     quick_healthy: list[str] = []
@@ -1122,9 +1394,12 @@ def _get_odeon_uk_seat_avail_proxies(
         _log("info", "proxy", f"Fast-checking {len(known_uncooled)} cached & general proxies...")
         with concurrent.futures.ThreadPoolExecutor(max_workers=20) as qp:
             quick_healthy = dedupe_by_exit_ip([p for p in qp.map(probe_both_hosts, known_uncooled) if p])
-        _log("info", "proxy", f"Fast-check complete: {len(quick_healthy)} healthy out of {len(known_uncooled)}")
         if len(quick_healthy) >= 3:
-            _log("ok", "proxy", f"Fast path ready: {len(quick_healthy)} healthy exit IPs ({', '.join(_extract_odeon_proxy_ip(p) for p in quick_healthy)})")
+            _log(
+                "ok",
+                "proxy",
+                f"Fast path ready: {len(quick_healthy)} healthy exit IPs ({', '.join(_extract_odeon_proxy_ip(p) for p in quick_healthy)})",
+            )
             _ODEON_UK_SEAT_PROXIES_CACHE["empty_until"] = 0.0
             _ODEON_UK_SEAT_PROXIES_CACHE["proxies"] = quick_healthy
             _ODEON_UK_SEAT_PROXIES_CACHE["expires"] = time.time() + 600
@@ -1159,54 +1434,63 @@ def _get_odeon_uk_seat_avail_proxies(
     for k in [*env_extra, *disk_known, *sorted(_ODEON_UK_KNOWN_SEAT_PROXIES)]:
         add_px_url(k, 0)
 
-    def fetch_src(url: str, mode: str, tier: int = 1) -> int:
-        parsed_cnt = [0]
-        t0 = time.time()
-        fname = _short_url(url)
-        _orig_proto = add_proto_hp
-        _orig_url = add_px_url
+    eu_na_au_cc = {
+        "GB", "UK", "IE", "DE", "NL", "FR", "ES", "IT", "PL", "SE", "FI", "NO", "DK",
+        "CH", "AT", "BE", "PT", "CZ", "RO", "BG", "HU", "GR", "LU", "IS", "US", "CA", "AU",
+    }
+    eu_na_au_re = re.compile(
+        r"united kingdom|ireland|germany|netherlands|france|spain|italy|poland|sweden|finland|norway|denmark|switzerland|austria|belgium|portugal|czech|romania|bulgaria|hungary|greece|united states|canada|australia",
+        re.I,
+    )
 
-        def add_proto_hp(proto, hp, t=2):
-            parsed_cnt[0] += 1
-            return _orig_proto(proto, hp, t)
-
-        def add_px_url(p, t=2):
-            parsed_cnt[0] += 1
-            return _orig_url(p, t)
-
+    def fetch_src(url: str, mode: str, tier: int = 1) -> None:
         try:
-            r = SESSION.get(url, timeout=4.5)
+            r = SESSION.get(url, headers={"User-Agent": "Mozilla/5.0"}, timeout=4.5)
             if not r.ok:
-                _log("warn", "proxy", f"[T{tier}] {fname:44s} HTTP {r.status_code}")
-                return 0
+                return
             if mode == "proxifly_json":
                 for row in r.json():
                     add_px_url(row.get("proxy") or "", tier)
             elif mode == "proxifly_proto_gb_ie":
                 for row in r.json():
                     cc = str((row.get("geolocation") or {}).get("country") or "").upper()
+                    px = row.get("proxy") or ""
                     if cc in ("GB", "UK", "IE"):
-                        add_px_url(row.get("proxy") or "", tier)
+                        add_px_url(px, tier)
+                    elif (not cc or cc in eu_na_au_cc) and (px.startswith("https://") or cc in eu_na_au_cc):
+                        add_px_url(px, 2)
             elif mode == "vakhov_json":
                 for row in r.json():
                     cc = str(row.get("country_code") or row.get("country") or "").upper()
-                    if cc in ("GB", "UK", "IE") and row.get("ip") and row.get("port"):
+                    if cc in eu_na_au_cc and row.get("ip") and row.get("port"):
+                        t_eff = tier if cc in ("GB", "UK", "IE") else 2
                         proto = "https" if (str(row.get("ssl")) == "1" or row.get("https")) else "http"
-                        add_proto_hp(proto, f"{row['ip']}:{row['port']}", tier)
+                        add_proto_hp(proto, f"{row['ip']}:{row['port']}", t_eff)
                         if row.get("socks5"):
-                            add_proto_hp("socks5", f"{row['ip']}:{row['port']}", tier)
+                            add_proto_hp("socks5", f"{row['ip']}:{row['port']}", t_eff)
             elif mode == "monosans_json":
                 data = r.json()
                 if isinstance(data, list):
                     for row in data:
                         cc = str(((row.get("geolocation") or {}).get("country") or {}).get("iso_code") or "").upper()
-                        if cc in ("GB", "UK", "IE") and row.get("host") and row.get("port"):
-                            add_proto_hp(row.get("protocol") or "http", f"{row['host']}:{row['port']}", tier)
+                        if cc in eu_na_au_cc and row.get("host") and row.get("port"):
+                            t_eff = tier if cc in ("GB", "UK", "IE") else 2
+                            add_proto_hp(row.get("protocol") or "http", f"{row['host']}:{row['port']}", t_eff)
             elif mode == "proxyfree_json":
                 for row in (r.json().get("proxies") or []):
                     cc = str(row.get("country_code") or "").upper()
-                    if cc in ("GB", "UK", "IE") and row.get("ip") and row.get("port"):
-                        add_proto_hp(str(row.get("protocol") or "http").lower(), f"{row['ip']}:{row['port']}", tier)
+                    if cc in eu_na_au_cc and row.get("ip") and row.get("port"):
+                        t_eff = tier if cc in ("GB", "UK", "IE") else 2
+                        add_proto_hp(str(row.get("protocol") or "http").lower(), f"{row['ip']}:{row['port']}", t_eff)
+            elif mode == "stormsia_json":
+                payload = r.json()
+                rows = payload if isinstance(payload, list) else (payload.get("proxies") or [])
+                for row in rows:
+                    if isinstance(row, dict):
+                        if row.get("proxy"):
+                            add_px_url(row["proxy"], tier)
+                        elif row.get("ip") and row.get("port"):
+                            add_proto_hp(str(row.get("protocol") or "http"), f"{row['ip']}:{row['port']}", tier)
             elif mode == "ps_v4_json":
                 for row in (r.json().get("proxies") or []):
                     if row.get("proxy"):
@@ -1222,20 +1506,23 @@ def _get_odeon_uk_seat_avail_proxies(
             elif mode == "lumiproxy_json":
                 for row in ((r.json().get("data") or {}).get("list") or []):
                     ip, port = row.get("ip"), row.get("port")
+                    cc = str(row.get("country_code") or "").upper()
                     if ip and port:
                         pcode = row.get("protocol")
                         proto = "https" if pcode == 2 else "socks4" if pcode == 4 else "socks5" if pcode in (5, 8) else "http"
-                        add_proto_hp(proto, f"{ip}:{port}", tier)
+                        t_eff = tier if (not cc or cc in eu_na_au_cc) else 3
+                        add_proto_hp(proto, f"{ip}:{port}", t_eff)
                         if proto == "http":
-                            add_proto_hp("https", f"{ip}:{port}", tier)
+                            add_proto_hp("https", f"{ip}:{port}", t_eff)
             elif mode.startswith("zloi_"):
                 def_proto = "http" if mode == "zloi_connect" else mode.replace("zloi_", "")
                 for line in r.text.splitlines():
-                    if not re.search(r"united kingdom|ireland", line, re.I):
+                    if not eu_na_au_re.search(line):
                         continue
                     m = re.match(r"^(\d+\.\d+\.\d+\.\d+:\d+)", line.strip())
                     if m:
-                        add_proto_hp(def_proto, m.group(1), tier)
+                        t_eff = tier if re.search(r"united kingdom|ireland", line, re.I) else 2
+                        add_proto_hp(def_proto, m.group(1), t_eff)
             elif mode == "fpu_html":
                 for tr in r.text.split("<tr")[1:]:
                     ip_pm = re.search(r"<td>\s*(\d+\.\d+\.\d+\.\d+)\s*</td>\s*<td>\s*(\d{2,5})\s*</td>", tr, re.I)
@@ -1246,9 +1533,20 @@ def _get_odeon_uk_seat_avail_proxies(
             elif mode == "geonode":
                 for g in r.json().get("data") or []:
                     ip, port = g.get("ip"), g.get("port")
-                    if ip and port:
+                    cc = str(g.get("country") or "").upper()
+                    if ip and port and (not cc or cc in eu_na_au_cc):
                         for pr in g.get("protocols") or ["http"]:
                             add_proto_hp(pr, f"{ip}:{port}", tier)
+            elif mode == "html_table_eu":
+                tb = r.text[max(0, r.text.rfind("<tbody>")) :]
+                for m in re.finditer(
+                    r"<tr><td>(\d+\.\d+\.\d+\.\d+)</td><td>(\d+)</td><td>([A-Z]{2})</td>.*?<td[^>]*>(yes|no)</td>",
+                    tb,
+                    re.I,
+                ):
+                    if m.group(3).upper() in eu_na_au_cc:
+                        pr = "https" if m.group(4).lower() == "yes" else "http"
+                        add_proto_hp(pr, f"{m.group(1)}:{m.group(2)}", tier)
             elif mode == "txt":
                 for line in r.text.splitlines():
                     add_px_url(line, tier)
@@ -1266,30 +1564,36 @@ def _get_odeon_uk_seat_avail_proxies(
                                 add_proto_hp("https", hp, tier)
             elif mode.startswith("raw_proto_"):
                 def_proto = mode.replace("raw_proto_", "")
+                is_https_global = def_proto == "https" and tier == 2
                 for line in r.text.splitlines():
                     m = re.match(r"^(?:(https?|socks[45])://)?(\d+\.\d+\.\d+\.\d+):(\d+)$", line.strip(), re.I)
                     if m:
                         ip, port = m.group(2), m.group(3)
-                        if cidr_ranges and _is_ip_in_ranges(ip, cidr_ranges):
+                        if (cidr_ranges and _is_ip_in_ranges(ip, cidr_ranges)) or is_https_global:
                             add_proto_hp(m.group(1) or def_proto, f"{ip}:{port}", tier)
             elif mode in ("txt_http", "txt_https", "txt_socks5", "txt_socks4"):
                 pr = mode.replace("txt_", "")
                 for line in r.text.splitlines():
-                    add_proto_hp(pr, line, tier)
+                    add_proto_hp(pr, re.sub(r"^https?://", "", line.strip(), flags=re.I), tier)
             elif mode == "spys":
                 for line in r.text.splitlines():
-                    m = re.match(r"^(\d+\.\d+\.\d+\.\d+:\d+)\s+(?:GB|UK|IE)\b(.*)$", line, re.I)
-                    if m:
-                        proto = "https" if "-S" in m.group(2) else "http"
-                        add_proto_hp(proto, m.group(1), tier)
+                    m = re.match(r"^(\d+\.\d+\.\d+\.\d+:\d+)\s+([A-Z]{2})\b(.*)$", line, re.I)
+                    if m and m.group(2).upper() in eu_na_au_cc:
+                        cc = m.group(2).upper()
+                        proto = "https" if "-S" in m.group(3) else "http"
+                        add_proto_hp(proto, m.group(1), tier if cc in ("GB", "UK", "IE") else 2)
             elif mode == "spys_socks":
                 for line in r.text.splitlines():
-                    m = re.match(r"^(\d+\.\d+\.\d+\.\d+:\d+)\s+(?:GB|UK|IE)\b", line, re.I)
-                    if m:
-                        add_proto_hp("socks5", m.group(1), tier)
+                    m = re.match(r"^(\d+\.\d+\.\d+\.\d+:\d+)\s+([A-Z]{2})\b", line, re.I)
+                    if m and m.group(2).upper() in eu_na_au_cc:
+                        cc = m.group(2).upper()
+                        add_proto_hp("socks5", m.group(1), tier if cc in ("GB", "UK", "IE") else 2)
             elif mode == "proxynova":
                 for row in r.text.split("<tr ")[1:]:
-                    m = re.search(r'document\.write\("([^"]+)"\.split\(""\)\.reverse\(\)\.join\(""\)\.concat\("([^"]+)"\.split\(""\)\.reverse\(\)\.join\(""\)\)\)', row)
+                    m = re.search(
+                        r'document\.write\("([^"]+)"\.split\(""\)\.reverse\(\)\.join\(""\)\.concat\("([^"]+)"\.split\(""\)\.reverse\(\)\.join\(""\)\)\)',
+                        row,
+                    )
                     pm = re.search(r"</script>[\s\S]*?<td[^>]*>\s*(\d{2,5})\s*</td>", row, re.I)
                     if m and pm:
                         ip = m.group(1)[::-1] + m.group(2)[::-1]
@@ -1299,7 +1603,11 @@ def _get_odeon_uk_seat_avail_proxies(
             elif mode == "fpl_uk":
                 tbody_idx = r.text.rfind("<tbody>")
                 body_html = r.text[tbody_idx:] if tbody_idx >= 0 else r.text
-                for m in re.finditer(r"<td[^>]*class=['\"]hd-ip['\"][^>]*>(\d+\.\d+\.\d+\.\d+:\d+)</td>\s*<td>(HTTP|HTTPS)</td>", body_html, re.I):
+                for m in re.finditer(
+                    r"<td[^>]*class=['\"]hd-ip['\"][^>]*>(\d+\.\d+\.\d+\.\d+:\d+)</td>\s*<td>(HTTP|HTTPS)</td>",
+                    body_html,
+                    re.I,
+                ):
                     add_proto_hp(m.group(2).lower(), m.group(1), tier)
             elif mode.startswith("fpw_"):
                 proto = "https" if mode.endswith("_https") else "http"
@@ -1308,12 +1616,8 @@ def _get_odeon_uk_seat_avail_proxies(
                     pm = re.search(r"port=(\d+)", tr, re.I) or re.search(r"<td[^>]*>\s*(\d{2,5})\s*</td>", tr)
                     if ip_m and pm:
                         add_proto_hp(proto, f"{ip_m.group(1)}:{pm.group(1)}", tier)
-        except Exception as e:
-            _log("warn", "proxy", f"[T{tier}] {fname:44s} {type(e).__name__}: {str(e)[:80]}")
-            return 0
-
-        _log("info", "proxy", f"[T{tier}] {fname:44s} -> {parsed_cnt[0]:5d} entries ({(time.time() - t0) * 1000:.0f}ms)")
-        return parsed_cnt[0]
+        except Exception:
+            pass
 
     tier1_sources = [
         ("https://raw.githubusercontent.com/hproxy-com/free-proxy-list/main/by-country/GB.txt", "country_multi_txt"),
@@ -1362,21 +1666,9 @@ def _get_odeon_uk_seat_avail_proxies(
         ("https://www.proxy-list.download/api/v1/get?type=http&country=GB", "txt_http"),
         ("https://www.proxy-list.download/api/v1/get?type=https&country=GB", "txt_https"),
         ("https://www.proxy-list.download/api/v1/get?type=http&country=IE", "txt_http"),
-        # === NEW Tier 1 sources ===
-        ("https://raw.githubusercontent.com/FusionProxies/free-proxy-list/main/proxies/countries/GB.txt", "txt"),
-        ("https://raw.githubusercontent.com/FusionProxies/free-proxy-list/main/proxies/countries/IE.txt", "txt"),
-        ("https://cdn.jsdelivr.net/gh/proxyscrape/free-proxy-list@main/proxies/countries/GB/http/data.txt", "txt_http"),
-        ("https://cdn.jsdelivr.net/gh/proxyscrape/free-proxy-list@main/proxies/countries/GB/socks5/data.txt", "txt_socks5"),
-        ("https://cdn.jsdelivr.net/gh/proxyscrape/free-proxy-list@main/proxies/countries/IE/http/data.txt", "txt_http"),
-        ("https://cdn.jsdelivr.net/gh/proxyscrape/free-proxy-list@main/proxies/countries/IE/socks5/data.txt", "txt_socks5"),
     ]
-    _log("info", "proxy", f"Tier 1: scanning {len(tier1_sources)} sources in parallel...")
     with concurrent.futures.ThreadPoolExecutor(max_workers=18) as src_pool:
-        t1_counts = list(src_pool.map(lambda s: fetch_src(s[0], s[1], 1), tier1_sources))
-    total_parsed_t1 = sum(t1_counts)
-    with hp_lock:
-        hp_pool_size = len(by_hp)
-    _log("info", "proxy", f"Tier 1 complete: {len(tier1_sources)} URLs -> {total_parsed_t1} entries parsed -> {hp_pool_size} unique HPs in pool")
+        list(src_pool.map(lambda s: fetch_src(s[0], s[1], 1), tier1_sources))
 
     def interleave_by_ip(hps: list[str], max_per_ip: int) -> list[str]:
         by_ip: dict[str, list[str]] = {}
@@ -1395,7 +1687,6 @@ def _get_odeon_uk_seat_avail_proxies(
     def probe_tier_and_score(hps: list[str], tcp_workers: int, tcp_to: float, url_lim: int) -> list[str]:
         with concurrent.futures.ThreadPoolExecutor(max_workers=tcp_workers) as tcp_pool:
             tcp_alive = [hp for hp in tcp_pool.map(lambda hp: _tcp_probe_host_port(hp, tcp_to), hps) if hp]
-        _log("info", "proxy", f"TCP probe: {len(tcp_alive)}/{len(hps)} hosts alive on port")
         ordered: list[str] = []
         for hp in tcp_alive:
             protos = by_hp.get(hp) or set()
@@ -1405,26 +1696,44 @@ def _get_odeon_uk_seat_avail_proxies(
                     if _has_any_uncooled_odeon_host(u):
                         ordered.append(u)
         ordered = ordered[:url_lim]
-        with concurrent.futures.ThreadPoolExecutor(max_workers=48) as pool:
-            healthy = [p for p in pool.map(probe_both_hosts, ordered) if p]
-        _log("info", "proxy", f"HTTP probe: {len(healthy)}/{len(ordered)} healthy exit IPs")
-        return healthy
+        with concurrent.futures.ThreadPoolExecutor(max_workers=45) as pool:
+            return [p for p in pool.map(probe_both_hosts, ordered) if p]
 
-    tier1_all_hps = [hp for hp in list(by_hp.keys()) if _has_any_uncooled_odeon_host(f"{next(iter(by_hp[hp]), 'http')}://{hp}")]
+    tier1_all_hps = sorted(
+        [
+            hp
+            for hp in list(by_hp.keys())
+            if hp_tier.get(hp, 2) <= 1 and _has_any_uncooled_odeon_host(f"{next(iter(by_hp[hp]), 'http')}://{hp}")
+        ],
+        key=lambda hp: 0 if "https" in (by_hp.get(hp) or set()) else 1,
+    )
     tier1_hps = interleave_by_ip(tier1_all_hps, 3)[:750]
-    _log("info", "proxy", f"Tier 1 probing {len(tier1_hps)} candidates (interleaved by /24)...")
-    tier1_healthy = probe_tier_and_score(tier1_hps, 110, 1.3, 320)
+    tier1_healthy = probe_tier_and_score(tier1_hps, 42, 1.5, 360)
     combined_healthy = dedupe_by_exit_ip([*quick_healthy, *tier1_healthy])
     _log("info", "proxy", f"Tier 1 ({len(tier1_hps)} candidates) yielded {len(combined_healthy)} healthy exit IPs")
 
-    if len(combined_healthy) < 6:
-        _log("info", "proxy", "Expanding to Tier 2 European CDN & CIDR-filtered proxy lists...")
+    if len(combined_healthy) < 12:
+        _log("info", "proxy", "Expanding to Tier 2 European/NA CDN, API & CIDR-filtered proxy lists...")
         eu_sources = [
             (f"https://cdn.jsdelivr.net/gh/proxifly/free-proxy-list@main/proxies/countries/{cc}/data.json", "proxifly_json", 2)
-            for cc in ("DE", "SE", "FI", "NL", "FR", "NO", "DK", "PL", "CH", "AT", "IT", "ES")
+            for cc in ("DE", "SE", "FI", "NL", "FR", "NO", "DK", "PL", "CH", "AT", "IT", "ES", "BE", "PT", "CZ", "RO", "HU", "GR", "US", "CA")
         ]
         tier2_sources = [
             *eu_sources,
+            ("https://api.proxyscrape.com/v4/free-proxy-list/get?request=display_proxies&proxy_format=protocolipport&format=json&timeout=6000&country=de,nl,fr,es,it,pl,se,fi,no,dk,ch,at,be,cz,pt,us,ca", "ps_v4_json", 2),
+            ("https://proxylist.geonode.com/api/proxy-list?limit=500&page=1&sort_by=lastChecked&sort_type=desc&protocols=http%2Chttps%2Csocks5", "geonode", 2),
+            ("https://proxylist.geonode.com/api/proxy-list?limit=500&page=2&sort_by=lastChecked&sort_type=desc&protocols=http%2Chttps%2Csocks5", "geonode", 2),
+            ("https://api.lumiproxy.com/web_v1/free-proxy/list?page_size=100&page=1", "lumiproxy_json", 2),
+            ("https://api.lumiproxy.com/web_v1/free-proxy/list?page_size=100&page=2", "lumiproxy_json", 2),
+            ("https://raw.githubusercontent.com/stormsia/proxy-list/main/proxies.json", "stormsia_json", 2),
+            ("https://www.sslproxies.org/", "html_table_eu", 2),
+            ("https://free-proxy-list.net/", "html_table_eu", 2),
+            ("https://www.us-proxy.org/", "html_table_eu", 2),
+            ("https://raw.githubusercontent.com/iplocate/free-proxy-list/main/protocols/https.txt", "raw_proto_https", 2),
+            ("https://raw.githubusercontent.com/stormsia/proxy-list/main/http.txt", "raw_proto_http", 2),
+            ("https://raw.githubusercontent.com/stormsia/proxy-list/main/socks5.txt", "raw_proto_socks5", 2),
+            ("https://raw.githubusercontent.com/r00tee/Proxy-List/main/Https.txt", "raw_proto_https", 2),
+            ("https://raw.githubusercontent.com/r00tee/Proxy-List/main/Socks5.txt", "raw_proto_socks5", 2),
             ("https://raw.githubusercontent.com/fyvri/fresh-proxy-list/archive/storage/classic/http.txt", "raw_proto_http", 2),
             ("https://raw.githubusercontent.com/fyvri/fresh-proxy-list/archive/storage/classic/https.txt", "raw_proto_https", 2),
             ("https://raw.githubusercontent.com/fyvri/fresh-proxy-list/archive/storage/classic/socks5.txt", "raw_proto_socks5", 2),
@@ -1468,34 +1777,23 @@ def _get_odeon_uk_seat_avail_proxies(
             ("https://raw.githubusercontent.com/wiki/gfpcom/free-proxy-list/lists/http.txt", "raw_proto_http", 3),
             ("https://raw.githubusercontent.com/wiki/gfpcom/free-proxy-list/lists/https.txt", "raw_proto_https", 3),
             ("https://raw.githubusercontent.com/wiki/gfpcom/free-proxy-list/lists/socks5.txt", "raw_proto_socks5", 3),
-            # === NEW Tier 2 sources ===
-            ("https://raw.githubusercontent.com/proxmint/free-proxy-list/main/proxies/http.txt", "raw_proto_http", 2),
-            ("https://raw.githubusercontent.com/proxmint/free-proxy-list/main/proxies/https.txt", "raw_proto_https", 2),
-            ("https://raw.githubusercontent.com/proxmint/free-proxy-list/main/proxies/socks5.txt", "raw_proto_socks5", 2),
-            ("https://raw.githubusercontent.com/gproxynet/free-proxy-list/main/http.txt", "raw_proto_http", 2),
-            ("https://raw.githubusercontent.com/gproxynet/free-proxy-list/main/socks5.txt", "raw_proto_socks5", 2),
-            ("https://raw.githubusercontent.com/Thordata/awesome-free-proxy-list/main/proxies/all.txt", "country_multi_txt", 2),
         ]
-        _log("info", "proxy", f"Tier 2: scanning {len(tier2_sources)} sources in parallel...")
-        with concurrent.futures.ThreadPoolExecutor(max_workers=18) as src_pool:
-            t2_counts = list(src_pool.map(lambda s: fetch_src(s[0], s[1], s[2]), tier2_sources))
-        total_parsed_t2 = sum(t2_counts)
-        with hp_lock:
-            hp_pool_size_after = len(by_hp)
-        _log("info", "proxy", f"Tier 2 complete: {len(tier2_sources)} URLs -> {total_parsed_t2} entries parsed -> {hp_pool_size_after} unique HPs in pool")
+        with concurrent.futures.ThreadPoolExecutor(max_workers=20) as src_pool:
+            list(src_pool.map(lambda s: fetch_src(s[0], s[1], s[2]), tier2_sources))
 
         seen_tier1 = set(tier1_hps)
-        tier2_sorted = sorted([hp for hp in by_hp if hp not in seen_tier1], key=lambda hp: hp_tier.get(hp, 2))
+        tier2_sorted = sorted(
+            [hp for hp in by_hp if hp not in seen_tier1],
+            key=lambda hp: hp_tier.get(hp, 2) * 2 + (0 if "https" in (by_hp.get(hp) or set()) else 1),
+        )
         subnet_cnt: dict[str, int] = {}
         diverse_tier2: list[str] = []
         for hp in tier2_sorted:
             sub = ".".join(hp.split(".")[:3])
-            if subnet_cnt.get(sub, 0) < 2:
+            if subnet_cnt.get(sub, 0) < 6:
                 subnet_cnt[sub] = subnet_cnt.get(sub, 0) + 1
                 diverse_tier2.append(hp)
-        tier2_hps = interleave_by_ip(diverse_tier2, 2)[:1200]
-        _log("info", "proxy", f"Tier 2 probing {len(tier2_hps)} candidates (interleaved by /24)...")
-        tier2_healthy = probe_tier_and_score(tier2_hps, 110, 1.1, 320)
+        tier2_healthy = probe_tier_and_score(interleave_by_ip(diverse_tier2, 2)[:1500], 42, 1.5, 520)
         combined_healthy = dedupe_by_exit_ip([*combined_healthy, *tier2_healthy])
         _log("info", "proxy", f"Tier 2 scan complete: {len(combined_healthy)} total unique exit IPs ready")
 
@@ -1503,11 +1801,12 @@ def _get_odeon_uk_seat_avail_proxies(
     _ODEON_UK_SEAT_PROXIES_CACHE["proxies"] = combined_healthy
     _ODEON_UK_SEAT_PROXIES_CACHE["expires"] = time.time() + 600
     _write_odeon_uk_seat_proxy_disk(combined_healthy)
-    _log("ok", "proxy", f"Proxy pool ready: {len(combined_healthy)} healthy exit IPs saved to disk")
     return combined_healthy, sample_payload["data"]
 
 
-def _extract_odeon_uk_spoken_langs(attr_ids: list[str], attr_by_id: dict[str, Any], film_title: str) -> list[str]:
+def _extract_odeon_uk_spoken_langs(
+    attr_ids: list[str], attr_by_id: dict[str, Any], film_title: str
+) -> list[str]:
     langs: list[str] = []
     for aid in attr_ids:
         a = attr_by_id.get(aid)
@@ -1516,10 +1815,17 @@ def _extract_odeon_uk_spoken_langs(attr_ids: list[str], attr_by_id: dict[str, An
         short_n = ((a.get("shortName") or {}).get("text") or "").strip()
         name_obj = a.get("name") or {}
         raw_name = (
-            next((t.get("text") for t in (name_obj.get("translations") or []) if (t.get("languageTag") or "").startswith("en") and t.get("text")), None)
-            or name_obj.get("text") or ""
+            next(
+                (t.get("text") for t in (name_obj.get("translations") or []) if (t.get("languageTag") or "").startswith("en") and t.get("text")),
+                None,
+            )
+            or name_obj.get("text")
+            or ""
         )
-        is_audio = bool(re.search(r"\((?:audio|sub)\)", raw_name, re.I) or (short_n.endswith("A") and short_n[:-1].lower() in INDIAN_LANGUAGES))
+        is_audio = bool(
+            re.search(r"\((?:audio|sub)\)", raw_name, re.I)
+            or (short_n.endswith("A") and short_n[:-1].lower() in INDIAN_LANGUAGES)
+        )
         if not is_audio and raw_name.lower().strip() not in INDIAN_LANGUAGES:
             continue
         cleaned = re.sub(r"\s*\((?:audio|sub|subtitles?)\)\s*", "", raw_name, flags=re.I).strip()
@@ -1531,11 +1837,6 @@ def _extract_odeon_uk_spoken_langs(attr_ids: list[str], attr_by_id: dict[str, An
         if cap not in langs:
             langs.append(cap)
     return langs
-
-
-# ---------------------------------------------------------------------------
-# MAIN ODEON SHOW FETCH
-# ---------------------------------------------------------------------------
 
 
 def fetch_odeon_uk_shows(
@@ -1557,7 +1858,6 @@ def fetch_odeon_uk_shows(
 
     if _ODEON_UK_SITES_CACHE["uk_sites"] and time.time() < _ODEON_UK_SITES_CACHE["expires"]:
         uk_sites = _ODEON_UK_SITES_CACHE["uk_sites"]
-        _log("info", "schedule", f"Using cached ODEON UK site list ({len(uk_sites)} cinemas)")
     else:
         sites_resp = _odeon_uk_ocapi_get("/sites", timeout=10, preferred_host=ODEON_UK_OCAPI_BASE)
         all_sites = sites_resp.get("sites") or []
@@ -1565,7 +1865,6 @@ def fetch_odeon_uk_shows(
         if uk_sites:
             _ODEON_UK_SITES_CACHE["uk_sites"] = uk_sites
             _ODEON_UK_SITES_CACHE["expires"] = time.time() + 6 * 3600
-            _log("info", "schedule", f"Fetched ODEON UK site list: {len(uk_sites)} cinemas")
 
     if not uk_sites:
         return [], "No ODEON UK sites returned"
@@ -1593,7 +1892,10 @@ def fetch_odeon_uk_shows(
         film = film_by_id.get(st.get("filmId")) or {}
         title_obj = film.get("title") or {}
         title = title_obj.get("text") or st.get("filmId") or ""
-        orig_title = next((t.get("text") for t in (title_obj.get("translations") or []) if (t.get("languageTag") or "").startswith("en") and t.get("text")), title) or title
+        orig_title = next(
+            (t.get("text") for t in (title_obj.get("translations") or []) if (t.get("languageTag") or "").startswith("en") and t.get("text")),
+            title,
+        ) or title
         langs = _extract_odeon_uk_spoken_langs(st.get("attributeIds") or [], attr_by_id, title)
         indian = is_indian_movie(title=title, original_title=orig_title, languages=langs)
         if scope == "indian" and not indian:
@@ -1604,13 +1906,13 @@ def fetch_odeon_uk_shows(
 
     _log("info", "schedule", f"ODEON UK {date}: {uk_raw_cnt} total shows across {len(uk_sites)} cinemas -> {len(uk_matched)} matched ({scope})")
 
-    def _interleave_movie_cinema(rows):
-        def _rr(sub):
-            by_movie = {}
+    def _interleave_movie_cinema(rows: list[tuple[dict[str, Any], dict[str, Any], str, list[str], bool]]) -> list[tuple[dict[str, Any], dict[str, Any], str, list[str], bool]]:
+        def _rr(sub: list[tuple[dict[str, Any], dict[str, Any], str, list[str], bool]]) -> list[tuple[dict[str, Any], dict[str, Any], str, list[str], bool]]:
+            by_movie: dict[str, list[tuple[dict[str, Any], dict[str, Any], str, list[str], bool]]] = {}
             for r in sub:
                 by_movie.setdefault(r[2].lower(), []).append(r)
             queues = list(by_movie.values())
-            out = []
+            out: list[tuple[dict[str, Any], dict[str, Any], str, list[str], bool]] = []
             idx = 0
             while True:
                 added = False
@@ -1631,10 +1933,8 @@ def fetch_odeon_uk_shows(
         seen_ids = {it[0]["id"] for it in to_process}
         extras = [it for it in uk_matched if it[0]["id"] not in seen_ids and f"oduk-{it[0]['id']}" in retry_id_set]
         to_process.extend(extras)
-        if extras:
-            _log("info", "retry", f"Added {len(extras)} explicit retry-left shows beyond primary cap")
 
-    # ---- PRICING ----
+    # 1. Fetch GBP ticket prices via general proxies (skipping already-mapped shows when retrying left)
     price_map: dict[str, Optional[float]] = {}
     price_misses = []
     now_s = time.time()
@@ -1649,14 +1949,14 @@ def fetch_odeon_uk_shows(
         else:
             price_misses.append(item)
 
-    def fetch_price_one(item):
+    def fetch_price_one(item: tuple[dict[str, Any], dict[str, Any], str, list[str], bool]) -> tuple[str, Optional[float]]:
         sid = item[0]["id"]
-        tprice = None
+        tprice: Optional[float] = None
         try:
             tp_resp = _odeon_uk_ocapi_get(f"/showtimes/{urllib.parse.quote(sid)}/ticket-prices", timeout=7, preferred_host=ODEON_UK_OCAPI_BASE)
             type_by_id = {t["id"]: t for t in ((tp_resp.get("relatedData") or {}).get("ticketTypes") or [])}
-            adult_cands = []
-            fallback_price = None
+            adult_cands: list[tuple[int, float]] = []
+            fallback_price: Optional[float] = None
             for p in tp_resp.get("ticketPrices") or []:
                 val = (p.get("price") or {}).get("valueIncludingTax")
                 if not isinstance(val, (int, float)) or val <= 0:
@@ -1685,14 +1985,11 @@ def fetch_odeon_uk_shows(
         return sid, tprice
 
     if price_misses:
-        _log("info", "pricing", f"Fetching GBP ticket prices for {len(price_misses)} shows...")
         with concurrent.futures.ThreadPoolExecutor(max_workers=6) as price_pool:
             for sid, tp in price_pool.map(fetch_price_one, price_misses):
                 price_map[sid] = tp
-        priced_cnt = sum(1 for v in price_map.values() if v is not None)
-        _log("info", "pricing", f"Pricing complete: {priced_cnt}/{len(price_map)} shows have GBP price")
 
-    # ---- SEATMAP QUEUE PREP ----
+    # 2. Prepare seat-availability queue preserving already-mapped & fresh cached shows (when ODEON_USE_CACHE)
     if ODEON_USE_CACHE:
         _load_odeon_uk_avail_disk()
     avail_map: dict[str, tuple[dict[str, Any], bool, int]] = {}
@@ -1701,7 +1998,7 @@ def fetch_odeon_uk_shows(
     cached_preserved_cnt = 0
     now_s = time.time()
 
-    def show_label(item):
+    def show_label(item: tuple[dict[str, Any], dict[str, Any], str, list[str], bool]) -> str:
         st, _, title, _, _ = item
         site = uk_site_by_id.get(st.get("siteId") or "") or {}
         sname = (site.get("name") or {}).get("text") or "ODEON UK"
@@ -1739,7 +2036,8 @@ def fetch_odeon_uk_shows(
         )
     )
     _log(
-        "info", "seatmap",
+        "info",
+        "seatmap",
         f"Seatmap queue: {len(avail_misses)} to fetch · {cached_preserved_cnt} preserved from {'cache/' if ODEON_USE_CACHE else ''}previous report" + ("" if ODEON_USE_CACHE else " (cache disabled)"),
     )
 
@@ -1772,7 +2070,10 @@ def fetch_odeon_uk_shows(
         _ODEON_SEAT_RUN_SEQ += 1
         active_proxies = list(seat_proxies)
         proxy_lock = threading.Lock()
-        active_lane_count = sum(sum(1 for h in ODEON_OCAPI_HOSTS if not _is_odeon_uk_proxy_cooled(p, h)) for p in active_proxies)
+        active_lane_count = sum(
+            sum(1 for h in ODEON_OCAPI_HOSTS if not _is_odeon_uk_proxy_cooled(p, h))
+            for p in active_proxies
+        )
         if scope == "all":
             if active_lane_count <= 1:
                 max_probes = min(24 if retry_left else 16, len(remaining_misses))
@@ -1785,7 +2086,7 @@ def fetch_odeon_uk_shows(
         gap_sec = 0.24 if len(active_proxies) <= 1 else 0.09
         cursor_idx = {"i": 0}
 
-        _log("info", "seatmap", f"Probing {len(probes_to_run)} seatmaps across {len(active_proxies)} IPs ({active_lane_count} Cloudflare lanes, {workers_cnt} workers, {gap_sec * 1000:.0f}ms gap)...")
+        _log("info", "seatmap", f"Probing {len(probes_to_run)} seatmaps across {len(active_proxies)} IPs ({active_lane_count} Cloudflare lanes)...")
         if len(remaining_misses) > len(probes_to_run):
             _log("info", "seatmap", f"Quota pacing: {len(remaining_misses) - len(probes_to_run)} remaining for next Retry Left pass")
 
@@ -1793,20 +2094,21 @@ def fetch_odeon_uk_shows(
             nonlocal avail_updated_disk
             if w_idx > 0:
                 time.sleep(w_idx * 0.08)
-            done_cnt = 0
-            fail_cnt = 0
-            _log("info", "seatmap", f"Worker {w_idx + 1}/{workers_cnt} started")
             while True:
                 with proxy_lock:
                     if cursor_idx["i"] >= len(probes_to_run) or not active_proxies:
-                        break
+                        return
                     my_idx = cursor_idx["i"]
                     cursor_idx["i"] += 1
                     cur_len = len(active_proxies)
                 item = probes_to_run[my_idx]
                 st_id = item[0]["id"]
                 prefer_ie = ((my_idx + run_offset) % 2 == 1)
-                hosts_for_show = (ODEON_IE_OCAPI_BASE, ODEON_UK_OCAPI_BASE) if prefer_ie else (ODEON_UK_OCAPI_BASE, ODEON_IE_OCAPI_BASE)
+                hosts_for_show = (
+                    (ODEON_IE_OCAPI_BASE, ODEON_UK_OCAPI_BASE)
+                    if prefer_ie
+                    else (ODEON_UK_OCAPI_BASE, ODEON_IE_OCAPI_BASE)
+                )
                 fetched = False
                 last_reason = "All proxies cooled/timeout"
                 for tries in range(6):
@@ -1848,41 +2150,34 @@ def fetch_odeon_uk_shows(
                                 sec = ra or 300
                                 last_reason = f"HTTP 429 on {h_short} [{px_ip}]"
                                 _cool_odeon_uk_proxy(px, sec, host_base, "ip")
-                                _log("warn", "proxy", f"Retry {tries + 1}/6 for {show_label(item)}: HTTP 429 on {px_ip}@{h_short} — cooled {sec}s")
+                                _log("warn", "proxy", f"IP {px_ip} rate-limited (HTTP 429) on {h_short} — cooled {sec}s")
                             elif code == 403:
                                 last_reason = f"HTTP 403 on {h_short} [{px_ip}]"
                                 _cool_odeon_uk_proxy(px, 600, host_base, "ip")
-                                _log("warn", "proxy", f"Retry {tries + 1}/6 for {show_label(item)}: HTTP 403 on {px_ip}@{h_short} — cooled 600s")
+                                _log("warn", "proxy", f"IP {px_ip} blocked (HTTP 403) on {h_short} — cooled 600s")
                             else:
                                 last_reason = f"HTTP {code} on {h_short} [{px_ip}]"
                                 _cool_odeon_uk_proxy(px, 120, host_base, "url")
-                                _log("warn", "proxy", f"Retry {tries + 1}/6 for {show_label(item)}: HTTP {code} on {px_ip}@{h_short}")
                         except Exception as exc:
                             last_reason = f"{type(exc).__name__} on {h_short} [{px_ip}]"
                             _cool_odeon_uk_proxy(px, 120, host_base, "url")
-                            _log("warn", "proxy", f"Retry {tries + 1}/6 for {show_label(item)}: {type(exc).__name__} on {px_ip}@{h_short}")
                         if not _has_any_uncooled_odeon_host(px):
-                            px_ip_removed = _extract_odeon_proxy_ip(px)
                             with proxy_lock:
                                 active_proxies[:] = [p for p in active_proxies if p != px]
-                                _ODEON_UK_SEAT_PROXIES_CACHE["proxies"] = [p for p in _ODEON_UK_SEAT_PROXIES_CACHE["proxies"] if p != px]
-                                remaining_cnt = len(active_proxies)
+                                _ODEON_UK_SEAT_PROXIES_CACHE["proxies"] = [
+                                    p for p in _ODEON_UK_SEAT_PROXIES_CACHE["proxies"] if p != px
+                                ]
                                 if not _ODEON_UK_SEAT_PROXIES_CACHE["proxies"]:
                                     _ODEON_UK_SEAT_PROXIES_CACHE["expires"] = 0.0
-                            _log("warn", "proxy", f"Removed cooled proxy {px_ip_removed} — {remaining_cnt} active proxies remain")
                             break
-                done_cnt += 1
                 if not fetched:
-                    fail_cnt += 1
                     _log("error", "seatmap", f"{show_label(item)} -> failed ({last_reason})")
                 if fetched and cur_len > 0:
                     time.sleep(gap_sec)
-            _log("info", "seatmap", f"Worker {w_idx + 1}/{workers_cnt} finished: {done_cnt} attempted, {fail_cnt} failed")
 
         with concurrent.futures.ThreadPoolExecutor(max_workers=workers_cnt) as sp:
             list(sp.map(seat_worker, range(workers_cnt)))
         _write_odeon_uk_seat_proxy_disk(active_proxies)
-        _log("info", "seatmap", f"Seatmap probing pass complete: {len(avail_map)} mapped, {len(active_proxies)} proxies still active")
 
     if avail_updated_disk:
         _write_odeon_uk_avail_disk()
@@ -1896,7 +2191,7 @@ def fetch_odeon_uk_shows(
     layout_lock = threading.Lock()
     layout_probes = {"left": 10}
 
-    def build_odeon_record(item):
+    def build_odeon_record(item: tuple[dict[str, Any], dict[str, Any], str, list[str], bool]) -> ShowtimeRecord:
         st, film, title, langs, indian = item
         rec_id = f"oduk-{st['id']}"
         site = uk_site_by_id.get(st.get("siteId") or "") or {}
@@ -1914,10 +2209,10 @@ def fetch_odeon_uk_shows(
         time_local = starts_at[11:16] or "00:00"
 
         ticket_price = price_map.get(st["id"])
-        total_seats = None
-        avail_seats = None
-        sold_seats = None
-        occ = None
+        total_seats: Optional[int] = None
+        avail_seats: Optional[int] = None
+        sold_seats: Optional[int] = None
+        occ: Optional[float] = None
         status = "schedule_only"
         note = "Live schedule & GBP pricing via ODEON UK OCAPI v1"
 
@@ -1972,13 +2267,28 @@ def fetch_odeon_uk_shows(
         gross = round(sold_seats * ticket_price, 2) if (sold_seats is not None and ticket_price is not None) else None
 
         return ShowtimeRecord(
-            id=rec_id, date=date, time_local=time_local, country="UK", currency="GBP",
-            chain="ODEON UK", theater_name=theater_name, city=city, screen_name=screen_name,
-            movie_id=f"ODUK-{film.get('id') or st.get('filmId', '')}", movie_title=title,
-            languages=langs, nationalities=[], is_indian=indian,
-            telemetry_status=status, telemetry_note=note,
-            total_seats=total_seats, available_seats=avail_seats, sold_seats=sold_seats,
-            occupancy_pct=occ, ticket_price=ticket_price, gross_local=gross,
+            id=rec_id,
+            date=date,
+            time_local=time_local,
+            country="UK",
+            currency="GBP",
+            chain="ODEON UK",
+            theater_name=theater_name,
+            city=city,
+            screen_name=screen_name,
+            movie_id=f"ODUK-{film.get('id') or st.get('filmId', '')}",
+            movie_title=title,
+            languages=langs,
+            nationalities=[],
+            is_indian=indian,
+            telemetry_status=status,
+            telemetry_note=note,
+            total_seats=total_seats,
+            available_seats=avail_seats,
+            sold_seats=sold_seats,
+            occupancy_pct=occ,
+            ticket_price=ticket_price,
+            gross_local=gross,
             ticket_url=f"https://www.odeon.co.uk/ticketing/seat-picker/?showtimeId={urllib.parse.quote(st['id'])}",
             show_start=starts_at[:19],
         )
@@ -1992,7 +2302,7 @@ def fetch_odeon_uk_shows(
 
 
 # ---------------------------------------------------------------------------
-# MERGE PRESERVING MAPPED SHOWS
+# MERGE PRESERVING MAPPED SHOWS (RETRY LEFT STATE)
 # ---------------------------------------------------------------------------
 
 
@@ -2014,13 +2324,16 @@ def load_existing_report_shows(json_path: Path) -> list[dict[str, Any]]:
         return []
 
 
-def merge_preserving_mapped(prev_rows: list[dict[str, Any]], next_records: list[ShowtimeRecord]) -> list[ShowtimeRecord]:
+def merge_preserving_mapped(
+    prev_rows: list[dict[str, Any]], next_records: list[ShowtimeRecord]
+) -> list[ShowtimeRecord]:
     if not prev_rows:
         return next_records
 
-    prev_by_key = {_record_key(r): r for r in prev_rows}
+    prev_by_key: dict[str, dict[str, Any]] = {_record_key(r): r for r in prev_rows}
     next_dicts = [asdict(r) for r in next_records]
-    next_by_key = {_record_key(r): r for r in next_dicts}
+    next_by_key: dict[str, dict[str, Any]] = {_record_key(r): r for r in next_dicts}
+
     merged_dicts: dict[str, dict[str, Any]] = {}
 
     for key, prev_r in prev_by_key.items():
@@ -2069,7 +2382,7 @@ def merge_preserving_mapped(prev_rows: list[dict[str, Any]], next_records: list[
 
 
 # ---------------------------------------------------------------------------
-# CLI ENTRYPOINT
+# CLI ENTRYPOINT & INCREMENTAL RETRY LEFT LOOP
 # ---------------------------------------------------------------------------
 
 
@@ -2079,18 +2392,37 @@ def main() -> int:
     parser.add_argument("--scope", choices=["indian", "all"], default="indian")
     parser.add_argument("--movie", default="", help="Optional substring filter on movie title")
     parser.add_argument("--out-dir", default="output", help="Directory for JSON/CSV/Markdown artifacts")
-    parser.add_argument("--retry-left", action="store_true", help="Target only unmapped shows from existing output report without losing previously mapped seatmaps")
-    parser.add_argument("--retry-passes", type=int, default=2, help="Maximum automatic retry passes within this run when unmapped shows remain (default: 2)")
-    parser.add_argument("--fresh", action="store_true", help="Ignore existing output report and start clean (still merges within multi-pass retries)")
-    parser.add_argument("--no-cache", action="store_true", help="Bypass snapshot caches and fetch live data directly from ODEON OCAPI")
-    parser.add_argument("--clear-cache", choices=["none", "data", "proxies", "all"], default="none", help="Clear cached seatmaps, proxy pools/JWTs, or all caches before fetching")
+    parser.add_argument(
+        "--retry-left",
+        action="store_true",
+        help="Target only unmapped shows from existing output report without losing previously mapped seatmaps",
+    )
+    parser.add_argument(
+        "--retry-passes",
+        type=int,
+        default=2,
+        help="Maximum automatic retry passes within this run when unmapped shows remain (default: 2)",
+    )
+    parser.add_argument(
+        "--fresh",
+        action="store_true",
+        help="Ignore existing output report and start clean (still merges within multi-pass retries)",
+    )
+    parser.add_argument(
+        "--no-cache",
+        action="store_true",
+        help="Bypass snapshot caches and fetch live data directly from ODEON OCAPI",
+    )
+    parser.add_argument(
+        "--clear-cache",
+        choices=["none", "data", "proxies", "all"],
+        default="none",
+        help="Clear cached seatmaps, proxy pools/JWTs, or all caches before fetching",
+    )
     args = parser.parse_args()
 
     global ODEON_USE_CACHE
     ODEON_USE_CACHE = not args.no_cache
-
-    _log("info", "config", f"Run config: date={args.date} scope={args.scope} movie={args.movie or '-'} retry_left={args.retry_left} retry_passes={args.retry_passes} fresh={args.fresh} cache={ODEON_USE_CACHE} clear_cache={args.clear_cache}")
-
     if args.clear_cache != "none":
         clear_caches(args.clear_cache)
 
@@ -2099,7 +2431,7 @@ def main() -> int:
     json_path = out_dir / f"boxoffice_{args.date}_uk_{args.scope}.json"
     csv_path = out_dir / f"boxoffice_{args.date}_uk_{args.scope}.csv"
 
-    prev_rows = [] if args.fresh else load_existing_report_shows(json_path)
+    prev_rows: list[dict[str, Any]] = [] if args.fresh else load_existing_report_shows(json_path)
     if prev_rows:
         prev_mapped = sum(1 for r in prev_rows if r.get("telemetry_status") in MAPPED_STATUSES)
         _log("info", "retry", f"Loaded existing UK report: {prev_mapped}/{len(prev_rows)} shows already mapped")
@@ -2111,8 +2443,12 @@ def main() -> int:
 
     for pass_num in range(1, total_passes + 1):
         is_retry_pass = args.retry_left or (pass_num > 1)
-        mapped_ids = {_record_key(r) for r in current_rows if r.get("telemetry_status") in MAPPED_STATUSES}
-        left_ids = {_record_key(r) for r in current_rows if r.get("telemetry_status") not in MAPPED_STATUSES}
+        mapped_ids = {
+            _record_key(r) for r in current_rows if r.get("telemetry_status") in MAPPED_STATUSES
+        }
+        left_ids = {
+            _record_key(r) for r in current_rows if r.get("telemetry_status") not in MAPPED_STATUSES
+        }
 
         if is_retry_pass and current_rows and not left_ids:
             _log("ok", "retry", f"All {len(mapped_ids)}/{len(current_rows)} shows are already mapped — no Retry Left pass needed")
@@ -2123,7 +2459,9 @@ def main() -> int:
             time.sleep(2.0)
 
         pass_shows, uk_note = fetch_odeon_uk_shows(
-            args.date, args.scope, args.movie,
+            args.date,
+            args.scope,
+            args.movie,
             retry_left=is_retry_pass and len(mapped_ids) > 0,
             retry_id_set=left_ids if (is_retry_pass and left_ids) else None,
             mapped_id_set=mapped_ids if mapped_ids else None,
@@ -2134,10 +2472,9 @@ def main() -> int:
 
         mapped_now = sum(1 for s in all_shows if s.telemetry_status in MAPPED_STATUSES)
         left_now = len(all_shows) - mapped_now
-        _log("info", "retry", f"After Pass {pass_num}/{total_passes}: {mapped_now}/{len(all_shows)} shows mapped ({left_now} left)")
+        _log("info", "retry", f"After Pass {pass_num}: {mapped_now}/{len(all_shows)} shows mapped ({left_now} left)")
 
         if left_now == 0:
-            _log("ok", "retry", f"All shows mapped — stopping retry loop after Pass {pass_num}")
             break
 
     if not all_shows and current_rows:
@@ -2156,7 +2493,7 @@ def main() -> int:
         uk_note = re.sub(r"\d+/\d+\s+with live seatmaps", f"{mapped_cnt}/{len(all_shows)} with live seatmaps", uk_note)
     meta_notes = [f"UK — ODEON UK: {uk_note or f'{mapped_cnt}/{len(all_shows)} mapped'}"]
 
-    payload = {
+    payload: dict[str, Any] = {
         "date": args.date,
         "country": "uk",
         "scope": args.scope,
@@ -2210,10 +2547,17 @@ def main() -> int:
         "| --- | --- | --- | --- | ---: | ---: | ---: |",
     ]
     for s in all_shows[:80]:
-        sold_str = f"{s.sold_seats}/{s.total_seats}" if (s.sold_seats is not None and s.total_seats is not None) else (f"{s.sold_seats} sold" if s.sold_seats is not None else "—")
+        sold_str = (
+            f"{s.sold_seats}/{s.total_seats}"
+            if (s.sold_seats is not None and s.total_seats is not None)
+            else (f"{s.sold_seats} sold" if s.sold_seats is not None else "—")
+        )
         occ_str = f"{s.occupancy_pct:.1f}%" if s.occupancy_pct is not None else "—"
         gross_str = f"£{s.gross_local:,.2f}" if s.gross_local is not None else "—"
-        md_lines.append(f"| {s.time_local} | {s.chain} · {s.theater_name} | {s.movie_title} | {s.telemetry_status} | {sold_str} | {occ_str} | {gross_str} |")
+        md_lines.append(
+            f"| {s.time_local} | {s.chain} · {s.theater_name} | {s.movie_title} | "
+            f"{s.telemetry_status} | {sold_str} | {occ_str} | {gross_str} |"
+        )
 
     md_text = "\n".join(md_lines) + "\n"
     (out_dir / "summary.md").write_text(md_text, encoding="utf-8")
