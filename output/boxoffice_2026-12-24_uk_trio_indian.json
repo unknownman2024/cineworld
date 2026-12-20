@@ -1,0 +1,599 @@
+{
+  "generated_at": "2026-12-20T09:04:15Z",
+  "date": "2026-12-24",
+  "scope": "indian",
+  "chains_requested": [
+    "thelight",
+    "reel",
+    "omniplex"
+  ],
+  "currency": "GBP",
+  "totals": {
+    "shows": 14,
+    "mapped": 14,
+    "unmapped": 0,
+    "total_seats": 1154,
+    "sold_seats": 268,
+    "occupancy_pct": 23.22,
+    "gross_gbp": 3032.6
+  },
+  "by_chain": {
+    "Omniplex": {
+      "shows": 6,
+      "mapped": 6,
+      "cinemas": 4,
+      "total_seats": 457,
+      "sold_seats": 55,
+      "occupancy_pct": 12.04,
+      "gross_gbp": 556.25
+    },
+    "Reel": {
+      "shows": 2,
+      "mapped": 2,
+      "cinemas": 1,
+      "total_seats": 142,
+      "sold_seats": 49,
+      "occupancy_pct": 34.51,
+      "gross_gbp": 342.51
+    },
+    "The Light": {
+      "shows": 6,
+      "mapped": 6,
+      "cinemas": 5,
+      "total_seats": 555,
+      "sold_seats": 164,
+      "occupancy_pct": 29.55,
+      "gross_gbp": 2133.84
+    }
+  },
+  "by_movie": {
+    "King (Hindi)": {
+      "language": "Hindi",
+      "chains": [
+        "Omniplex",
+        "Reel",
+        "The Light"
+      ],
+      "shows": 11,
+      "mapped": 11,
+      "total_seats": 870,
+      "sold_seats": 242,
+      "occupancy_pct": 27.82,
+      "gross_gbp": 2742.9
+    },
+    "Athimanoharam (Malayalam)": {
+      "language": "Malayalam",
+      "chains": [
+        "Omniplex"
+      ],
+      "shows": 3,
+      "mapped": 3,
+      "total_seats": 284,
+      "sold_seats": 26,
+      "occupancy_pct": 9.15,
+      "gross_gbp": 289.7
+    }
+  },
+  "shows": [
+    {
+      "show_key": "Omniplex:OMP_IPSW:2026-12-24:10:40:59285",
+      "chain": "Omniplex",
+      "cinema": "Omniplex Ipswich",
+      "cinema_code": "OMP_IPSW",
+      "region": "England",
+      "movie": "Athimanoharam (Malayalam)",
+      "language": "Malayalam",
+      "date": "2026-12-24",
+      "time": "10:40",
+      "screen": "SCREEN 13",
+      "format": "2D",
+      "perf_id": "59285",
+      "booking_url": "https://www.omniplexcinemas.co.uk/booking/seats/ipswich/59285",
+      "total_seats": 28,
+      "sold_seats": 3,
+      "available_seats": 25,
+      "occupancy_pct": 10.71,
+      "avg_ticket_gbp": 9.28,
+      "gross_gbp": 27.85,
+      "price_tiers": [
+        {
+          "label": "Recline",
+          "price_gbp": 9.95
+        },
+        {
+          "label": "Recline Saver",
+          "price_gbp": 8.95
+        },
+        {
+          "label": "Recline Super Saver",
+          "price_gbp": 7.95
+        }
+      ],
+      "status": "mapped",
+      "source_note": "omniplex_live_seatplan",
+      "updated_at": "2026-12-20T09:04:10Z"
+    },
+    {
+      "show_key": "Omniplex:OMP_SUTT:2026-12-24:15:10:52166",
+      "chain": "Omniplex",
+      "cinema": "Omniplex Sutton Surrey",
+      "cinema_code": "OMP_SUTT",
+      "region": "England",
+      "movie": "Athimanoharam (Malayalam)",
+      "language": "Malayalam",
+      "date": "2026-12-24",
+      "time": "15:10",
+      "screen": "SCREEN 8",
+      "format": "2D",
+      "perf_id": "52166",
+      "booking_url": "https://www.omniplexcinemas.co.uk/booking/seats/sutton/52166",
+      "total_seats": 144,
+      "sold_seats": 20,
+      "available_seats": 124,
+      "occupancy_pct": 13.89,
+      "avg_ticket_gbp": 11.45,
+      "gross_gbp": 229.0,
+      "price_tiers": [
+        {
+          "label": "Recliner",
+          "price_gbp": 12.95
+        },
+        {
+          "label": "Arm Chair",
+          "price_gbp": 10.95
+        },
+        {
+          "label": "Standard Super Saver",
+          "price_gbp": 8.95
+        },
+        {
+          "label": "Sofa",
+          "price_gbp": 10.95
+        }
+      ],
+      "status": "mapped",
+      "source_note": "omniplex_live_seatplan",
+      "updated_at": "2026-12-20T09:04:10Z"
+    },
+    {
+      "show_key": "Omniplex:OMP_WIGA:2026-12-24:15:00:40234",
+      "chain": "Omniplex",
+      "cinema": "Omniplex Wigan",
+      "cinema_code": "OMP_WIGA",
+      "region": "England",
+      "movie": "Athimanoharam (Malayalam)",
+      "language": "Malayalam",
+      "date": "2026-12-24",
+      "time": "15:00",
+      "screen": "SCREEN 11",
+      "format": "2D",
+      "perf_id": "40234",
+      "booking_url": "https://www.omniplexcinemas.co.uk/booking/seats/wigan/40234",
+      "total_seats": 112,
+      "sold_seats": 3,
+      "available_seats": 109,
+      "occupancy_pct": 2.68,
+      "avg_ticket_gbp": 10.95,
+      "gross_gbp": 32.85,
+      "price_tiers": [
+        {
+          "label": "Recline",
+          "price_gbp": 10.95
+        },
+        {
+          "label": "Recline Saver",
+          "price_gbp": 9.95
+        },
+        {
+          "label": "Recline Super Saver",
+          "price_gbp": 8.95
+        },
+        {
+          "label": "Sofa Bed",
+          "price_gbp": 10.95
+        }
+      ],
+      "status": "mapped",
+      "source_note": "omniplex_live_seatplan",
+      "updated_at": "2026-12-20T09:04:09Z"
+    },
+    {
+      "show_key": "Omniplex:OMP_IPSW:2026-12-24:14:10:59284",
+      "chain": "Omniplex",
+      "cinema": "Omniplex Ipswich",
+      "cinema_code": "OMP_IPSW",
+      "region": "England",
+      "movie": "King (Hindi)",
+      "language": "Hindi",
+      "date": "2026-12-24",
+      "time": "14:10",
+      "screen": "SCREEN 13",
+      "format": "2D",
+      "perf_id": "59284",
+      "booking_url": "https://www.omniplexcinemas.co.uk/booking/seats/ipswich/59284",
+      "total_seats": 28,
+      "sold_seats": 0,
+      "available_seats": 28,
+      "occupancy_pct": 0.0,
+      "avg_ticket_gbp": 7.95,
+      "gross_gbp": 0.0,
+      "price_tiers": [
+        {
+          "label": "Recline",
+          "price_gbp": 9.95
+        },
+        {
+          "label": "Recline Saver",
+          "price_gbp": 8.95
+        },
+        {
+          "label": "Recline Super Saver",
+          "price_gbp": 7.95
+        }
+      ],
+      "status": "mapped",
+      "source_note": "omniplex_live_seatplan",
+      "updated_at": "2026-12-20T09:04:12Z"
+    },
+    {
+      "show_key": "Omniplex:OMP_LISB:2026-12-24:11:10:162298",
+      "chain": "Omniplex",
+      "cinema": "Omniplex Lisburn",
+      "cinema_code": "OMP_LISB",
+      "region": "Northern Ireland",
+      "movie": "King (Hindi)",
+      "language": "Hindi",
+      "date": "2026-12-24",
+      "time": "11:10",
+      "screen": "SCREEN 11",
+      "format": "2D",
+      "perf_id": "162298",
+      "booking_url": "https://www.omniplexcinemas.co.uk/booking/seats/lisburn/162298",
+      "total_seats": 45,
+      "sold_seats": 1,
+      "available_seats": 44,
+      "occupancy_pct": 2.22,
+      "avg_ticket_gbp": 7.95,
+      "gross_gbp": 7.95,
+      "price_tiers": [
+        {
+          "label": "Standard",
+          "price_gbp": 8.95
+        },
+        {
+          "label": "Standard Saver",
+          "price_gbp": 7.95
+        },
+        {
+          "label": "Standard Super Saver",
+          "price_gbp": 6.95
+        }
+      ],
+      "status": "mapped",
+      "source_note": "omniplex_live_seatplan",
+      "updated_at": "2026-12-20T09:04:14Z"
+    },
+    {
+      "show_key": "Omniplex:OMP_SUTT:2026-12-24:13:50:52164",
+      "chain": "Omniplex",
+      "cinema": "Omniplex Sutton Surrey",
+      "cinema_code": "OMP_SUTT",
+      "region": "England",
+      "movie": "King (Hindi)",
+      "language": "Hindi",
+      "date": "2026-12-24",
+      "time": "13:50",
+      "screen": "SCREEN 6",
+      "format": "2D",
+      "perf_id": "52164",
+      "booking_url": "https://www.omniplexcinemas.co.uk/booking/seats/sutton/52164",
+      "total_seats": 100,
+      "sold_seats": 28,
+      "available_seats": 72,
+      "occupancy_pct": 28.0,
+      "avg_ticket_gbp": 9.24,
+      "gross_gbp": 258.6,
+      "price_tiers": [
+        {
+          "label": "Recliner",
+          "price_gbp": 10.95
+        },
+        {
+          "label": "Standard Super Saver",
+          "price_gbp": 6.95
+        },
+        {
+          "label": "Sofa",
+          "price_gbp": 8.95
+        }
+      ],
+      "status": "mapped",
+      "source_note": "omniplex_live_seatplan",
+      "updated_at": "2026-12-20T09:04:11Z"
+    },
+    {
+      "show_key": "Reel:REEBLA:2026-12-24:14:00:49583",
+      "chain": "Reel",
+      "cinema": "Reel Blackburn",
+      "cinema_code": "REEBLA",
+      "region": "UK",
+      "movie": "King (Hindi)",
+      "language": "Hindi",
+      "date": "2026-12-24",
+      "time": "14:00",
+      "screen": "Screen 6",
+      "format": "2D",
+      "perf_id": "49583",
+      "booking_url": "https://booking.reelcinemas.co.uk/sales/REEBLA/actual_book?perfcode=49583&nodecorators=1",
+      "total_seats": 71,
+      "sold_seats": 17,
+      "available_seats": 54,
+      "occupancy_pct": 23.94,
+      "avg_ticket_gbp": 6.99,
+      "gross_gbp": 118.83,
+      "price_tiers": [
+        {
+          "label": "Adult",
+          "price_gbp": 6.99
+        },
+        {
+          "label": "Child",
+          "price_gbp": 5.99
+        },
+        {
+          "label": "Student",
+          "price_gbp": 4.99
+        }
+      ],
+      "status": "mapped",
+      "source_note": "tapos_live_seatplan",
+      "updated_at": "2026-12-20T09:03:43Z"
+    },
+    {
+      "show_key": "Reel:REEBLA:2026-12-24:16:30:49378",
+      "chain": "Reel",
+      "cinema": "Reel Blackburn",
+      "cinema_code": "REEBLA",
+      "region": "UK",
+      "movie": "King (Hindi)",
+      "language": "Hindi",
+      "date": "2026-12-24",
+      "time": "16:30",
+      "screen": "Screen 1",
+      "format": "2D",
+      "perf_id": "49378",
+      "booking_url": "https://booking.reelcinemas.co.uk/sales/REEBLA/actual_book?perfcode=49378&nodecorators=1",
+      "total_seats": 71,
+      "sold_seats": 32,
+      "available_seats": 39,
+      "occupancy_pct": 45.07,
+      "avg_ticket_gbp": 6.99,
+      "gross_gbp": 223.68,
+      "price_tiers": [
+        {
+          "label": "Adult",
+          "price_gbp": 6.99
+        },
+        {
+          "label": "Child",
+          "price_gbp": 5.99
+        },
+        {
+          "label": "Student",
+          "price_gbp": 4.99
+        }
+      ],
+      "status": "mapped",
+      "source_note": "tapos_live_seatplan",
+      "updated_at": "2026-12-20T09:03:46Z"
+    },
+    {
+      "show_key": "The Light:banbury:2026-12-24:18:00:76761",
+      "chain": "The Light",
+      "cinema": "The Light Banbury",
+      "cinema_code": "banbury",
+      "region": "UK",
+      "movie": "King (Hindi)",
+      "language": "Hindi",
+      "date": "2026-12-24",
+      "time": "18:00",
+      "screen": "Screen 7",
+      "format": "2D",
+      "perf_id": "76761",
+      "booking_url": "https://banbury.thelight.co.uk/king-hindi",
+      "total_seats": 54,
+      "sold_seats": 21,
+      "available_seats": 33,
+      "occupancy_pct": 38.89,
+      "avg_ticket_gbp": 14.09,
+      "gross_gbp": 295.79,
+      "price_tiers": [
+        {
+          "label": "Adult",
+          "price_gbp": 11.99
+        },
+        {
+          "label": "Concession",
+          "price_gbp": 14.99
+        }
+      ],
+      "status": "mapped",
+      "source_note": "glitterfish_live_seatplan",
+      "updated_at": "2026-12-20T09:03:35Z"
+    },
+    {
+      "show_key": "The Light:cambridge:2026-12-24:11:30:85530",
+      "chain": "The Light",
+      "cinema": "The Light Cambridge",
+      "cinema_code": "cambridge",
+      "region": "UK",
+      "movie": "King (Hindi)",
+      "language": "Hindi",
+      "date": "2026-12-24",
+      "time": "11:30",
+      "screen": "Screen 1",
+      "format": "2D",
+      "perf_id": "85530",
+      "booking_url": "https://cambridge.thelight.co.uk/king-hindi",
+      "total_seats": 110,
+      "sold_seats": 38,
+      "available_seats": 72,
+      "occupancy_pct": 34.55,
+      "avg_ticket_gbp": 12.95,
+      "gross_gbp": 492.1,
+      "price_tiers": [
+        {
+          "label": "Adult",
+          "price_gbp": 12.95
+        },
+        {
+          "label": "Silver Screen Senior",
+          "price_gbp": 8.0
+        },
+        {
+          "label": "Concession",
+          "price_gbp": 12.5
+        }
+      ],
+      "status": "mapped",
+      "source_note": "glitterfish_live_seatplan",
+      "updated_at": "2026-12-20T09:03:35Z"
+    },
+    {
+      "show_key": "The Light:cambridge:2026-12-24:18:10:84561",
+      "chain": "The Light",
+      "cinema": "The Light Cambridge",
+      "cinema_code": "cambridge",
+      "region": "UK",
+      "movie": "King (Hindi)",
+      "language": "Hindi",
+      "date": "2026-12-24",
+      "time": "18:10",
+      "screen": "Screen 1",
+      "format": "2D",
+      "perf_id": "84561",
+      "booking_url": "https://cambridge.thelight.co.uk/king-hindi",
+      "total_seats": 110,
+      "sold_seats": 65,
+      "available_seats": 45,
+      "occupancy_pct": 59.09,
+      "avg_ticket_gbp": 12.95,
+      "gross_gbp": 841.75,
+      "price_tiers": [
+        {
+          "label": "Adult",
+          "price_gbp": 12.95
+        },
+        {
+          "label": "Concession",
+          "price_gbp": 12.5
+        }
+      ],
+      "status": "mapped",
+      "source_note": "glitterfish_live_seatplan",
+      "updated_at": "2026-12-20T09:03:36Z"
+    },
+    {
+      "show_key": "The Light:redhill:2026-12-24:18:10:54522",
+      "chain": "The Light",
+      "cinema": "The Light Redhill",
+      "cinema_code": "redhill",
+      "region": "UK",
+      "movie": "King (Hindi)",
+      "language": "Hindi",
+      "date": "2026-12-24",
+      "time": "18:10",
+      "screen": "Screen 4",
+      "format": "2D",
+      "perf_id": "54522",
+      "booking_url": "https://redhill.thelight.co.uk/king-hindi",
+      "total_seats": 76,
+      "sold_seats": 25,
+      "available_seats": 51,
+      "occupancy_pct": 32.89,
+      "avg_ticket_gbp": 13.07,
+      "gross_gbp": 326.75,
+      "price_tiers": [
+        {
+          "label": "Adult",
+          "price_gbp": 10.99
+        },
+        {
+          "label": "Concession",
+          "price_gbp": 13.99
+        }
+      ],
+      "status": "mapped",
+      "source_note": "glitterfish_live_seatplan",
+      "updated_at": "2026-12-20T09:03:36Z"
+    },
+    {
+      "show_key": "The Light:walsall:2026-12-24:18:10:108452",
+      "chain": "The Light",
+      "cinema": "The Light Walsall",
+      "cinema_code": "walsall",
+      "region": "UK",
+      "movie": "King (Hindi)",
+      "language": "Hindi",
+      "date": "2026-12-24",
+      "time": "18:10",
+      "screen": "Screen 4",
+      "format": "2D",
+      "perf_id": "108452",
+      "booking_url": "https://walsall.thelight.co.uk/king-hindi",
+      "total_seats": 109,
+      "sold_seats": 11,
+      "available_seats": 98,
+      "occupancy_pct": 10.09,
+      "avg_ticket_gbp": 11.95,
+      "gross_gbp": 131.45,
+      "price_tiers": [
+        {
+          "label": "Adult",
+          "price_gbp": 11.95
+        },
+        {
+          "label": "Concession",
+          "price_gbp": 9.5
+        }
+      ],
+      "status": "mapped",
+      "source_note": "glitterfish_live_seatplan",
+      "updated_at": "2026-12-20T09:03:37Z"
+    },
+    {
+      "show_key": "The Light:wisbech:2026-12-24:17:00:75245",
+      "chain": "The Light",
+      "cinema": "The Light Wisbech",
+      "cinema_code": "wisbech",
+      "region": "UK",
+      "movie": "King (Hindi)",
+      "language": "Hindi",
+      "date": "2026-12-24",
+      "time": "17:00",
+      "screen": "Screen 2",
+      "format": "2D",
+      "perf_id": "75245",
+      "booking_url": "https://wisbech.thelight.co.uk/king-hindi",
+      "total_seats": 96,
+      "sold_seats": 4,
+      "available_seats": 92,
+      "occupancy_pct": 4.17,
+      "avg_ticket_gbp": 11.5,
+      "gross_gbp": 46.0,
+      "price_tiers": [
+        {
+          "label": "Adult",
+          "price_gbp": 11.5
+        },
+        {
+          "label": "Concession",
+          "price_gbp": 10.0
+        }
+      ],
+      "status": "mapped",
+      "source_note": "glitterfish_live_seatplan",
+      "updated_at": "2026-12-20T09:03:37Z"
+    }
+  ]
+}
