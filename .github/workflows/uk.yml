@@ -1,0 +1,100 @@
+name: UK Trio Box Office (The Light · Reel · Omniplex)
+
+on:
+  schedule:
+    - cron: "15 */6 * * *"
+  workflow_dispatch:
+    inputs:
+      date:
+        description: "Target date (YYYY-MM-DD, defaults to today UTC)"
+        required: false
+        type: string
+      scope:
+        description: "Movie scope"
+        required: false
+        default: "indian"
+        type: choice
+        options:
+          - indian
+          - all
+      chains:
+        description: "Chains to scan (comma-separated)"
+        required: false
+        default: "thelight,reel,omniplex"
+        type: string
+      movie:
+        description: "Optional movie title filter"
+        required: false
+        default: ""
+        type: string
+      fresh:
+        description: "Ignore existing JSON for this date"
+        required: false
+        default: false
+        type: boolean
+      retry_passes:
+        description: "Number of retry passes"
+        required: false
+        default: "1"
+        type: string
+
+permissions:
+  contents: write
+
+jobs:
+  track-uk-trio:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Run UK Trio tracker
+        env:
+          INPUT_DATE: ${{ inputs.date }}
+          INPUT_SCOPE: ${{ inputs.scope || 'indian' }}
+          INPUT_CHAINS: ${{ inputs.chains || 'thelight,reel,omniplex' }}
+          INPUT_MOVIE: ${{ inputs.movie || '' }}
+          INPUT_FRESH: ${{ inputs.fresh || 'false' }}
+          INPUT_RETRY_PASSES: ${{ inputs.retry_passes || '1' }}
+        run: |
+          TARGET_DATE="${INPUT_DATE:-$(date -u +%Y-%m-%d)}"
+          ARGS=(--date "$TARGET_DATE" --scope "$INPUT_SCOPE" --chains "$INPUT_CHAINS" --out-dir output --retry-passes "$INPUT_RETRY_PASSES")
+          if [ -n "$INPUT_MOVIE" ]; then
+            ARGS+=(--movie "$INPUT_MOVIE")
+          fi
+          if [ "$INPUT_FRESH" = "true" ]; then
+            ARGS+=(--fresh)
+          fi
+          python uk.py "${ARGS[@]}"
+
+      - name: Upload box office artifacts
+        uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: uk-trio-boxoffice-${{ github.run_number }}
+          path: output/
+          retention-days: 30
+
+      - name: Commit updated outputs
+        run: |
+          if [ -d output ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add output/
+            if ! git diff --cached --quiet; then
+              git commit -m "Update UK Trio box office data [skip ci]"
+              git push
+            fi
+          fi
