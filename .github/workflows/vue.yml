@@ -3,28 +3,26 @@ name: Vue UK — King
 
 on:
   schedule:
-    # 06:00 UTC daily — adjust to taste
-    - cron: "0 6 * * *"
-  workflow_dispatch: {}        # manual "Run workflow" button
+    - cron: "0 6 * * *"      # 06:00 UTC daily
+  workflow_dispatch: {}
 
 jobs:
   scrape:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 45
 
-    # Byparr speaks the same /v1 API as FlareSolverr.
-    # Service containers are published on localhost of the runner.
     services:
       byparr:
         image: ghcr.io/thephaseless/byparr:latest
         ports:
           - 8191:8191
         options: >-
-          --health-cmd "wget -qO- http://localhost:8191/health || exit 1"
-          --health-interval 10s
-          --health-timeout 5s
-          --health-retries 12
-          --health-start-period 30s
+          --shm-size=2g
+          --health-cmd "python -c \"import urllib.request; urllib.request.urlopen('http://localhost:8191/docs')\""
+          --health-interval 15s
+          --health-timeout 10s
+          --health-retries 20
+          --health-start-period 120s
 
     steps:
       - name: Checkout
@@ -41,22 +39,38 @@ jobs:
           python -m pip install --upgrade pip
           pip install requests==2.32.3 curl_cffi==0.7.4
 
-      - name: Wait for Byparr to be ready
+      - name: Wait for Byparr (port + lightweight endpoint)
         run: |
-          for i in $(seq 1 30); do
-            if curl -fsS http://localhost:8191/health >/dev/null 2>&1; then
-              echo "Byparr is up"
+          echo "Waiting for Byparr to open port 8191 and serve /docs ..."
+          for i in $(seq 1 60); do
+            python - <<'PYEOF' 2>/dev/null && READY=1 || READY=0
+          import socket, urllib.request, sys
+          try:
+              s = socket.create_connection(("localhost", 8191), timeout=2)
+              s.close()
+              urllib.request.urlopen("http://localhost:8191/docs", timeout=5)
+          except Exception:
+              sys.exit(1)
+          PYEOF
+            if [ "${READY:-0}" = "1" ]; then
+              echo "Byparr is ready after $((i*3))s"
               exit 0
             fi
-            echo "waiting for byparr… ($i/30)"
-            sleep 2
+            echo "  ... waiting ($i/60)"
+            sleep 3
           done
-          echo "Byparr did not become healthy in time" >&2
+          echo "Byparr did not become ready in time" >&2
+          echo "=== Byparr logs ===" >&2
+          docker logs ${{ job.services.byparr.id }} --tail 80 >&2 || true
           exit 1
 
       - name: Run vue.py
         env:
           SOLVER_URL: "http://localhost:8191/v1"
+          SOLVER_TIMEOUT_MS: "180000"
+          TARGET_DATE: "2026-12-24"
+          TARGET_TITLE: "King"
+          TARGET_FILM_ID: "HO00020262"
         run: python vue.py
 
       - name: Upload results
@@ -67,3 +81,7 @@ jobs:
           path: vue_king_*.json
           if-no-files-found: warn
           retention-days: 30
+
+      - name: Show Byparr logs on failure
+        if: failure()
+        run: docker logs ${{ job.services.byparr.id }} --tail 120 || true
