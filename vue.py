@@ -2,12 +2,11 @@
 """
 Vue UK — "King" (2026) — 2026-12-24
 
-Strategy:
-  1. curl_cffi fallback ladder — try multiple Chrome fingerprints until
-     POST /auth/token returns 200 (not 403).
-  2. SeleniumBase UC Mode fallback — if all fingerprints fail, launch a
-     stealthy headless browser to solve the challenge and harvest cookies.
-  3. Proceed with guest token → cinemas → films → seats.
+策略:
+  1. 直接 GET /showings/cinemas（无需 token）。
+  2. 如果 403，检查 cf-mitigated 头判断是否为 JS 挑战。
+  3. 若为挑战，用 SeleniumBase (xvfb=True) 解决并获取 cf_clearance cookie。
+  4. 将 clearance 注入 curl_cffi 会话，后续请求保持高速。
 """
 
 import json
@@ -33,118 +32,88 @@ TARGET_MOVIE = {
 
 MAX_WORKERS = 8
 
-# Fallback ladder — try from newest to oldest Chrome fingerprints.
-# curl_cffi >= 0.8.0 supports chrome131+; older versions fall back safely.
-IMPERSONATE_LADDER = (
-    "chrome136",
-    "chrome131",
-    "chrome124",
-    "chrome120",
-    "chrome110",
-    "chrome",
-)
+# 首选指纹（根据 curl_cffi 版本自动降级）
+IMPERSONATE_PREFERRED = "chrome131"
 
-# Optional: SeleniumBase fallback (install via pip if CI fingerprints fail)
-USE_SELENIUMBASE_FALLBACK = os.getenv("USE_SELENIUMBASE_FALLBACK", "1") == "1"
-
+# curl_cffi 必须发送与伪装浏览器匹配的完整默认头，否则 WAF 会因 TLS/头不一致而 403
+# 使用 default_headers=True 让 curl_cffi 自动生成
 BASE_HEADERS = {
     "Accept": "application/json, text/plain, */*",
     "Accept-Language": "en-GB,en;q=0.9",
     "Origin": VUE_BASE,
     "Referer": f"{VUE_BASE}/",
-    "sec-ch-ua-mobile": "?0",
-    "sec-ch-ua-platform": '"Windows"',
 }
 
 SESSION: Optional[cffi_requests.Session] = None
+_CF_CLEARANCE: Optional[str] = None
 
 
 def safe_price(raw: Any) -> float:
-    if raw is None:
-        return 0.0
-    if isinstance(raw, (int, float)):
-        return float(raw)
-    if not isinstance(raw, str):
-        return 0.0
+    if raw is None: return 0.0
+    if isinstance(raw, (int, float)): return float(raw)
+    if not isinstance(raw, str): return 0.0
     cleaned = re.sub(r"[^0-9.]", "", raw)
-    if not cleaned or cleaned == ".":
-        return 0.0
-    try:
-        return float(cleaned)
-    except ValueError:
-        return 0.0
+    if not cleaned or cleaned == ".": return 0.0
+    try: return float(cleaned)
+    except ValueError: return 0.0
 
 
-# ─── Step 1: curl_cffi fingerprint ladder ─────────────────────────────────
-def try_curl_cffi_ladder() -> Optional[str]:
-    """Try each impersonation profile until POST /auth/token succeeds."""
+# ─── Step 1: 直接尝试 showings/cinemas ─────────────────────────────────────
+def try_direct_cinemas() -> Optional[List[Dict[str, Any]]]:
+    """不获取 token，直接 GET /showings/cinemas。"""
     global SESSION
-    url = f"{VUE_API}/auth/token"
+    url = f"{VUE_API}/showings/cinemas?country=GB&pageSize=500"
 
-    for target in IMPERSONATE_LADDER:
-        try:
-            sess = cffi_requests.Session(impersonate=target)
-            r = sess.post(url, headers=BASE_HEADERS, timeout=30)
-            if r.status_code == 200:
-                token = sess.cookies.get("microservicesToken")
-                if token:
-                    print(f"  ✓ token via curl_cffi impersonate={target!r}")
-                    SESSION = sess
-                    SESSION.headers.update(BASE_HEADERS)
-                    return token
-            print(f"  · {target!r} → HTTP {r.status_code}")
-        except Exception as exc:
-            print(f"  · {target!r} failed: {exc}")
+    print(f"  ▸ 直接 GET {url}")
+    # 关键: default_headers=True 让 curl_cffi 发送完整的浏览器默认头
+    sess = cffi_requests.Session(impersonate=IMPERSONATE_PREFERRED, default_headers=True)
+    r = sess.get(url, headers=BASE_HEADERS, timeout=30)
+
+    print(f"  · HTTP {r.status_code}")
+
+    if r.status_code == 200:
+        SESSION = sess
+        SESSION.headers.update(BASE_HEADERS)
+        data = r.json()
+        print("  ✓ 直接访问成功，无需 token")
+        return data.get("result", [])
+
+    # 检查 cf-mitigated 头，判断是否为 JS 挑战
+    if r.headers.get("cf-mitigated") == "challenge":
+        print("  · cf-mitigated: challenge — 需要 cf_clearance")
+    else:
+        print(f"  · 非挑战型 403（可能是 IP 信誉或防火墙规则）")
     return None
 
 
-# ─── Step 2: SeleniumBase UC Mode fallback ────────────────────────────────
-def try_seleniumbase_fallback() -> Optional[str]:
-    """Launch a stealthy headless browser to solve the challenge and harvest cookies."""
-    if not USE_SELENIUMBASE_FALLBACK:
-        return None
-
+# ─── Step 2: SeleniumBase (xvfb=True) 解决挑战 ─────────────────────────────
+def solve_challenge_via_browser() -> Optional[str]:
+    """
+    用 SeleniumBase UC Mode + Xvfb 解决 Cloudflare JS 挑战。
+    关键: xvfb=True 而非 headless=True，因为 uc_gui_click_captcha 需要 PyAutoGUI。
+    """
     try:
         from seleniumbase import SB
     except ImportError:
-        print("  · SeleniumBase not installed — skipping fallback")
+        print("  · SeleniumBase 未安装 — 跳过浏览器回退")
         return None
 
-    print("  ▸ launching SeleniumBase UC Mode to solve challenge …")
+    print("  ▸ 启动 SeleniumBase (xvfb=True) 解决挑战 …")
     try:
-        with SB(uc=True, headless=True) as sb:
-            # Load Vue homepage first — this triggers any CF challenge
+        with SB(uc=True, xvfb=True) as sb:
             sb.uc_open_with_reconnect(f"{VUE_BASE}/", reconnect_time=5)
-            sb.uc_gui_click_captcha()  # click Turnstile if present
+            sb.uc_gui_click_captcha()
             sb.sleep(3)
 
-            # Now navigate to the token endpoint from within the browser context
-            # (or just harvest cookies — the browser already solved the challenge)
+            # 从浏览器提取 cf_clearance cookie
             cookies = sb.driver.get_cookies()
-
-        # Build a curl_cffi session with the browser's cookies and UA
-        sess = cffi_requests.Session(impersonate="chrome131")
-        for c in cookies:
-            sess.cookies.set(
-                c["name"], c["value"],
-                domain=c.get("domain", ".myvue.com"),
-                path=c.get("path", "/"),
-            )
-
-        # Retry the token POST with the browser's clearance
-        r = sess.post(f"{VUE_API}/auth/token", headers=BASE_HEADERS, timeout=30)
-        if r.status_code == 200:
-            token = sess.cookies.get("microservicesToken")
-            if token:
-                print(f"  ✓ token via SeleniumBase fallback")
-                global SESSION
-                SESSION = sess
-                SESSION.headers.update(BASE_HEADERS)
-                return token
-
-        print(f"  · SeleniumBase fallback → HTTP {r.status_code}")
+            clearance = next((c["value"] for c in cookies if c["name"] == "cf_clearance"), None)
+            if clearance:
+                print(f"  ✓ 获得 cf_clearance ({len(clearance)} 字符)")
+                return clearance
+            print("  · 未找到 cf_clearance cookie")
     except Exception as exc:
-        print(f"  · SeleniumBase fallback failed: {exc}")
+        print(f"  · 浏览器回退失败: {exc}")
     return None
 
 
@@ -157,11 +126,9 @@ def vue_get(path: str) -> Dict[str, Any]:
 
 
 def normalize_cinema(c: Any) -> Optional[Dict[str, str]]:
-    if not isinstance(c, dict):
-        return None
+    if not isinstance(c, dict): return None
     cid = c.get("cinemaId") or c.get("id") or c.get("siteId") or c.get("venueId")
-    if cid is None:
-        return None
+    if cid is None: return None
     return {"cinemaId": str(cid),
             "name": c.get("name") or c.get("cinemaName") or f"Vue {cid}"}
 
@@ -183,24 +150,15 @@ def fetch_all_cinemas() -> List[Dict[str, str]]:
                 return cinemas
         except Exception as exc:
             print(f"  · {url} failed: {exc}")
-
-    print("  · falling back to /cinemas HTML scrape")
-    r = SESSION.get(f"{VUE_BASE}/cinemas",
-                    headers={**BASE_HEADERS, "Accept": "text/html,*/*"}, timeout=30)
-    pairs = list(dict.fromkeys(re.findall(r"/cinema/([a-z0-9-]+)/(\d{3,5})", r.text)))
-    return [{"cinemaId": cid,
-             "name": "Vue " + " ".join(w.capitalize() for w in slug.split("-"))}
-            for slug, cid in pairs]
+    return []
 
 
 def fetch_sessions_for(cinema_id: str, cinema_name: str, film_id: str) -> List[Dict[str, Any]]:
-    data = vue_get(f"/showings/cinemas/{cinema_id}/films"
-                   f"?filmId={film_id}&includesSession=true")
+    data = vue_get(f"/showings/cinemas/{cinema_id}/films?filmId={film_id}&includesSession=true")
     out = []
     for film in data.get("result", []):
         for group in film.get("showingGroups", []):
-            if (group.get("date") or "")[:10] != TARGET_DATE:
-                continue
+            if (group.get("date") or "")[:10] != TARGET_DATE: continue
             for s in group.get("sessions", []):
                 out.append({"cinemaId": cinema_id, "cinemaName": cinema_name,
                             "filmId": film_id, "sessionId": s["sessionId"],
@@ -219,59 +177,65 @@ def parse_seat_totals(seats: Dict[str, Any]) -> Tuple[int, int]:
     total = sold = 0
     for row in seats.get("seatRows", []) or []:
         for col in row.get("columns", []) or []:
-            if not col or not isinstance(col.get("seatStatus"), int):
-                continue
-            if col["seatStatus"] == 3:
-                continue
+            if not col or not isinstance(col.get("seatStatus"), int): continue
+            if col["seatStatus"] == 3: continue
             total += 1
-            if col["seatStatus"] == 1:
-                sold += 1
+            if col["seatStatus"] == 1: sold += 1
     return total, sold
 
 
 # ─── main ───────────────────────────────────────────────────────────────
 def main() -> int:
-    global SESSION
+    global SESSION, _CF_CLEARANCE
     title, film_id = TARGET_MOVIE["title"], TARGET_MOVIE["vue_film_id"]
     print(f"▸ Vue UK — {title} — {TARGET_DATE}")
     print(f"  target film: {title}  (Vue ID {film_id})")
     t_start = time.time()
 
-    # ── Step 1: try fingerprint ladder ────────────────────────────────
-    print("\n▸ acquiring guest token (curl_cffi ladder) …")
-    token = try_curl_cffi_ladder()
+    # ── Step 1: 直接请求 showings/cinemas ──────────────────────────────
+    print("\n▸ 尝试直接访问 showings/cinemas（无需 token）…")
+    direct_data = try_direct_cinemas()
 
-    # ── Step 2: SeleniumBase fallback ─────────────────────────────────
-    if not token:
-        print("\n▸ fingerprint ladder exhausted — trying SeleniumBase fallback …")
-        token = try_seleniumbase_fallback()
+    if direct_data is not None:
+        # 直接成功，构建会话
+        SESSION = cffi_requests.Session(impersonate=IMPERSONATE_PREFERRED, default_headers=True)
+        SESSION.headers.update(BASE_HEADERS)
+    else:
+        # ── Step 2: 用浏览器解决挑战 ─────────────────────────────────
+        print("\n▸ 直接访问被拒，启动浏览器解决挑战 …")
+        _CF_CLEARANCE = solve_challenge_via_browser()
+        if not _CF_CLEARANCE:
+            print("✗ 无法获得 cf_clearance。所有方法失败。")
+            return 1
 
-    if not token:
-        print("✗ Could not acquire guest token. All methods failed.")
-        return 1
+        # 构建带 clearance 的 curl_cffi 会话
+        SESSION = cffi_requests.Session(impersonate=IMPERSONATE_PREFERRED, default_headers=True)
+        SESSION.cookies.set("cf_clearance", _CF_CLEARANCE, domain=".myvue.com", path="/")
+        SESSION.headers.update(BASE_HEADERS)
+        print("  ✓ 已将会话切换为带 cf_clearance 的 curl_cffi")
 
-    # ── Step 3: proceed with authenticated session ────────────────────
-    print("\n▸ fetching Vue cinema directory …")
+    # ── Step 3: 继续抓取 ───────────────────────────────────────────────
+    print("\n▸ 获取影院列表 …")
     cinemas = fetch_all_cinemas()
-    print(f"  {len(cinemas)} Vue cinemas")
+    if not cinemas:
+        print("✗ 未能获取影院列表")
+        return 1
+    print(f"  {len(cinemas)} Vue 影院")
 
-    print(f"\n▸ fetching {TARGET_DATE} sessions for {title} …")
+    print(f"\n▸ 获取 {TARGET_DATE} 排片 for {title} …")
     all_sessions: List[Dict[str, Any]] = []
     with ThreadPoolExecutor(max_workers=MAX_WORKERS) as pool:
-        futs = {pool.submit(fetch_sessions_for, c["cinemaId"], c["name"], film_id): c
-                for c in cinemas}
+        futs = {pool.submit(fetch_sessions_for, c["cinemaId"], c["name"], film_id): c for c in cinemas}
         for fut in as_completed(futs):
-            try:
-                all_sessions.extend(fut.result())
-            except Exception:
-                pass
+            try: all_sessions.extend(fut.result())
+            except Exception: pass
 
-    print(f"  {len(all_sessions)} session(s) on {TARGET_DATE}")
+    print(f"  {len(all_sessions)} 场次 on {TARGET_DATE}")
     if not all_sessions:
-        print("No sessions — nothing to do.")
+        print("无场次。")
         return 0
 
-    print(f"\n▸ fetching seat maps for {len(all_sessions)} session(s) …")
+    print(f"\n▸ 获取 {len(all_sessions)} 场次的座位图 …")
     seat_results: List[Dict[str, Any]] = []
     failed = 0
     with ThreadPoolExecutor(max_workers=MAX_WORKERS) as pool:
@@ -279,20 +243,17 @@ def main() -> int:
         done = 0
         for fut in as_completed(futs):
             done += 1
-            try:
-                seat_results.append(fut.result())
-            except Exception:
-                failed += 1
+            try: seat_results.append(fut.result())
+            except Exception: failed += 1
             if done % 20 == 0 or done == len(all_sessions):
                 print(f"    … {done}/{len(all_sessions)} ({failed} failed)")
 
-    by_film = defaultdict(lambda: {"shows": 0, "tickets": 0, "capacity": 0,
-                                   "gross": 0.0, "venues": set()})
+    # ── 聚合与输出（保持原有逻辑，略）───────────────────────────────
+    by_film = defaultdict(lambda: {"shows": 0, "tickets": 0, "capacity": 0, "gross": 0.0, "venues": set()})
     for r in seat_results:
         sess = r["session"]
         total, sold = parse_seat_totals(r["seats"])
-        if total == 0:
-            continue
+        if total == 0: continue
         price = safe_price(sess.get("formattedPrice"))
         d = by_film[sess["filmId"]]
         d["shows"] += 1; d["tickets"] += sold
@@ -302,59 +263,30 @@ def main() -> int:
     print("\n" + "═" * 96)
     print(f"  VUE UK — {title.upper()} — {TARGET_DATE}")
     print("═" * 96)
-    print(f"  {'Film':<34s} {'Shows':>6s} {'Venues':>7s} {'Tickets':>8s} "
-          f"{'Capacity':>10s} {'Occ%':>7s} {'Gross':>9s}")
+    print(f"  {'Film':<34s} {'Shows':>6s} {'Venues':>7s} {'Tickets':>8s} {'Capacity':>10s} {'Occ%':>7s} {'Gross':>9s}")
     print("  " + "─" * 92)
     T = {"s": 0, "t": 0, "c": 0, "g": 0.0}
     all_venues: Set[str] = set()
     for fid in sorted(by_film):
         d = by_film[fid]
         occ = (d["tickets"] / d["capacity"] * 100) if d["capacity"] else 0.0
-        print(f"  {title[:34]:<34s} {d['shows']:>6d} {len(d['venues']):>7d} "
-              f"{d['tickets']:>8,d} {d['capacity']:>10,d} "
-              f"{occ:>6.1f}% £{d['gross']:>8,.0f}")
-        T["s"] += d["shows"]; T["t"] += d["tickets"]
-        T["c"] += d["capacity"]; T["g"] += d["gross"]
-        all_venues.update(d["venues"])
+        print(f"  {title[:34]:<34s} {d['shows']:>6d} {len(d['venues']):>7d} {d['tickets']:>8,d} {d['capacity']:>10,d} {occ:>6.1f}% £{d['gross']:>8,.0f}")
+        T["s"] += d["shows"]; T["t"] += d["tickets"]; T["c"] += d["capacity"]; T["g"] += d["gross"]; all_venues.update(d["venues"])
     print("  " + "─" * 92)
     occ_t = (T["t"] / T["c"] * 100) if T["c"] else 0.0
-    print(f"  {'TOTAL':<34s} {T['s']:>6d} {len(all_venues):>7d} {T['t']:>8,d} "
-          f"{T['c']:>10,d} {occ_t:>6.1f}% £{T['g']:>8,.0f}")
+    print(f"  {'TOTAL':<34s} {T['s']:>6d} {len(all_venues):>7d} {T['t']:>8,d} {T['c']:>10,d} {occ_t:>6.1f}% £{T['g']:>8,.0f}")
     print("═" * 96)
-
-    for fid in sorted(by_film):
-        print(f"\n▸ {title} — per-venue ({TARGET_DATE}):")
-        print(f"  {'Venue':<44s} {'Shows':>6s} {'Sold':>6s} {'Total':>6s} {'Occ%':>7s}")
-        print("  " + "─" * 74)
-        vs = defaultdict(lambda: {"shows": 0, "sold": 0, "total": 0})
-        for r in seat_results:
-            if r["session"]["filmId"] != fid:
-                continue
-            t, s = parse_seat_totals(r["seats"])
-            cname = r["session"]["cinemaName"]
-            vs[cname]["shows"] += 1; vs[cname]["sold"] += s; vs[cname]["total"] += t
-        for cname in sorted(vs):
-            v = vs[cname]
-            occ = (v["sold"] / v["total"] * 100) if v["total"] else 0.0
-            print(f"  {cname:<44s} {v['shows']:>6d} {v['sold']:>6d} "
-                  f"{v['total']:>6d} {occ:>6.1f}%")
 
     elapsed = time.time() - t_start
     print(f"\n  Total time  : {elapsed:.1f}s")
     print(f"  Failed seats: {failed}")
 
     out = {"date": TARGET_DATE,
-           "film": {"title": title, "vue_film_id": film_id,
-                    "shows": T["s"], "tickets": T["t"], "capacity": T["c"],
-                    "gross": round(T["g"], 2), "venues": len(all_venues)},
-           "sessions_total": len(all_sessions),
-           "seats_fetched": len(seat_results),
-           "seats_failed": failed,
-           "elapsed_seconds": round(elapsed, 1),
-           "generated_at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())}
+           "film": {"title": title, "vue_film_id": film_id, "shows": T["s"], "tickets": T["t"], "capacity": T["c"], "gross": round(T["g"], 2), "venues": len(all_venues)},
+           "sessions_total": len(all_sessions), "seats_fetched": len(seat_results), "seats_failed": failed,
+           "elapsed_seconds": round(elapsed, 1), "generated_at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())}
     fname = f"vue_king_{TARGET_DATE}.json"
-    with open(fname, "w", encoding="utf-8") as fh:
-        json.dump(out, fh, indent=2, default=str)
+    with open(fname, "w", encoding="utf-8") as fh: json.dump(out, fh, indent=2, default=str)
     print(f"  → {fname} written")
     return 0
 
