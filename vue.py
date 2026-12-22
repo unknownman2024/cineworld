@@ -2,8 +2,9 @@
 """
 Vue UK — "King" (2026) — 2026-12-24
 
-Flicks removed. Target movie is hardcoded.
-Cloudflare handled by Byparr (drop-in FlareSolverr replacement).
+Byparr removed. Guest-token authentication replaces browser solver.
+curl_cffi handles TLS fingerprinting directly.
+cfts-solver is an optional fallback if a Turnstile challenge ever appears.
 """
 
 import json
@@ -15,39 +16,34 @@ from collections import defaultdict
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from typing import Any, Dict, List, Optional, Tuple, Set
 
-import requests
 from curl_cffi import requests as cffi_requests
 
 # ─── config ────────────────────────────────────────────────────────────────
 TARGET_DATE = os.getenv("TARGET_DATE", "2026-12-24")
-VUE_API = "https://www.myvue.com/api/microservice"
-
-# Byparr speaks the same /v1 API as FlareSolverr.
-# In GitHub Actions this is localhost:8191; in Docker Compose use http://byparr:8191/v1.
-FLARESOLVERR = os.getenv("SOLVER_URL", "http://localhost:8191/v1")
-
-# How long to let the solver work on a single Cloudflare challenge.
-SOLVER_TIMEOUT_MS = int(os.getenv("SOLVER_TIMEOUT_MS", "180000"))
+VUE_BASE = "https://www.myvue.com"
+VUE_API = f"{VUE_BASE}/api/microservice"
 
 TARGET_MOVIE = {
     "title": os.getenv("TARGET_TITLE", "King"),
-    # From a Vue booking URL like /book-tickets/summary/10091/HO00020262/420794
     "vue_film_id": os.getenv("TARGET_FILM_ID", "HO00020262"),
 }
 
 MAX_WORKERS = 8
 
-VUE_HEADERS = {
+# Optional: install cfts-solver if Cloudflare ever challenges the token call.
+USE_CFTS_FALLBACK = os.getenv("USE_CFTS_FALLBACK", "0") == "1"
+
+BASE_HEADERS = {
     "Accept": "application/json, text/plain, */*",
     "Accept-Language": "en-GB,en;q=0.9",
-    "Origin": "https://www.myvue.com",
-    "Referer": "https://www.myvue.com/",
+    "Origin": VUE_BASE,
+    "Referer": f"{VUE_BASE}/",
     "sec-ch-ua-mobile": "?0",
     "sec-ch-ua-platform": '"Windows"',
 }
 
-# ─── global state ──────────────────────────────────────────────────────────
-VUE_SESSION: Optional[cffi_requests.Session] = None
+# ─── global session (created once, reused for all calls) ──────────────────
+SESSION: Optional[cffi_requests.Session] = None
 
 
 # ─── safe price parser ────────────────────────────────────────────────────
@@ -67,34 +63,57 @@ def safe_price(raw: Any) -> float:
         return 0.0
 
 
-# ─── Cloudflare solver (Byparr / FlareSolverr API) ────────────────────────
-def fs_solve(url: str, max_timeout_ms: Optional[int] = None) -> Dict[str, Any]:
-    if max_timeout_ms is None:
-        max_timeout_ms = SOLVER_TIMEOUT_MS
+# ─── guest token bootstrap ────────────────────────────────────────────────
+def acquire_guest_token() -> str:
+    """POST /auth/token → sets microservicesToken cookie on SESSION."""
+    assert SESSION is not None
 
-    payload = {
-        "cmd": "request.get",
-        "url": url,
-        "maxTimeout": max_timeout_ms,
-        "returnOnlyCookies": False,
-    }
-    print(f"  ▸ solver: {url[:80]}  (timeout {max_timeout_ms}ms)")
-    r = requests.post(
-        FLARESOLVERR,
-        json=payload,
-        timeout=max_timeout_ms / 1000 + 30,
+    url = f"{VUE_API}/auth/token"
+    print(f"  ▸ POST {url}")
+
+    # Plain curl_cffi call first — Vue UK's CF tier is low enough for this.
+    r = SESSION.post(
+        url,
+        headers={**BASE_HEADERS, "Content-Length": "0"},
+        timeout=30,
     )
     r.raise_for_status()
-    data = r.json()
-    if data.get("status") != "ok":
-        raise RuntimeError(f"solver failed: {data.get('message')}")
-    return data["solution"]
+
+    token = SESSION.cookies.get("microservicesToken")
+    if token:
+        print(f"  ✓ microservicesToken acquired ({len(token)} chars)")
+        return token
+
+    # Fallback: cfts-solver if a Turnstile wall actually appeared.
+    if USE_CFTS_FALLBACK:
+        print("  · no token from plain POST — trying cfts-solver fallback …")
+        try:
+            import cfts_solver  # type: ignore
+
+            if cfts_solver.is_challenged(r.headers, r.text):
+                clearance = cfts_solver.solve_challenge(url)
+                clearance.apply(SESSION)
+                r = SESSION.post(url, headers={**BASE_HEADERS, "Content-Length": "0"}, timeout=30)
+                r.raise_for_status()
+                token = SESSION.cookies.get("microservicesToken")
+                if token:
+                    print(f"  ✓ microservicesToken via cfts-solver ({len(token)} chars)")
+                    return token
+        except ImportError:
+            print("  · cfts-solver not installed (pip install cfts-solver)")
+        except Exception as exc:
+            print(f"  · cfts-solver fallback failed: {exc}")
+
+    raise RuntimeError(
+        "Could not obtain microservicesToken. "
+        "Response status: {r.status_code}; first 200 chars: {r.text[:200]!r}"
+    )
 
 
-# ─── Vue side ───────────────────────────────────────────────────────────
+# ─── Vue API helpers ─────────────────────────────────────────────────────
 def vue_get(path: str) -> Dict[str, Any]:
-    assert VUE_SESSION is not None
-    r = VUE_SESSION.get(f"{VUE_API}{path}", headers=VUE_HEADERS, timeout=20)
+    assert SESSION is not None
+    r = SESSION.get(f"{VUE_API}{path}", headers=BASE_HEADERS, timeout=20)
     r.raise_for_status()
     return r.json()
 
@@ -112,6 +131,7 @@ def normalize_cinema(c: Any) -> Optional[Dict[str, str]]:
 
 
 def fetch_all_cinemas() -> List[Dict[str, str]]:
+    """GET /showings/cinemas — works without a token, but we have one anyway."""
     for url in [
         "/showings/cinemas?country=GB&pageSize=500",
         "/showings/cinemas?country=GB",
@@ -132,9 +152,9 @@ def fetch_all_cinemas() -> List[Dict[str, str]]:
             print(f"  · {url} failed: {exc}")
 
     print("  · falling back to /cinemas HTML scrape")
-    r = VUE_SESSION.get(
-        "https://www.myvue.com/cinemas",
-        headers={**VUE_HEADERS, "Accept": "text/html,*/*"},
+    r = SESSION.get(
+        f"{VUE_BASE}/cinemas",
+        headers={**BASE_HEADERS, "Accept": "text/html,*/*"},
         timeout=30,
     )
     pairs = list(dict.fromkeys(
@@ -194,7 +214,7 @@ def parse_seat_totals(seats: Dict[str, Any]) -> Tuple[int, int]:
 
 # ─── main ───────────────────────────────────────────────────────────────
 def main() -> int:
-    global VUE_SESSION
+    global SESSION
 
     title = TARGET_MOVIE["title"]
     film_id = TARGET_MOVIE["vue_film_id"]
@@ -203,25 +223,17 @@ def main() -> int:
     print(f"  target film: {title}  (Vue ID {film_id})")
     t_start = time.time()
 
-    # ── Bootstrap Vue session via Byparr ──────────────────────────────
-    print("\n▸ bootstrapping Vue via solver …")
-    try:
-        vue_sol = fs_solve("https://www.myvue.com/")
-    except Exception as exc:
-        print(f"✗ solver failed to bootstrap Vue: {exc}")
-        return 1
+    # ── Create session with browser-grade TLS fingerprint ─────────────
+    SESSION = cffi_requests.Session(impersonate="chrome131")
+    SESSION.headers.update(BASE_HEADERS)
 
-    VUE_SESSION = cffi_requests.Session(impersonate="chrome131")
-    for c in vue_sol.get("cookies", []):
-        VUE_SESSION.cookies.set(
-            c["name"], c["value"],
-            domain=c.get("domain", ".myvue.com"),
-            path=c.get("path", "/"),
-        )
-    ua = vue_sol.get("userAgent")
-    if ua:
-        VUE_SESSION.headers["User-Agent"] = ua
-    print(f"  ✓ Vue session ({len(vue_sol.get('cookies', []))} cookies)")
+    # ── Guest token ───────────────────────────────────────────────────
+    print("\n▸ bootstrapping guest token …")
+    try:
+        acquire_guest_token()
+    except Exception as exc:
+        print(f"✗ token acquisition failed: {exc}")
+        return 1
 
     # ── Cinema directory ──────────────────────────────────────────────
     print("\n▸ fetching Vue cinema directory …")
