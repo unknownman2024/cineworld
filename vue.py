@@ -29,8 +29,6 @@ TARGET_MOVIE = {
     "vue_film_id": os.getenv("TARGET_FILM_ID", "HO00020262"),
 }
 
-# nodriver does not need a separate session object; we keep a reference
-# to the browser tab for reuse.
 BROWSER_TAB: Optional[Any] = None
 
 
@@ -46,25 +44,34 @@ def safe_price(raw: Any) -> float:
 
 # ─── nodriver helpers ─────────────────────────────────────────────────────
 async def create_browser() -> uc.Browser:
-    """Launch a stealth Chrome instance via nodriver."""
+    """Launch a stealth Chrome instance via nodriver, with retry."""
     print("  ▸ launching nodriver (stealth Chrome) …")
-    # headless=True is supported by nodriver and avoids needing xvfb.
-    # Use browser_executable_path if Chrome is not in PATH.
-    browser = await uc.start(
-        headless=True,
-        sandbox=False,  # required for running as root in GitHub Actions
-    )
-    print("  ✓ browser launched")
-    return browser
+
+    last_err = None
+    for attempt in range(3):
+        try:
+            # 关键修复：显式传递 no_sandbox=True，并设置 start_timeout
+            browser = await uc.start(
+                headless=True,
+                no_sandbox=True,       # 必须显式声明
+                start_timeout=30,      # 给浏览器足够的启动时间
+            )
+            print("  ✓ browser launched")
+            return browser
+        except Exception as exc:
+            last_err = exc
+            print(f"  · attempt {attempt + 1} failed: {exc}")
+            if attempt < 2:
+                await asyncio.sleep(5)  # 等待后重试
+
+    raise RuntimeError(f"Failed to launch browser after 3 attempts. Last error: {last_err}")
 
 
 async def fetch_json_from_page(browser: uc.Browser, url: str) -> Optional[Dict[str, Any]]:
     """Navigate to a URL within the browser and return parsed JSON."""
     tab = await browser.get(url)
-    # Wait for the page to load and any challenge to resolve.
     await tab.sleep(3)
 
-    # Check if we are still on a challenge page.
     content = await tab.get_content()
     if "Just a moment" in content or "cf-chl" in content.lower():
         print("  · challenge page detected — waiting a bit longer …")
@@ -74,18 +81,13 @@ async def fetch_json_from_page(browser: uc.Browser, url: str) -> Optional[Dict[s
             print("  ✗ still stuck on challenge page")
             return None
 
-    # The API returns JSON, so we can try to extract it from the page body.
-    # Vue's API endpoints return raw JSON, so we can parse the page content directly.
     try:
-        # Use JavaScript to get the document body text (which is the JSON string)
         json_text = await tab.evaluate("document.body.innerText")
         if json_text and json_text.strip().startswith("{"):
             return json.loads(json_text)
     except Exception:
         pass
 
-    # Fallback: if the browser rendered an HTML page, try to find the JSON
-    # in a script tag or similar. For Vue's API endpoints, this is unlikely.
     print("  · could not parse JSON from page")
     return None
 
@@ -98,7 +100,7 @@ async def vue_get(path: str) -> Dict[str, Any]:
     url = f"{VUE_API}{path}"
     tab = await BROWSER_TAB.get(url)
     await tab.sleep(1)
-    content = await tab.get_content()
+    await tab.get_content()
 
     try:
         json_text = await tab.evaluate("document.body.innerText")
@@ -107,7 +109,6 @@ async def vue_get(path: str) -> Dict[str, Any]:
     except Exception:
         pass
 
-    # If the above fails, try to get the JSON from the tab's body directly
     try:
         return await tab.evaluate("JSON.parse(document.body.innerText)")
     except Exception as exc:
@@ -123,7 +124,6 @@ def normalize_cinema(c: Any) -> Optional[Dict[str, str]]:
 
 
 async def fetch_all_cinemas() -> List[Dict[str, str]]:
-    """Fetch cinema list via the browser."""
     for url in ["/showings/cinemas?country=GB&pageSize=500",
                 "/showings/cinemas?country=GB"]:
         try:
@@ -235,7 +235,7 @@ async def main() -> int:
         d["capacity"] += total; d["gross"] += sold * price
         d["venues"].add(sess["cinemaId"])
 
-    # ── Report (same as before) ───────────────────────────────────────
+    # ── Report ────────────────────────────────────────────────────────
     print("\n" + "═" * 96)
     print(f"  VUE UK — {title.upper()} — {TARGET_DATE}")
     print("═" * 96)
