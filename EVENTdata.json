@@ -44,36 +44,36 @@
     ],
     "totalShows": 173,
     "totalSeats": 33850,
-    "totalSold": 4805,
-    "totalAvailable": 28141,
-    "totalGross": 137310.0,
+    "totalSold": 4931,
+    "totalAvailable": 28015,
+    "totalGross": 141037.0,
     "days": {
       "2026-12-24": {
         "shows": 79,
         "seats": 15518,
-        "sold": 2649,
-        "available": 12462,
-        "gross": 74147.0,
-        "occupancy": 17.070498775615413
+        "sold": 2734,
+        "available": 12377,
+        "gross": 76596.0,
+        "occupancy": 17.61824977445547
       },
       "2026-12-25": {
         "shows": 25,
         "seats": 4911,
-        "sold": 885,
-        "available": 3891,
-        "gross": 26588.0,
-        "occupancy": 18.02076970067196
+        "sold": 896,
+        "available": 3880,
+        "gross": 26902.0,
+        "occupancy": 18.244756668702912
       },
       "2026-12-26": {
         "shows": 69,
         "seats": 13421,
-        "sold": 1271,
-        "available": 11788,
-        "gross": 36575.0,
-        "occupancy": 9.47023321660085
+        "sold": 1301,
+        "available": 11758,
+        "gross": 37539.0,
+        "occupancy": 9.693763504954923
       }
     },
-    "occupancy": 14.194977843426884
+    "occupancy": 14.567208271787296
   },
   "21648": {
     "movieName": "Ramayana - Rise of a Legend (Tamil)",
@@ -119,37 +119,37 @@
       "2026-12-26"
     ],
     "totalShows": 57,
-    "totalSeats": 10829,
-    "totalSold": 1635,
-    "totalAvailable": 8904,
-    "totalGross": 40519.0,
+    "totalSeats": 10733,
+    "totalSold": 1654,
+    "totalAvailable": 8786,
+    "totalGross": 40980.0,
     "days": {
       "2026-12-24": {
         "shows": 30,
         "seats": 5683,
-        "sold": 1097,
-        "available": 4432,
-        "gross": 26777.0,
-        "occupancy": 19.303184937532993
+        "sold": 1108,
+        "available": 4421,
+        "gross": 27062.0,
+        "occupancy": 19.496744677107163
       },
       "2026-12-25": {
         "shows": 10,
-        "seats": 1618,
-        "sold": 355,
-        "available": 1214,
-        "gross": 9238.0,
-        "occupancy": 21.940667490729297
+        "seats": 1522,
+        "sold": 357,
+        "available": 1113,
+        "gross": 9258.0,
+        "occupancy": 23.455978975032853
       },
       "2026-12-26": {
         "shows": 17,
         "seats": 3528,
-        "sold": 183,
-        "available": 3258,
-        "gross": 4504.0,
-        "occupancy": 5.187074829931973
+        "sold": 189,
+        "available": 3252,
+        "gross": 4660.0,
+        "occupancy": 5.357142857142857
       }
     },
-    "occupancy": 15.098347031120142
+    "occupancy": 15.41041647256126
   },
   "21797": {
     "movieName": "Dada",
@@ -166,27 +166,27 @@
     ],
     "totalShows": 34,
     "totalSeats": 6238,
-    "totalSold": 644,
-    "totalAvailable": 5426,
-    "totalGross": 16016.0,
+    "totalSold": 663,
+    "totalAvailable": 5407,
+    "totalGross": 16496.0,
     "days": {
       "2026-12-24": {
         "shows": 26,
         "seats": 4670,
-        "sold": 544,
-        "available": 3991,
-        "gross": 13505.0,
-        "occupancy": 11.648822269807281
+        "sold": 560,
+        "available": 3975,
+        "gross": 13895.0,
+        "occupancy": 11.991434689507495
       },
       "2026-12-25": {
         "shows": 8,
         "seats": 1568,
-        "sold": 100,
-        "available": 1435,
-        "gross": 2511.0,
-        "occupancy": 6.377551020408164
+        "sold": 103,
+        "available": 1432,
+        "gross": 2601.0,
+        "occupancy": 6.568877551020408
       }
     },
-    "occupancy": 10.323821737736454
+    "occupancy": 10.62840654055787
   }
 }
