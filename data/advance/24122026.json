@@ -1,0 +1,6088 @@
+{
+  "schema_version": 3,
+  "target_date": "2026-12-24",
+  "generated_at": "2026-12-22T12:54:04Z",
+  "mode": "custom",
+  "cinema_chains": [
+    "Cineworld",
+    "Vue",
+    "Showcase",
+    "ODEON",
+    "The Light",
+    "Reel",
+    "Omniplex"
+  ],
+  "top_n_movies": 1000,
+  "data_sources": {
+    "fresh_shards": 6,
+    "merged_from": {},
+    "movie_count": 6
+  },
+  "movies": {
+    "Love Bite": {
+      "slug": "love-bite",
+      "title": "Love Bite",
+      "vue": {
+        "shows": 0,
+        "tickets": 0,
+        "capacity": 0,
+        "atp": 0.0,
+        "gross": 0.0,
+        "source_breakdown": {
+          "fresh": 0,
+          "advance_only": 0
+        },
+        "showtimes": []
+      },
+      "cineworld": {
+        "shows": 1,
+        "tickets": 1,
+        "capacity": 137,
+        "atp": 8.0,
+        "gross": 8.0,
+        "source_breakdown": {
+          "fresh": 1,
+          "advance_only": 0
+        },
+        "showtimes": [
+          {
+            "cinema": "Cineworld London - South Ruislip",
+            "time": "20:00",
+            "formats": [],
+            "showtime_id": "106-140656",
+            "seats": {
+              "sold": 1,
+              "total": 137
+            },
+            "estimated_price": 8.0,
+            "source": "fresh"
+          }
+        ]
+      },
+      "showcase": {
+        "shows": 0,
+        "tickets": 0,
+        "capacity": 0,
+        "atp": 0.0,
+        "gross": 0.0,
+        "source_breakdown": {
+          "fresh": 0,
+          "advance_only": 0
+        },
+        "showtimes": []
+      },
+      "odeon": {
+        "shows": 0,
+        "tickets": 0,
+        "capacity": 0,
+        "atp": 0.0,
+        "gross": 0.0,
+        "source_breakdown": {
+          "fresh": 0,
+          "advance_only": 0
+        },
+        "showtimes": []
+      },
+      "thelight": {
+        "shows": 0,
+        "tickets": 0,
+        "capacity": 0,
+        "atp": 0.0,
+        "gross": 0.0,
+        "source_breakdown": {
+          "fresh": 0,
+          "advance_only": 0
+        },
+        "showtimes": []
+      },
+      "reel": {
+        "shows": 0,
+        "tickets": 0,
+        "capacity": 0,
+        "atp": 0.0,
+        "gross": 0.0,
+        "source_breakdown": {
+          "fresh": 0,
+          "advance_only": 0
+        },
+        "showtimes": []
+      },
+      "omniplex": {
+        "shows": 0,
+        "tickets": 0,
+        "capacity": 0,
+        "atp": 0.0,
+        "gross": 0.0,
+        "source_breakdown": {
+          "fresh": 0,
+          "advance_only": 0
+        },
+        "showtimes": []
+      },
+      "combined": {
+        "shows": 1,
+        "tickets": 1,
+        "capacity": 137,
+        "gross": 8.0,
+        "atp": 8.0,
+        "source_breakdown": {
+          "fresh": 1,
+          "advance_only": 0
+        }
+      }
+    },
+    "Eetha": {
+      "slug": "eetha",
+      "title": "Eetha",
+      "vue": {
+        "shows": 0,
+        "tickets": 0,
+        "capacity": 0,
+        "atp": 0.0,
+        "gross": 0.0,
+        "source_breakdown": {
+          "fresh": 0,
+          "advance_only": 0
+        },
+        "showtimes": []
+      },
+      "cineworld": {
+        "shows": 1,
+        "tickets": 0,
+        "capacity": 124,
+        "atp": 0.0,
+        "gross": 0.0,
+        "source_breakdown": {
+          "fresh": 1,
+          "advance_only": 0
+        },
+        "showtimes": [
+          {
+            "cinema": "Cineworld London - Feltham",
+            "time": "19:00",
+            "formats": [],
+            "showtime_id": "023-321010",
+            "seats": {
+              "sold": 0,
+              "total": 124
+            },
+            "estimated_price": 8.0,
+            "source": "fresh"
+          }
+        ]
+      },
+      "showcase": {
+        "shows": 0,
+        "tickets": 0,
+        "capacity": 0,
+        "atp": 0.0,
+        "gross": 0.0,
+        "source_breakdown": {
+          "fresh": 0,
+          "advance_only": 0
+        },
+        "showtimes": []
+      },
+      "odeon": {
+        "shows": 0,
+        "tickets": 0,
+        "capacity": 0,
+        "atp": 0.0,
+        "gross": 0.0,
+        "source_breakdown": {
+          "fresh": 0,
+          "advance_only": 0
+        },
+        "showtimes": []
+      },
+      "thelight": {
+        "shows": 0,
+        "tickets": 0,
+        "capacity": 0,
+        "atp": 0.0,
+        "gross": 0.0,
+        "source_breakdown": {
+          "fresh": 0,
+          "advance_only": 0
+        },
+        "showtimes": []
+      },
+      "reel": {
+        "shows": 0,
+        "tickets": 0,
+        "capacity": 0,
+        "atp": 0.0,
+        "gross": 0.0,
+        "source_breakdown": {
+          "fresh": 0,
+          "advance_only": 0
+        },
+        "showtimes": []
+      },
+      "omniplex": {
+        "shows": 0,
+        "tickets": 0,
+        "capacity": 0,
+        "atp": 0.0,
+        "gross": 0.0,
+        "source_breakdown": {
+          "fresh": 0,
+          "advance_only": 0
+        },
+        "showtimes": []
+      },
+      "combined": {
+        "shows": 1,
+        "tickets": 0,
+        "capacity": 124,
+        "gross": 0.0,
+        "atp": 0.0,
+        "source_breakdown": {
+          "fresh": 1,
+          "advance_only": 0
+        }
+      }
+    },
+    "Mayan (2026)": {
+      "slug": "mayan-2026",
+      "title": "Mayan (2026)",
+      "vue": {
+        "shows": 0,
+        "tickets": 0,
+        "capacity": 0,
+        "atp": 0.0,
+        "gross": 0.0,
+        "source_breakdown": {
+          "fresh": 0,
+          "advance_only": 0
+        },
+        "showtimes": []
+      },
+      "cineworld": {
+        "shows": 1,
+        "tickets": 2,
+        "capacity": 114,
+        "atp": 8.0,
+        "gross": 16.0,
+        "source_breakdown": {
+          "fresh": 1,
+          "advance_only": 0
+        },
+        "showtimes": [
+          {
+            "cinema": "Cineworld London - Feltham",
+            "time": "20:00",
+            "formats": [],
+            "showtime_id": "023-320980",
+            "seats": {
+              "sold": 2,
+              "total": 114
+            },
+            "estimated_price": 8.0,
+            "source": "fresh"
+          }
+        ]
+      },
+      "showcase": {
+        "shows": 0,
+        "tickets": 0,
+        "capacity": 0,
+        "atp": 0.0,
+        "gross": 0.0,
+        "source_breakdown": {
+          "fresh": 0,
+          "advance_only": 0
+        },
+        "showtimes": []
+      },
+      "odeon": {
+        "shows": 0,
+        "tickets": 0,
+        "capacity": 0,
+        "atp": 0.0,
+        "gross": 0.0,
+        "source_breakdown": {
+          "fresh": 0,
+          "advance_only": 0
+        },
+        "showtimes": []
+      },
+      "thelight": {
+        "shows": 0,
+        "tickets": 0,
+        "capacity": 0,
+        "atp": 0.0,
+        "gross": 0.0,
+        "source_breakdown": {
+          "fresh": 0,
+          "advance_only": 0
+        },
+        "showtimes": []
+      },
+      "reel": {
+        "shows": 0,
+        "tickets": 0,
+        "capacity": 0,
+        "atp": 0.0,
+        "gross": 0.0,
+        "source_breakdown": {
+          "fresh": 0,
+          "advance_only": 0
+        },
+        "showtimes": []
+      },
+      "omniplex": {
+        "shows": 0,
+        "tickets": 0,
+        "capacity": 0,
+        "atp": 0.0,
+        "gross": 0.0,
+        "source_breakdown": {
+          "fresh": 0,
+          "advance_only": 0
+        },
+        "showtimes": []
+      },
+      "combined": {
+        "shows": 1,
+        "tickets": 2,
+        "capacity": 114,
+        "gross": 16.0,
+        "atp": 8.0,
+        "source_breakdown": {
+          "fresh": 1,
+          "advance_only": 0
+        }
+      }
+    },
+    "King": {
+      "slug": "king",
+      "title": "King",
+      "vue": {
+        "shows": 0,
+        "tickets": 0,
+        "capacity": 0,
+        "atp": 0.0,
+        "gross": 0.0,
+        "source_breakdown": {
+          "fresh": 0,
+          "advance_only": 0
+        },
+        "showtimes": []
+      },
+      "cineworld": {
+        "shows": 127,
+        "tickets": 6824,
+        "capacity": 28980,
+        "atp": 8.0,
+        "gross": 54592.0,
+        "source_breakdown": {
+          "fresh": 127,
+          "advance_only": 0
+        },
+        "showtimes": [
+          {
+            "cinema": "Cineworld Aberdeen Queens Links",
+            "time": "19:00",
+            "formats": [],
+            "showtime_id": "022-205008",
+            "seats": {
+              "sold": 55,
+              "total": 545
+            },
+            "estimated_price": 8.0,
+            "source": "fresh"
+          },
+          {
+            "cinema": "Cineworld Aldershot",
+            "time": "19:00",
+            "formats": [],
+            "showtime_id": "080-146947",
+            "seats": {
+              "sold": 34,
+              "total": 137
+            },
+            "estimated_price": 8.0,
+            "source": "fresh"
+          },
+          {
+            "cinema": "Cineworld Ashford",
+            "time": "19:30",
+            "formats": [],
+            "showtime_id": "035-256698",
+            "seats": {
+              "sold": 43,
+              "total": 171
+            },
+            "estimated_price": 8.0,
+            "source": "fresh"
+          },
+          {
+            "cinema": "Cineworld Barnsley",
+            "time": "19:30",
+            "formats": [],
+            "showtime_id": "119-81283",
+            "seats": {
+              "sold": 10,
+              "total": 85
+            },
+            "estimated_price": 8.0,
+            "source": "fresh"
+          },
+          {
+            "cinema": "Cineworld Basildon",
+            "time": "19:30",
+            "formats": [],
+            "showtime_id": "100-236680",
+            "seats": {
+              "sold": 33,
+              "total": 162
+            },
+            "estimated_price": 8.0,
+            "source": "fresh"
+          },
+          {
+            "cinema": "Cineworld Belfast",
+            "time": "15:00",
+            "formats": [],
+            "showtime_id": "117-93349",
+            "seats": {
+              "sold": 49,
+              "total": 479
+            },
+            "estimated_price": 8.0,
+            "source": "fresh"
+          },
+          {
+            "cinema": "Cineworld Belfast",
+            "time": "19:30",
+            "formats": [],
+            "showtime_id": "117-93337",
+            "seats": {
+              "sold": 67,
+              "total": 479
+            },
+            "estimated_price": 8.0,
+            "source": "fresh"
+          },
+          {
+            "cinema": "Cineworld Birmingham Broad Street",
+            "time": "10:30",
+            "formats": [],
+            "showtime_id": "044-276713",
+            "seats": {
+              "sold": 56,
+              "total": 354
+            },
+            "estimated_price": 8.0,
+            "source": "fresh"
+          },
+          {
+            "cinema": "Cineworld Birmingham Broad Street",
+            "time": "15:00",
+            "formats": [],
+            "showtime_id": "044-276714",
+            "seats": {
+              "sold": 82,
+              "total": 354
+            },
+            "estimated_price": 8.0,
+            "source": "fresh"
+          },
+          {
+            "cinema": "Cineworld Birmingham Broad Street",
+            "time": "19:30",
+            "formats": [],
+            "showtime_id": "044-276715",
+            "seats": {
+              "sold": 190,
+              "total": 354
+            },
+            "estimated_price": 8.0,
+            "source": "fresh"
+          },
+          {
+            "cinema": "Cineworld Birmingham NEC",
+            "time": "19:30",
+            "formats": [],
+            "showtime_id": "090-165449",
+            "seats": {
+              "sold": 7,
+              "total": 93
+            },
+            "estimated_price": 8.0,
+            "source": "fresh"
+          },
+          {
+            "cinema": "Cineworld Boldon Tyne and Wear",
+            "time": "19:30",
+            "formats": [],
+            "showtime_id": "024-239355",
+            "seats": {
+              "sold": 26,
+              "total": 61
+            },
+            "estimated_price": 8.0,
+            "source": "fresh"
+          },
+          {
+            "cinema": "Cineworld Bolton",
+            "time": "19:30",
+            "formats": [],
+            "showtime_id": "032-296431",
+            "seats": {
+              "sold": 56,
+              "total": 156
+            },
+            "estimated_price": 8.0,
+            "source": "fresh"
+          },
+          {
+            "cinema": "Cineworld Bracknell",
+            "time": "19:30",
+            "formats": [],
+            "showtime_id": "107-145614",
+            "seats": {
+              "sold": 76,
+              "total": 129
+            },
+            "estimated_price": 8.0,
+            "source": "fresh"
+          },
+          {
+            "cinema": "Cineworld Bradford",
+            "time": "14:30",
+            "formats": [],
+            "showtime_id": "058-317232",
+            "seats": {
+              "sold": 30,
+              "total": 153
+            },
+            "estimated_price": 8.0,
+            "source": "fresh"
+          },
+          {
+            "cinema": "Cineworld Bradford",
+            "time": "19:30",
+            "formats": [],
+            "showtime_id": "058-316691",
+            "seats": {
+              "sold": 89,
+              "total": 255
+            },
+            "estimated_price": 8.0,
+            "source": "fresh"
+          },
+          {
+            "cinema": "Cineworld Braintree",
+            "time": "19:30",
+            "formats": [],
+            "showtime_id": "061-261881",
+            "seats": {
+              "sold": 36,
+              "total": 78
+            },
+            "estimated_price": 8.0,
+            "source": "fresh"
+          },
+          {
+            "cinema": "Cineworld Brighton",
+            "time": "19:30",
+            "formats": [],
+            "showtime_id": "014-167353",
+            "seats": {
+              "sold": 62,
+              "total": 173
+            },
+            "estimated_price": 8.0,
+            "source": "fresh"
+          },
+          {
+            "cinema": "Cineworld Broughton",
+            "time": "19:30",
+            "formats": [],
+            "showtime_id": "089-181613",
+            "seats": {
+              "sold": 2,
+              "total": 87
+            },
+            "estimated_price": 8.0,
+            "source": "fresh"
+          },
+          {
+            "cinema": "Cineworld Burton upon Trent",
+            "time": "19:30",
+            "formats": [],
+            "showtime_id": "047-189383",
+            "seats": {
+              "sold": 32,
+              "total": 291
+            },
+            "estimated_price": 8.0,
+            "source": "fresh"
+          },
+          {
+            "cinema": "Cineworld Bury St Edmunds",
+            "time": "19:00",
+            "formats": [],
+            "showtime_id": "070-163826",
+            "seats": {
+              "sold": 12,
+              "total": 157
+            },
+            "estimated_price": 8.0,
+            "source": "fresh"
+          },
+          {
+            "cinema": "Cineworld Cardiff",
+            "time": "19:30",
+            "formats": [],
+            "showtime_id": "055-332063",
+            "seats": {
+              "sold": 109,
+              "total": 155
+            },
+            "estimated_price": 8.0,
+            "source": "fresh"
+          },
+          {
+            "cinema": "Cineworld Cheltenham",
+            "time": "19:30",
+            "formats": [],
+            "showtime_id": "069-283352",
+            "seats": {
+              "sold": 27,
+              "total": 110
+            },
+            "estimated_price": 8.0,
+            "source": "fresh"
+          },
+          {
+            "cinema": "Cineworld Chesterfield",
+            "time": "19:00",
+            "formats": [],
+            "showtime_id": "029-213611",
+            "seats": {
+              "sold": 13,
+              "total": 129
+            },
+            "estimated_price": 8.0,
+            "source": "fresh"
+          },
+          {
+            "cinema": "Cineworld Chichester",
+            "time": "19:30",
+            "formats": [],
+            "showtime_id": "063-213899",
+            "seats": {
+              "sold": 1,
+              "total": 125
+            },
+            "estimated_price": 8.0,
+            "source": "fresh"
+          },
+          {
+            "cinema": "Cineworld Crawley",
+            "time": "19:30",
+            "formats": [],
+            "showtime_id": "034-355995",
+            "seats": {
+              "sold": 92,
+              "total": 125
+            },
+            "estimated_price": 8.0,
+            "source": "fresh"
+          },
+          {
+            "cinema": "Cineworld Dundee",
+            "time": "19:30",
+            "formats": [],
+            "showtime_id": "036-200938",
+            "seats": {
+              "sold": 37,
+              "total": 108
+            },
+            "estimated_price": 8.0,
+            "source": "fresh"
+          },
+          {
+            "cinema": "Cineworld Eastbourne Central",
+            "time": "19:10",
+            "formats": [],
+            "showtime_id": "113-77206",
+            "seats": {
+              "sold": 34,
+              "total": 157
+            },
+            "estimated_price": 8.0,
+            "source": "fresh"
+          },
+          {
+            "cinema": "Cineworld Edinburgh",
+            "time": "15:00",
+            "formats": [],
+            "showtime_id": "037-297039",
+            "seats": {
+              "sold": 85,
+              "total": 122
+            },
+            "estimated_price": 8.0,
+            "source": "fresh"
+          },
+          {
+            "cinema": "Cineworld Edinburgh",
+            "time": "19:30",
+            "formats": [],
+            "showtime_id": "037-297032",
+            "seats": {
+              "sold": 100,
+              "total": 122
+            },
+            "estimated_price": 8.0,
+            "source": "fresh"
+          },
+          {
+            "cinema": "Cineworld Falkirk",
+            "time": "19:30",
+            "formats": [],
+            "showtime_id": "052-259557",
+            "seats": {
+              "sold": 8,
+              "total": 227
+            },
+            "estimated_price": 8.0,
+            "source": "fresh"
+          },
+          {
+            "cinema": "Cineworld Glasgow Silverburn",
+            "time": "19:30",
+            "formats": [],
+            "showtime_id": "088-229000",
+            "seats": {
+              "sold": 49,
+              "total": 54
+            },
+            "estimated_price": 8.0,
+            "source": "fresh"
+          },
+          {
+            "cinema": "Cineworld Gloucester Quays",
+            "time": "19:30",
+            "formats": [],
+            "showtime_id": "083-185688",
+            "seats": {
+              "sold": 46,
+              "total": 139
+            },
+            "estimated_price": 8.0,
+            "source": "fresh"
+          },
+          {
+            "cinema": "Cineworld Harlow Harvey Centre",
+            "time": "19:00",
+            "formats": [],
+            "showtime_id": "098-79872",
+            "seats": {
+              "sold": 10,
+              "total": 131
+            },
+            "estimated_price": 8.0,
+            "source": "fresh"
+          },
+          {
+            "cinema": "Cineworld Haverhill",
+            "time": "18:30",
+            "formats": [],
+            "showtime_id": "076-102363",
+            "seats": {
+              "sold": 0,
+              "total": 120
+            },
+            "estimated_price": 8.0,
+            "source": "fresh"
+          },
+          {
+            "cinema": "Cineworld Hemel Hempstead",
+            "time": "19:30",
+            "formats": [],
+            "showtime_id": "102-239112",
+            "seats": {
+              "sold": 24,
+              "total": 78
+            },
+            "estimated_price": 8.0,
+            "source": "fresh"
+          },
+          {
+            "cinema": "Cineworld High Wycombe",
+            "time": "19:30",
+            "formats": [],
+            "showtime_id": "073-260846",
+            "seats": {
+              "sold": 83,
+              "total": 115
+            },
+            "estimated_price": 8.0,
+            "source": "fresh"
+          },
+          {
+            "cinema": "Cineworld Hull",
+            "time": "19:30",
+            "formats": [],
+            "showtime_id": "040-186551",
+            "seats": {
+              "sold": 17,
+              "total": 156
+            },
+            "estimated_price": 8.0,
+            "source": "fresh"
+          },
+          {
+            "cinema": "Cineworld Huntingdon",
+            "time": "19:30",
+            "formats": [],
+            "showtime_id": "043-209244",
+            "seats": {
+              "sold": 26,
+              "total": 110
+            },
+            "estimated_price": 8.0,
+            "source": "fresh"
+          },
+          {
+            "cinema": "Cineworld Ipswich",
+            "time": "19:30",
+            "formats": [],
+            "showtime_id": "028-252827",
+            "seats": {
+              "sold": 44,
+              "total": 101
+            },
+            "estimated_price": 8.0,
+            "source": "fresh"
+          },
+          {
+            "cinema": "Cineworld Isle of Wight",
+            "time": "19:00",
+            "formats": [],
+            "showtime_id": "045-195831",
+            "seats": {
+              "sold": 5,
+              "total": 98
+            },
+            "estimated_price": 8.0,
+            "source": "fresh"
+          },
+          {
+            "cinema": "Cineworld Jersey",
+            "time": "19:30",
+            "formats": [],
+            "showtime_id": "062-192288",
+            "seats": {
+              "sold": 4,
+              "total": 124
+            },
+            "estimated_price": 8.0,
+            "source": "fresh"
+          },
+          {
+            "cinema": "Cineworld Leeds - White Rose",
+            "time": "19:30",
+            "formats": [],
+            "showtime_id": "108-134650",
+            "seats": {
+              "sold": 54,
+              "total": 138
+            },
+            "estimated_price": 8.0,
+            "source": "fresh"
+          },
+          {
+            "cinema": "Cineworld Liverpool - Speke",
+            "time": "19:30",
+            "formats": [],
+            "showtime_id": "110-119456",
+            "seats": {
+              "sold": 20,
+              "total": 56
+            },
+            "estimated_price": 8.0,
+            "source": "fresh"
+          },
+          {
+            "cinema": "Cineworld Llandudno",
+            "time": "19:30",
+            "formats": [],
+            "showtime_id": "053-193859",
+            "seats": {
+              "sold": 4,
+              "total": 91
+            },
+            "estimated_price": 8.0,
+            "source": "fresh"
+          },
+          {
+            "cinema": "Cineworld London - Bexleyheath",
+            "time": "19:30",
+            "formats": [],
+            "showtime_id": "027-188537",
+            "seats": {
+              "sold": 41,
+              "total": 112
+            },
+            "estimated_price": 8.0,
+            "source": "fresh"
+          },
+          {
+            "cinema": "Cineworld London - Enfield",
+            "time": "19:30",
+            "formats": [],
+            "showtime_id": "048-335872",
+            "seats": {
+              "sold": 43,
+              "total": 229
+            },
+            "estimated_price": 8.0,
+            "source": "fresh"
+          },
+          {
+            "cinema": "Cineworld London - Feltham",
+            "time": "10:30",
+            "formats": [],
+            "showtime_id": "023-320392",
+            "seats": {
+              "sold": 20,
+              "total": 355
+            },
+            "estimated_price": 8.0,
+            "source": "fresh"
+          },
+          {
+            "cinema": "Cineworld London - Feltham",
+            "time": "13:30",
+            "formats": [],
+            "showtime_id": "023-320425",
+            "seats": {
+              "sold": 15,
+              "total": 304
+            },
+            "estimated_price": 8.0,
+            "source": "fresh"
+          },
+          {
+            "cinema": "Cineworld London - Feltham",
+            "time": "15:00",
+            "formats": [],
+            "showtime_id": "023-320393",
+            "seats": {
+              "sold": 27,
+              "total": 355
+            },
+            "estimated_price": 8.0,
+            "source": "fresh"
+          },
+          {
+            "cinema": "Cineworld London - Feltham",
+            "time": "18:00",
+            "formats": [],
+            "showtime_id": "023-320426",
+            "seats": {
+              "sold": 48,
+              "total": 304
+            },
+            "estimated_price": 8.0,
+            "source": "fresh"
+          },
+          {
+            "cinema": "Cineworld London - Feltham",
+            "time": "19:30",
+            "formats": [],
+            "showtime_id": "023-320394",
+            "seats": {
+              "sold": 91,
+              "total": 355
+            },
+            "estimated_price": 8.0,
+            "source": "fresh"
+          },
+          {
+            "cinema": "Cineworld London - Hounslow",
+            "time": "10:20",
+            "formats": [],
+            "showtime_id": "118-70727",
+            "seats": {
+              "sold": 78,
+              "total": 341
+            },
+            "estimated_price": 8.0,
+            "source": "fresh"
+          },
+          {
+            "cinema": "Cineworld London - Hounslow",
+            "time": "11:20",
+            "formats": [],
+            "showtime_id": "118-70731",
+            "seats": {
+              "sold": 27,
+              "total": 258
+            },
+            "estimated_price": 8.0,
+            "source": "fresh"
+          },
+          {
+            "cinema": "Cineworld London - Hounslow",
+            "time": "13:50",
+            "formats": [],
+            "showtime_id": "118-70734",
+            "seats": {
+              "sold": 28,
+              "total": 145
+            },
+            "estimated_price": 8.0,
+            "source": "fresh"
+          },
+          {
+            "cinema": "Cineworld London - Hounslow",
+            "time": "14:50",
+            "formats": [],
+            "showtime_id": "118-70728",
+            "seats": {
+              "sold": 125,
+              "total": 341
+            },
+            "estimated_price": 8.0,
+            "source": "fresh"
+          },
+          {
+            "cinema": "Cineworld London - Hounslow",
+            "time": "15:50",
+            "formats": [],
+            "showtime_id": "118-70732",
+            "seats": {
+              "sold": 50,
+              "total": 258
+            },
+            "estimated_price": 8.0,
+            "source": "fresh"
+          },
+          {
+            "cinema": "Cineworld London - Hounslow",
+            "time": "18:20",
+            "formats": [],
+            "showtime_id": "118-70735",
+            "seats": {
+              "sold": 48,
+              "total": 145
+            },
+            "estimated_price": 8.0,
+            "source": "fresh"
+          },
+          {
+            "cinema": "Cineworld London - Hounslow",
+            "time": "19:20",
+            "formats": [],
+            "showtime_id": "118-70729",
+            "seats": {
+              "sold": 214,
+              "total": 341
+            },
+            "estimated_price": 8.0,
+            "source": "fresh"
+          },
+          {
+            "cinema": "Cineworld London - Hounslow",
+            "time": "20:20",
+            "formats": [],
+            "showtime_id": "118-70733",
+            "seats": {
+              "sold": 123,
+              "total": 258
+            },
+            "estimated_price": 8.0,
+            "source": "fresh"
+          },
+          {
+            "cinema": "Cineworld London - Ilford",
+            "time": "10:20",
+            "formats": [],
+            "showtime_id": "060-236515",
+            "seats": {
+              "sold": 51,
+              "total": 435
+            },
+            "estimated_price": 8.0,
+            "source": "fresh"
+          },
+          {
+            "cinema": "Cineworld London - Ilford",
+            "time": "11:20",
+            "formats": [],
+            "showtime_id": "060-236518",
+            "seats": {
+              "sold": 19,
+              "total": 362
+            },
+            "estimated_price": 8.0,
+            "source": "fresh"
+          },
+          {
+            "cinema": "Cineworld London - Ilford",
+            "time": "13:50",
+            "formats": [],
+            "showtime_id": "060-236522",
+            "seats": {
+              "sold": 16,
+              "total": 204
+            },
+            "estimated_price": 8.0,
+            "source": "fresh"
+          },
+          {
+            "cinema": "Cineworld London - Ilford",
+            "time": "14:50",
+            "formats": [],
+            "showtime_id": "060-236516",
+            "seats": {
+              "sold": 84,
+              "total": 435
+            },
+            "estimated_price": 8.0,
+            "source": "fresh"
+          },
+          {
+            "cinema": "Cineworld London - Ilford",
+            "time": "15:50",
+            "formats": [],
+            "showtime_id": "060-236519",
+            "seats": {
+              "sold": 40,
+              "total": 362
+            },
+            "estimated_price": 8.0,
+            "source": "fresh"
+          },
+          {
+            "cinema": "Cineworld London - Ilford",
+            "time": "18:20",
+            "formats": [],
+            "showtime_id": "060-236521",
+            "seats": {
+              "sold": 57,
+              "total": 204
+            },
+            "estimated_price": 8.0,
+            "source": "fresh"
+          },
+          {
+            "cinema": "Cineworld London - Ilford",
+            "time": "19:20",
+            "formats": [],
+            "showtime_id": "060-236517",
+            "seats": {
+              "sold": 198,
+              "total": 435
+            },
+            "estimated_price": 8.0,
+            "source": "fresh"
+          },
+          {
+            "cinema": "Cineworld London - Ilford",
+            "time": "20:20",
+            "formats": [],
+            "showtime_id": "060-236520",
+            "seats": {
+              "sold": 122,
+              "total": 362
+            },
+            "estimated_price": 8.0,
+            "source": "fresh"
+          },
+          {
+            "cinema": "Cineworld London - Leicester Square",
+            "time": "17:30",
+            "formats": [],
+            "showtime_id": "103-123226",
+            "seats": {
+              "sold": 19,
+              "total": 23
+            },
+            "estimated_price": 8.0,
+            "source": "fresh"
+          },
+          {
+            "cinema": "Cineworld London - South Ruislip",
+            "time": "11:00",
+            "formats": [],
+            "showtime_id": "106-140310",
+            "seats": {
+              "sold": 49,
+              "total": 319
+            },
+            "estimated_price": 8.0,
+            "source": "fresh"
+          },
+          {
+            "cinema": "Cineworld London - South Ruislip",
+            "time": "13:30",
+            "formats": [],
+            "showtime_id": "106-140313",
+            "seats": {
+              "sold": 37,
+              "total": 259
+            },
+            "estimated_price": 8.0,
+            "source": "fresh"
+          },
+          {
+            "cinema": "Cineworld London - South Ruislip",
+            "time": "15:30",
+            "formats": [],
+            "showtime_id": "106-140311",
+            "seats": {
+              "sold": 60,
+              "total": 319
+            },
+            "estimated_price": 8.0,
+            "source": "fresh"
+          },
+          {
+            "cinema": "Cineworld London - South Ruislip",
+            "time": "18:00",
+            "formats": [],
+            "showtime_id": "106-140314",
+            "seats": {
+              "sold": 42,
+              "total": 259
+            },
+            "estimated_price": 8.0,
+            "source": "fresh"
+          },
+          {
+            "cinema": "Cineworld London - South Ruislip",
+            "time": "19:00",
+            "formats": [],
+            "showtime_id": "106-140315",
+            "seats": {
+              "sold": 80,
+              "total": 238
+            },
+            "estimated_price": 8.0,
+            "source": "fresh"
+          },
+          {
+            "cinema": "Cineworld London - South Ruislip",
+            "time": "20:00",
+            "formats": [],
+            "showtime_id": "106-140312",
+            "seats": {
+              "sold": 158,
+              "total": 319
+            },
+            "estimated_price": 8.0,
+            "source": "fresh"
+          },
+          {
+            "cinema": "Cineworld London - The O2 Greenwich",
+            "time": "10:30",
+            "formats": [],
+            "showtime_id": "077-300755",
+            "seats": {
+              "sold": 111,
+              "total": 845
+            },
+            "estimated_price": 8.0,
+            "source": "fresh"
+          },
+          {
+            "cinema": "Cineworld London - The O2 Greenwich",
+            "time": "13:30",
+            "formats": [],
+            "showtime_id": "077-300752",
+            "seats": {
+              "sold": 35,
+              "total": 235
+            },
+            "estimated_price": 8.0,
+            "source": "fresh"
+          },
+          {
+            "cinema": "Cineworld London - The O2 Greenwich",
+            "time": "15:00",
+            "formats": [],
+            "showtime_id": "077-300754",
+            "seats": {
+              "sold": 231,
+              "total": 845
+            },
+            "estimated_price": 8.0,
+            "source": "fresh"
+          },
+          {
+            "cinema": "Cineworld London - The O2 Greenwich",
+            "time": "18:00",
+            "formats": [],
+            "showtime_id": "077-300753",
+            "seats": {
+              "sold": 44,
+              "total": 235
+            },
+            "estimated_price": 8.0,
+            "source": "fresh"
+          },
+          {
+            "cinema": "Cineworld London - The O2 Greenwich",
+            "time": "19:30",
+            "formats": [],
+            "showtime_id": "077-300756",
+            "seats": {
+              "sold": 332,
+              "total": 845
+            },
+            "estimated_price": 8.0,
+            "source": "fresh"
+          },
+          {
+            "cinema": "Cineworld London - Wandsworth",
+            "time": "15:00",
+            "formats": [],
+            "showtime_id": "066-322714",
+            "seats": {
+              "sold": 37,
+              "total": 328
+            },
+            "estimated_price": 8.0,
+            "source": "fresh"
+          },
+          {
+            "cinema": "Cineworld London - Wandsworth",
+            "time": "19:30",
+            "formats": [],
+            "showtime_id": "066-322214",
+            "seats": {
+              "sold": 116,
+              "total": 208
+            },
+            "estimated_price": 8.0,
+            "source": "fresh"
+          },
+          {
+            "cinema": "Cineworld London - Wembley",
+            "time": "10:30",
+            "formats": [],
+            "showtime_id": "082-174677",
+            "seats": {
+              "sold": 53,
+              "total": 331
+            },
+            "estimated_price": 8.0,
+            "source": "fresh"
+          },
+          {
+            "cinema": "Cineworld London - Wembley",
+            "time": "13:30",
+            "formats": [],
+            "showtime_id": "082-174675",
+            "seats": {
+              "sold": 30,
+              "total": 288
+            },
+            "estimated_price": 8.0,
+            "source": "fresh"
+          },
+          {
+            "cinema": "Cineworld London - Wembley",
+            "time": "15:00",
+            "formats": [],
+            "showtime_id": "082-174678",
+            "seats": {
+              "sold": 41,
+              "total": 331
+            },
+            "estimated_price": 8.0,
+            "source": "fresh"
+          },
+          {
+            "cinema": "Cineworld London - Wembley",
+            "time": "18:00",
+            "formats": [],
+            "showtime_id": "082-174676",
+            "seats": {
+              "sold": 74,
+              "total": 288
+            },
+            "estimated_price": 8.0,
+            "source": "fresh"
+          },
+          {
+            "cinema": "Cineworld London - Wembley",
+            "time": "19:30",
+            "formats": [],
+            "showtime_id": "082-174679",
+            "seats": {
+              "sold": 140,
+              "total": 331
+            },
+            "estimated_price": 8.0,
+            "source": "fresh"
+          },
+          {
+            "cinema": "Cineworld London - West India Quay",
+            "time": "19:30",
+            "formats": [],
+            "showtime_id": "041-199712",
+            "seats": {
+              "sold": 70,
+              "total": 160
+            },
+            "estimated_price": 8.0,
+            "source": "fresh"
+          },
+          {
+            "cinema": "Cineworld London - Wood Green",
+            "time": "10:30",
+            "formats": [],
+            "showtime_id": "046-256093",
+            "seats": {
+              "sold": 13,
+              "total": 314
+            },
+            "estimated_price": 8.0,
+            "source": "fresh"
+          },
+          {
+            "cinema": "Cineworld London - Wood Green",
+            "time": "15:00",
+            "formats": [],
+            "showtime_id": "046-256094",
+            "seats": {
+              "sold": 15,
+              "total": 314
+            },
+            "estimated_price": 8.0,
+            "source": "fresh"
+          },
+          {
+            "cinema": "Cineworld London - Wood Green",
+            "time": "18:00",
+            "formats": [],
+            "showtime_id": "046-256114",
+            "seats": {
+              "sold": 9,
+              "total": 140
+            },
+            "estimated_price": 8.0,
+            "source": "fresh"
+          },
+          {
+            "cinema": "Cineworld London - Wood Green",
+            "time": "19:30",
+            "formats": [],
+            "showtime_id": "046-256095",
+            "seats": {
+              "sold": 32,
+              "total": 314
+            },
+            "estimated_price": 8.0,
+            "source": "fresh"
+          },
+          {
+            "cinema": "Cineworld Luton",
+            "time": "10:30",
+            "formats": [],
+            "showtime_id": "030-228914",
+            "seats": {
+              "sold": 37,
+              "total": 422
+            },
+            "estimated_price": 8.0,
+            "source": "fresh"
+          },
+          {
+            "cinema": "Cineworld Luton",
+            "time": "13:30",
+            "formats": [],
+            "showtime_id": "030-228917",
+            "seats": {
+              "sold": 4,
+              "total": 216
+            },
+            "estimated_price": 8.0,
+            "source": "fresh"
+          },
+          {
+            "cinema": "Cineworld Luton",
+            "time": "15:00",
+            "formats": [],
+            "showtime_id": "030-228915",
+            "seats": {
+              "sold": 26,
+              "total": 422
+            },
+            "estimated_price": 8.0,
+            "source": "fresh"
+          },
+          {
+            "cinema": "Cineworld Luton",
+            "time": "18:00",
+            "formats": [],
+            "showtime_id": "030-228918",
+            "seats": {
+              "sold": 25,
+              "total": 216
+            },
+            "estimated_price": 8.0,
+            "source": "fresh"
+          },
+          {
+            "cinema": "Cineworld Luton",
+            "time": "19:30",
+            "formats": [],
+            "showtime_id": "030-228916",
+            "seats": {
+              "sold": 120,
+              "total": 422
+            },
+            "estimated_price": 8.0,
+            "source": "fresh"
+          },
+          {
+            "cinema": "Cineworld Manchester - Ashton-under-Lyne",
+            "time": "19:30",
+            "formats": [],
+            "showtime_id": "068-306295",
+            "seats": {
+              "sold": 44,
+              "total": 132
+            },
+            "estimated_price": 8.0,
+            "source": "fresh"
+          },
+          {
+            "cinema": "Cineworld Manchester - Didsbury",
+            "time": "19:30",
+            "formats": [],
+            "showtime_id": "051-251325",
+            "seats": {
+              "sold": 94,
+              "total": 180
+            },
+            "estimated_price": 8.0,
+            "source": "fresh"
+          },
+          {
+            "cinema": "Cineworld Milton Keynes",
+            "time": "10:30",
+            "formats": [],
+            "showtime_id": "042-357227",
+            "seats": {
+              "sold": 38,
+              "total": 191
+            },
+            "estimated_price": 8.0,
+            "source": "fresh"
+          },
+          {
+            "cinema": "Cineworld Milton Keynes",
+            "time": "15:00",
+            "formats": [],
+            "showtime_id": "042-357228",
+            "seats": {
+              "sold": 54,
+              "total": 191
+            },
+            "estimated_price": 8.0,
+            "source": "fresh"
+          },
+          {
+            "cinema": "Cineworld Milton Keynes",
+            "time": "18:00",
+            "formats": [],
+            "showtime_id": "042-357230",
+            "seats": {
+              "sold": 75,
+              "total": 155
+            },
+            "estimated_price": 8.0,
+            "source": "fresh"
+          },
+          {
+            "cinema": "Cineworld Milton Keynes",
+            "time": "19:30",
+            "formats": [],
+            "showtime_id": "042-357229",
+            "seats": {
+              "sold": 86,
+              "total": 191
+            },
+            "estimated_price": 8.0,
+            "source": "fresh"
+          },
+          {
+            "cinema": "Cineworld Newcastle upon Tyne",
+            "time": "19:00",
+            "formats": [],
+            "showtime_id": "105-201469",
+            "seats": {
+              "sold": 57,
+              "total": 70
+            },
+            "estimated_price": 8.0,
+            "source": "fresh"
+          },
+          {
+            "cinema": "Cineworld Newport Wales - Spytty Park",
+            "time": "19:00",
+            "formats": [],
+            "showtime_id": "026-259544",
+            "seats": {
+              "sold": 28,
+              "total": 144
+            },
+            "estimated_price": 8.0,
+            "source": "fresh"
+          },
+          {
+            "cinema": "Cineworld Plymouth",
+            "time": "19:30",
+            "formats": [],
+            "showtime_id": "114-113084",
+            "seats": {
+              "sold": 19,
+              "total": 74
+            },
+            "estimated_price": 8.0,
+            "source": "fresh"
+          },
+          {
+            "cinema": "Cineworld Rochester",
+            "time": "19:30",
+            "formats": [],
+            "showtime_id": "020-199804",
+            "seats": {
+              "sold": 53,
+              "total": 188
+            },
+            "estimated_price": 8.0,
+            "source": "fresh"
+          },
+          {
+            "cinema": "Cineworld Rugby",
+            "time": "19:30",
+            "formats": [],
+            "showtime_id": "049-191068",
+            "seats": {
+              "sold": 38,
+              "total": 133
+            },
+            "estimated_price": 8.0,
+            "source": "fresh"
+          },
+          {
+            "cinema": "Cineworld Rushden Lakes",
+            "time": "19:30",
+            "formats": [],
+            "showtime_id": "112-133751",
+            "seats": {
+              "sold": 48,
+              "total": 65
+            },
+            "estimated_price": 8.0,
+            "source": "fresh"
+          },
+          {
+            "cinema": "Cineworld Sheffield",
+            "time": "19:30",
+            "formats": [],
+            "showtime_id": "031-469914",
+            "seats": {
+              "sold": 197,
+              "total": 250
+            },
+            "estimated_price": 8.0,
+            "source": "fresh"
+          },
+          {
+            "cinema": "Cineworld Shrewsbury",
+            "time": "19:15",
+            "formats": [],
+            "showtime_id": "033-160112",
+            "seats": {
+              "sold": 0,
+              "total": 159
+            },
+            "estimated_price": 8.0,
+            "source": "fresh"
+          },
+          {
+            "cinema": "Cineworld Solihull",
+            "time": "19:30",
+            "formats": [],
+            "showtime_id": "056-199752",
+            "seats": {
+              "sold": 43,
+              "total": 125
+            },
+            "estimated_price": 8.0,
+            "source": "fresh"
+          },
+          {
+            "cinema": "Cineworld St Helens",
+            "time": "19:30",
+            "formats": [],
+            "showtime_id": "050-225953",
+            "seats": {
+              "sold": 1,
+              "total": 141
+            },
+            "estimated_price": 8.0,
+            "source": "fresh"
+          },
+          {
+            "cinema": "Cineworld Stevenage",
+            "time": "19:30",
+            "formats": [],
+            "showtime_id": "019-334097",
+            "seats": {
+              "sold": 32,
+              "total": 146
+            },
+            "estimated_price": 8.0,
+            "source": "fresh"
+          },
+          {
+            "cinema": "Cineworld Stoke-on-Trent",
+            "time": "19:30",
+            "formats": [],
+            "showtime_id": "093-138266",
+            "seats": {
+              "sold": 49,
+              "total": 87
+            },
+            "estimated_price": 8.0,
+            "source": "fresh"
+          },
+          {
+            "cinema": "Cineworld Swindon Shaw Ridge",
+            "time": "19:00",
+            "formats": [],
+            "showtime_id": "012-146531",
+            "seats": {
+              "sold": 23,
+              "total": 110
+            },
+            "estimated_price": 8.0,
+            "source": "fresh"
+          },
+          {
+            "cinema": "Cineworld Telford",
+            "time": "19:30",
+            "formats": [],
+            "showtime_id": "085-191158",
+            "seats": {
+              "sold": 27,
+              "total": 44
+            },
+            "estimated_price": 8.0,
+            "source": "fresh"
+          },
+          {
+            "cinema": "Cineworld Wakefield",
+            "time": "19:30",
+            "formats": [],
+            "showtime_id": "021-184487",
+            "seats": {
+              "sold": 31,
+              "total": 80
+            },
+            "estimated_price": 8.0,
+            "source": "fresh"
+          },
+          {
+            "cinema": "Cineworld Warrington",
+            "time": "19:30",
+            "formats": [],
+            "showtime_id": "115-110670",
+            "seats": {
+              "sold": 7,
+              "total": 207
+            },
+            "estimated_price": 8.0,
+            "source": "fresh"
+          },
+          {
+            "cinema": "Cineworld Watford",
+            "time": "19:30",
+            "formats": [],
+            "showtime_id": "111-92581",
+            "seats": {
+              "sold": 51,
+              "total": 58
+            },
+            "estimated_price": 8.0,
+            "source": "fresh"
+          },
+          {
+            "cinema": "Cineworld Weston-super-Mare",
+            "time": "19:30",
+            "formats": [],
+            "showtime_id": "109-90185",
+            "seats": {
+              "sold": 11,
+              "total": 144
+            },
+            "estimated_price": 8.0,
+            "source": "fresh"
+          },
+          {
+            "cinema": "Cineworld Whiteley",
+            "time": "19:30",
+            "formats": [],
+            "showtime_id": "091-135051",
+            "seats": {
+              "sold": 15,
+              "total": 253
+            },
+            "estimated_price": 8.0,
+            "source": "fresh"
+          },
+          {
+            "cinema": "Cineworld Wolverhampton",
+            "time": "10:30",
+            "formats": [],
+            "showtime_id": "025-301513",
+            "seats": {
+              "sold": 29,
+              "total": 278
+            },
+            "estimated_price": 8.0,
+            "source": "fresh"
+          },
+          {
+            "cinema": "Cineworld Wolverhampton",
+            "time": "15:00",
+            "formats": [],
+            "showtime_id": "025-301514",
+            "seats": {
+              "sold": 43,
+              "total": 278
+            },
+            "estimated_price": 8.0,
+            "source": "fresh"
+          },
+          {
+            "cinema": "Cineworld Wolverhampton",
+            "time": "19:30",
+            "formats": [],
+            "showtime_id": "025-301515",
+            "seats": {
+              "sold": 75,
+              "total": 278
+            },
+            "estimated_price": 8.0,
+            "source": "fresh"
+          },
+          {
+            "cinema": "Cineworld Yeovil",
+            "time": "19:00",
+            "formats": [],
+            "showtime_id": "059-202182",
+            "seats": {
+              "sold": 8,
+              "total": 152
+            },
+            "estimated_price": 8.0,
+            "source": "fresh"
+          },
+          {
+            "cinema": "Cineworld York",
+            "time": "19:30",
+            "formats": [],
+            "showtime_id": "116-108422",
+            "seats": {
+              "sold": 4,
+              "total": 146
+            },
+            "estimated_price": 8.0,
+            "source": "fresh"
+          }
+        ]
+      },
+      "showcase": {
+        "shows": 37,
+        "tickets": 1225,
+        "capacity": 4088,
+        "atp": 7.5,
+        "gross": 9187.5,
+        "source_breakdown": {
+          "fresh": 37,
+          "advance_only": 0
+        },
+        "showtimes": [
+          {
+            "cinema": "Showcase Bluewater",
+            "time": "14:10",
+            "formats": [],
+            "session_id": "1d401f3a-544c-517a-ba1c-7bd7593003ad",
+            "seats": {
+              "sold": 54,
+              "total": 82,
+              "available": 28,
+              "house": 0,
+              "broken": 0,
+              "reserved": 0
+            },
+            "estimated_price": 7.5,
+            "source": "fresh"
+          },
+          {
+            "cinema": "Showcase Bluewater",
+            "time": "18:30",
+            "formats": [],
+            "session_id": "d4bfb839-d9ec-5e2c-a315-34c7a6758991",
+            "seats": {
+              "sold": 59,
+              "total": 82,
+              "available": 23,
+              "house": 0,
+              "broken": 0,
+              "reserved": 0
+            },
+            "estimated_price": 7.5,
+            "source": "fresh"
+          },
+          {
+            "cinema": "Showcase Bristol Avonmeads",
+            "time": "09:20",
+            "formats": [],
+            "session_id": "0f137c48-eda0-5a59-8904-980d21949d73",
+            "seats": {
+              "sold": 2,
+              "total": 107,
+              "available": 105,
+              "house": 0,
+              "broken": 0,
+              "reserved": 0
+            },
+            "estimated_price": 7.5,
+            "source": "fresh"
+          },
+          {
+            "cinema": "Showcase Bristol Avonmeads",
+            "time": "13:40",
+            "formats": [],
+            "session_id": "e9ac577b-58ed-526f-b6b2-7fd6dc04be8c",
+            "seats": {
+              "sold": 12,
+              "total": 107,
+              "available": 95,
+              "house": 0,
+              "broken": 0,
+              "reserved": 0
+            },
+            "estimated_price": 7.5,
+            "source": "fresh"
+          },
+          {
+            "cinema": "Showcase Bristol Avonmeads",
+            "time": "18:00",
+            "formats": [],
+            "session_id": "5c025669-eaf5-5d31-ac55-d8185ede4fb3",
+            "seats": {
+              "sold": 6,
+              "total": 107,
+              "available": 101,
+              "house": 0,
+              "broken": 0,
+              "reserved": 0
+            },
+            "estimated_price": 7.5,
+            "source": "fresh"
+          },
+          {
+            "cinema": "Showcase Coventry",
+            "time": "09:15",
+            "formats": [],
+            "session_id": "0ac614a3-ffc9-5f93-ae8b-501daf7aa742",
+            "seats": {
+              "sold": 5,
+              "total": 73,
+              "available": 68,
+              "house": 0,
+              "broken": 0,
+              "reserved": 0
+            },
+            "estimated_price": 7.5,
+            "source": "fresh"
+          },
+          {
+            "cinema": "Showcase Coventry",
+            "time": "13:40",
+            "formats": [],
+            "session_id": "00e9002d-b28c-5685-9825-1079d04c0d2b",
+            "seats": {
+              "sold": 43,
+              "total": 73,
+              "available": 30,
+              "house": 0,
+              "broken": 0,
+              "reserved": 0
+            },
+            "estimated_price": 7.5,
+            "source": "fresh"
+          },
+          {
+            "cinema": "Showcase Coventry",
+            "time": "18:00",
+            "formats": [],
+            "session_id": "9a97d4f3-2a0b-538b-962a-9a0f08d4e01a",
+            "seats": {
+              "sold": 45,
+              "total": 73,
+              "available": 28,
+              "house": 0,
+              "broken": 0,
+              "reserved": 0
+            },
+            "estimated_price": 7.5,
+            "source": "fresh"
+          },
+          {
+            "cinema": "Showcase Derby",
+            "time": "13:40",
+            "formats": [],
+            "session_id": "2bf9a3b0-d36c-5aee-a0c4-50c79b18daef",
+            "seats": {
+              "sold": 39,
+              "total": 98,
+              "available": 59,
+              "house": 0,
+              "broken": 0,
+              "reserved": 0
+            },
+            "estimated_price": 7.5,
+            "source": "fresh"
+          },
+          {
+            "cinema": "Showcase Derby",
+            "time": "18:00",
+            "formats": [],
+            "session_id": "798f87e0-fc44-5c71-a6de-d66812d2aed9",
+            "seats": {
+              "sold": 68,
+              "total": 98,
+              "available": 30,
+              "house": 0,
+              "broken": 0,
+              "reserved": 0
+            },
+            "estimated_price": 7.5,
+            "source": "fresh"
+          },
+          {
+            "cinema": "Showcase Dudley",
+            "time": "09:50",
+            "formats": [],
+            "session_id": "bc50d2d0-b986-57ec-9f93-9e2485cf2de4",
+            "seats": {
+              "sold": 3,
+              "total": 131,
+              "available": 128,
+              "house": 0,
+              "broken": 0,
+              "reserved": 0
+            },
+            "estimated_price": 7.5,
+            "source": "fresh"
+          },
+          {
+            "cinema": "Showcase Dudley",
+            "time": "14:10",
+            "formats": [],
+            "session_id": "f11a8ff6-5d5f-567e-9bae-121ef7f81e78",
+            "seats": {
+              "sold": 3,
+              "total": 131,
+              "available": 128,
+              "house": 0,
+              "broken": 0,
+              "reserved": 0
+            },
+            "estimated_price": 7.5,
+            "source": "fresh"
+          },
+          {
+            "cinema": "Showcase Dudley",
+            "time": "18:30",
+            "formats": [],
+            "session_id": "7ec63cba-a23d-5166-b85b-538bc3a00206",
+            "seats": {
+              "sold": 5,
+              "total": 131,
+              "available": 126,
+              "house": 0,
+              "broken": 0,
+              "reserved": 0
+            },
+            "estimated_price": 7.5,
+            "source": "fresh"
+          },
+          {
+            "cinema": "Showcase Glasgow Coatbridge",
+            "time": "18:00",
+            "formats": [],
+            "session_id": "dd1548ff-69a8-551a-8693-c4c69f3e14b9",
+            "seats": {
+              "sold": 41,
+              "total": 87,
+              "available": 46,
+              "house": 0,
+              "broken": 0,
+              "reserved": 0
+            },
+            "estimated_price": 7.5,
+            "source": "fresh"
+          },
+          {
+            "cinema": "Showcase Glasgow Paisley",
+            "time": "18:00",
+            "formats": [],
+            "session_id": "dd298c6c-abcc-5e37-9690-82ee97c0ea16",
+            "seats": {
+              "sold": 36,
+              "total": 87,
+              "available": 51,
+              "house": 0,
+              "broken": 0,
+              "reserved": 0
+            },
+            "estimated_price": 7.5,
+            "source": "fresh"
+          },
+          {
+            "cinema": "Showcase Leeds",
+            "time": "09:50",
+            "formats": [],
+            "session_id": "039257cd-32a3-5d3b-a87a-1d93c9b18aad",
+            "seats": {
+              "sold": 22,
+              "total": 66,
+              "available": 44,
+              "house": 0,
+              "broken": 0,
+              "reserved": 0
+            },
+            "estimated_price": 7.5,
+            "source": "fresh"
+          },
+          {
+            "cinema": "Showcase Leeds",
+            "time": "14:10",
+            "formats": [],
+            "session_id": "7aede8ce-ed53-5c19-acbd-c8bda50b9b4b",
+            "seats": {
+              "sold": 43,
+              "total": 66,
+              "available": 23,
+              "house": 0,
+              "broken": 0,
+              "reserved": 0
+            },
+            "estimated_price": 7.5,
+            "source": "fresh"
+          },
+          {
+            "cinema": "Showcase Leeds",
+            "time": "18:30",
+            "formats": [],
+            "session_id": "bd4ef65c-839e-5e4d-b9e0-1bb82bb67f61",
+            "seats": {
+              "sold": 55,
+              "total": 66,
+              "available": 11,
+              "house": 0,
+              "broken": 0,
+              "reserved": 0
+            },
+            "estimated_price": 7.5,
+            "source": "fresh"
+          },
+          {
+            "cinema": "Showcase Leicester",
+            "time": "09:40",
+            "formats": [],
+            "session_id": "53a9c7a7-591f-5273-8695-6b9b12bd5036",
+            "seats": {
+              "sold": 14,
+              "total": 295,
+              "available": 281,
+              "house": 0,
+              "broken": 0,
+              "reserved": 0
+            },
+            "estimated_price": 7.5,
+            "source": "fresh"
+          },
+          {
+            "cinema": "Showcase Leicester",
+            "time": "13:00",
+            "formats": [],
+            "session_id": "32f1de42-e42f-5600-a03d-3cc2611e6870",
+            "seats": {
+              "sold": 22,
+              "total": 279,
+              "available": 257,
+              "house": 0,
+              "broken": 0,
+              "reserved": 0
+            },
+            "estimated_price": 7.5,
+            "source": "fresh"
+          },
+          {
+            "cinema": "Showcase Leicester",
+            "time": "14:10",
+            "formats": [],
+            "session_id": "8c88a209-4a6d-5f99-ab78-b935248608d2",
+            "seats": {
+              "sold": 19,
+              "total": 295,
+              "available": 276,
+              "house": 0,
+              "broken": 0,
+              "reserved": 0
+            },
+            "estimated_price": 7.5,
+            "source": "fresh"
+          },
+          {
+            "cinema": "Showcase Leicester",
+            "time": "17:20",
+            "formats": [],
+            "session_id": "43f93d10-cc6f-5552-a785-f4722b906eac",
+            "seats": {
+              "sold": 54,
+              "total": 279,
+              "available": 225,
+              "house": 0,
+              "broken": 0,
+              "reserved": 0
+            },
+            "estimated_price": 7.5,
+            "source": "fresh"
+          },
+          {
+            "cinema": "Showcase Leicester",
+            "time": "18:30",
+            "formats": [],
+            "session_id": "b2751952-3c18-5b8c-97f3-0d63eb13a1de",
+            "seats": {
+              "sold": 131,
+              "total": 295,
+              "available": 164,
+              "house": 0,
+              "broken": 0,
+              "reserved": 0
+            },
+            "estimated_price": 7.5,
+            "source": "fresh"
+          },
+          {
+            "cinema": "Showcase Liverpool",
+            "time": "18:00",
+            "formats": [],
+            "session_id": "e3a41418-9ab0-52d0-b273-8e95cf4d6514",
+            "seats": {
+              "sold": 9,
+              "total": 88,
+              "available": 79,
+              "house": 0,
+              "broken": 0,
+              "reserved": 0
+            },
+            "estimated_price": 7.5,
+            "source": "fresh"
+          },
+          {
+            "cinema": "Showcase Nottingham",
+            "time": "14:10",
+            "formats": [],
+            "session_id": "766f343d-feea-526b-a54c-d77fe2dbc9aa",
+            "seats": {
+              "sold": 50,
+              "total": 67,
+              "available": 17,
+              "house": 0,
+              "broken": 0,
+              "reserved": 0
+            },
+            "estimated_price": 7.5,
+            "source": "fresh"
+          },
+          {
+            "cinema": "Showcase Nottingham",
+            "time": "18:30",
+            "formats": [],
+            "session_id": "5feac19a-da0f-5d3f-a8c9-c549c358ae3f",
+            "seats": {
+              "sold": 50,
+              "total": 67,
+              "available": 17,
+              "house": 0,
+              "broken": 0,
+              "reserved": 0
+            },
+            "estimated_price": 7.5,
+            "source": "fresh"
+          },
+          {
+            "cinema": "Showcase Peterborough",
+            "time": "13:40",
+            "formats": [],
+            "session_id": "cab33893-775f-55ac-92fe-7184671daa28",
+            "seats": {
+              "sold": 17,
+              "total": 70,
+              "available": 53,
+              "house": 0,
+              "broken": 0,
+              "reserved": 0
+            },
+            "estimated_price": 7.5,
+            "source": "fresh"
+          },
+          {
+            "cinema": "Showcase Peterborough",
+            "time": "18:00",
+            "formats": [],
+            "session_id": "714999af-5b69-52dc-8874-f4e0e218e1a4",
+            "seats": {
+              "sold": 45,
+              "total": 70,
+              "available": 25,
+              "house": 0,
+              "broken": 0,
+              "reserved": 0
+            },
+            "estimated_price": 7.5,
+            "source": "fresh"
+          },
+          {
+            "cinema": "Showcase Reading",
+            "time": "09:50",
+            "formats": [],
+            "session_id": "e6063df4-4692-543b-8661-83614c8e3df6",
+            "seats": {
+              "sold": 25,
+              "total": 66,
+              "available": 41,
+              "house": 0,
+              "broken": 0,
+              "reserved": 0
+            },
+            "estimated_price": 7.5,
+            "source": "fresh"
+          },
+          {
+            "cinema": "Showcase Reading",
+            "time": "14:10",
+            "formats": [],
+            "session_id": "a86d1978-430d-5590-8136-2794adb10441",
+            "seats": {
+              "sold": 46,
+              "total": 66,
+              "available": 20,
+              "house": 0,
+              "broken": 0,
+              "reserved": 0
+            },
+            "estimated_price": 7.5,
+            "source": "fresh"
+          },
+          {
+            "cinema": "Showcase Reading",
+            "time": "18:30",
+            "formats": [],
+            "session_id": "7a8d3b40-1270-5253-ada0-d0c51357ab4f",
+            "seats": {
+              "sold": 49,
+              "total": 66,
+              "available": 17,
+              "house": 0,
+              "broken": 0,
+              "reserved": 0
+            },
+            "estimated_price": 7.5,
+            "source": "fresh"
+          },
+          {
+            "cinema": "Showcase Southampton",
+            "time": "09:20",
+            "formats": [],
+            "session_id": "0c5d2bd9-d3d3-592f-9a1a-4a7caa431a79",
+            "seats": {
+              "sold": 8,
+              "total": 73,
+              "available": 65,
+              "house": 0,
+              "broken": 0,
+              "reserved": 0
+            },
+            "estimated_price": 7.5,
+            "source": "fresh"
+          },
+          {
+            "cinema": "Showcase Southampton",
+            "time": "13:40",
+            "formats": [],
+            "session_id": "503f9cd8-c018-5104-817e-74e038e4587d",
+            "seats": {
+              "sold": 24,
+              "total": 73,
+              "available": 49,
+              "house": 0,
+              "broken": 0,
+              "reserved": 0
+            },
+            "estimated_price": 7.5,
+            "source": "fresh"
+          },
+          {
+            "cinema": "Showcase Southampton",
+            "time": "18:00",
+            "formats": [],
+            "session_id": "424b65dd-ba2b-5b87-aab0-ae9057a5a284",
+            "seats": {
+              "sold": 44,
+              "total": 73,
+              "available": 29,
+              "house": 0,
+              "broken": 0,
+              "reserved": 0
+            },
+            "estimated_price": 7.5,
+            "source": "fresh"
+          },
+          {
+            "cinema": "Showcase Teesside",
+            "time": "09:50",
+            "formats": [],
+            "session_id": "70e3312f-a425-5c7a-8aac-873b3b87b618",
+            "seats": {
+              "sold": 9,
+              "total": 67,
+              "available": 58,
+              "house": 0,
+              "broken": 0,
+              "reserved": 0
+            },
+            "estimated_price": 7.5,
+            "source": "fresh"
+          },
+          {
+            "cinema": "Showcase Teesside",
+            "time": "14:10",
+            "formats": [],
+            "session_id": "1489b148-68f3-5705-8866-e0e0d8de7ca1",
+            "seats": {
+              "sold": 18,
+              "total": 67,
+              "available": 49,
+              "house": 0,
+              "broken": 0,
+              "reserved": 0
+            },
+            "estimated_price": 7.5,
+            "source": "fresh"
+          },
+          {
+            "cinema": "Showcase Teesside",
+            "time": "18:30",
+            "formats": [],
+            "session_id": "31cf74be-5073-53a4-b0b9-ae2cd27e4bab",
+            "seats": {
+              "sold": 50,
+              "total": 67,
+              "available": 17,
+              "house": 0,
+              "broken": 0,
+              "reserved": 0
+            },
+            "estimated_price": 7.5,
+            "source": "fresh"
+          }
+        ]
+      },
+      "odeon": {
+        "shows": 102,
+        "tickets": 5418,
+        "capacity": 14305,
+        "atp": 10.04,
+        "gross": 54421.44,
+        "source_breakdown": {
+          "fresh": 102,
+          "advance_only": 0
+        },
+        "showtimes": [
+          {
+            "cinema": "ODEON Acton",
+            "cinema_id": "995",
+            "time": "10:20",
+            "formats": [
+              "English",
+              "Hindi"
+            ],
+            "showtime_id": "995-69958",
+            "seats": {
+              "sold": 28,
+              "total": 139,
+              "available": 111
+            },
+            "source": "fresh",
+            "price": 9.99
+          },
+          {
+            "cinema": "ODEON Acton",
+            "cinema_id": "995",
+            "time": "13:40",
+            "formats": [
+              "English",
+              "Hindi"
+            ],
+            "showtime_id": "995-69950",
+            "seats": {
+              "sold": 27,
+              "total": 77,
+              "available": 50
+            },
+            "source": "fresh",
+            "price": 9.99
+          },
+          {
+            "cinema": "ODEON Acton",
+            "cinema_id": "995",
+            "time": "14:40",
+            "formats": [
+              "English",
+              "Hindi"
+            ],
+            "showtime_id": "995-69327",
+            "seats": {
+              "sold": 73,
+              "total": 139,
+              "available": 66
+            },
+            "source": "fresh",
+            "price": 9.99
+          },
+          {
+            "cinema": "ODEON Acton",
+            "cinema_id": "995",
+            "time": "18:10",
+            "formats": [
+              "English",
+              "Hindi"
+            ],
+            "showtime_id": "995-69627",
+            "seats": {
+              "sold": 50,
+              "total": 77,
+              "available": 27
+            },
+            "source": "fresh",
+            "price": 9.99
+          },
+          {
+            "cinema": "ODEON Acton",
+            "cinema_id": "995",
+            "time": "19:10",
+            "formats": [
+              "English",
+              "Hindi"
+            ],
+            "showtime_id": "995-69267",
+            "seats": {
+              "sold": 101,
+              "total": 139,
+              "available": 38
+            },
+            "source": "fresh",
+            "price": 9.99
+          },
+          {
+            "cinema": "ODEON Belfast",
+            "cinema_id": "600",
+            "time": "13:30",
+            "formats": [
+              "English",
+              "Hindi"
+            ],
+            "showtime_id": "600-74205",
+            "seats": {
+              "sold": 3,
+              "total": 207,
+              "available": 204
+            },
+            "source": "fresh",
+            "price": 6.95
+          },
+          {
+            "cinema": "ODEON Belfast",
+            "cinema_id": "600",
+            "time": "16:00",
+            "formats": [
+              "English",
+              "Hindi"
+            ],
+            "showtime_id": "600-74552",
+            "seats": {
+              "sold": 16,
+              "total": 203,
+              "available": 187
+            },
+            "source": "fresh",
+            "price": 6.95
+          },
+          {
+            "cinema": "ODEON Birmingham Broadway Plaza",
+            "cinema_id": "846",
+            "time": "14:50",
+            "formats": [
+              "English",
+              "Hindi",
+              "LUXE"
+            ],
+            "showtime_id": "846-121269",
+            "seats": {
+              "sold": 51,
+              "total": 64,
+              "available": 13
+            },
+            "source": "fresh",
+            "price": 9.5
+          },
+          {
+            "cinema": "ODEON Birmingham Broadway Plaza",
+            "cinema_id": "846",
+            "time": "19:10",
+            "formats": [
+              "English",
+              "Hindi",
+              "LUXE"
+            ],
+            "showtime_id": "846-120913",
+            "seats": {
+              "sold": 53,
+              "total": 64,
+              "available": 11
+            },
+            "source": "fresh",
+            "price": 9.5
+          },
+          {
+            "cinema": "ODEON Birmingham Broadway Plaza",
+            "cinema_id": "846",
+            "time": "19:40",
+            "formats": [
+              "English",
+              "Hindi",
+              "LUXE"
+            ],
+            "showtime_id": "846-121886",
+            "seats": {
+              "sold": 54,
+              "total": 60,
+              "available": 6
+            },
+            "source": "fresh",
+            "price": 9.5
+          },
+          {
+            "cinema": "ODEON Birmingham New Street",
+            "cinema_id": "017",
+            "time": "19:30",
+            "formats": [
+              "English",
+              "Hindi"
+            ],
+            "showtime_id": "017-74663",
+            "seats": {
+              "sold": 24,
+              "total": 158,
+              "available": 134
+            },
+            "source": "fresh",
+            "price": 4.99
+          },
+          {
+            "cinema": "ODEON Bournemouth BH2",
+            "cinema_id": "854",
+            "time": "18:45",
+            "formats": [
+              "English",
+              "Hindi"
+            ],
+            "showtime_id": "854-101219",
+            "seats": {
+              "sold": 52,
+              "total": 185,
+              "available": 133
+            },
+            "source": "fresh",
+            "price": 8.99
+          },
+          {
+            "cinema": "ODEON Braehead",
+            "cinema_id": "615",
+            "time": "19:15",
+            "formats": [
+              "English",
+              "Hindi"
+            ],
+            "showtime_id": "615-102035",
+            "seats": {
+              "sold": 70,
+              "total": 118,
+              "available": 48
+            },
+            "source": "fresh",
+            "price": 6.95
+          },
+          {
+            "cinema": "ODEON Bristol",
+            "cinema_id": "315",
+            "time": "18:45",
+            "formats": [
+              "English",
+              "Hindi"
+            ],
+            "showtime_id": "315-15109",
+            "seats": {
+              "sold": 78,
+              "total": 93,
+              "available": 15
+            },
+            "source": "fresh",
+            "price": 6.95
+          },
+          {
+            "cinema": "ODEON Cardiff",
+            "cinema_id": "954",
+            "time": "14:40",
+            "formats": [
+              "English",
+              "Hindi"
+            ],
+            "showtime_id": "954-116693",
+            "seats": {
+              "sold": 20,
+              "total": 149,
+              "available": 129
+            },
+            "source": "fresh",
+            "price": 5.99
+          },
+          {
+            "cinema": "ODEON Cardiff",
+            "cinema_id": "954",
+            "time": "19:10",
+            "formats": [
+              "English",
+              "Hindi"
+            ],
+            "showtime_id": "954-116694",
+            "seats": {
+              "sold": 73,
+              "total": 149,
+              "available": 76
+            },
+            "source": "fresh",
+            "price": 5.99
+          },
+          {
+            "cinema": "ODEON Chatham",
+            "cinema_id": "050",
+            "time": "18:45",
+            "formats": [
+              "English",
+              "Hindi"
+            ],
+            "showtime_id": "050-82542",
+            "seats": {
+              "sold": 66,
+              "total": 139,
+              "available": 73
+            },
+            "source": "fresh",
+            "price": 4.99
+          },
+          {
+            "cinema": "ODEON Chelmsford",
+            "cinema_id": "498",
+            "time": "18:45",
+            "formats": [
+              "English",
+              "Hindi"
+            ],
+            "showtime_id": "498-74314",
+            "seats": {
+              "sold": 38,
+              "total": 121,
+              "available": 83
+            },
+            "source": "fresh",
+            "price": 13.49
+          },
+          {
+            "cinema": "ODEON Colchester",
+            "cinema_id": "515",
+            "time": "18:45",
+            "formats": [
+              "English",
+              "Hindi"
+            ],
+            "showtime_id": "515-72381",
+            "seats": {
+              "sold": 20,
+              "total": 138,
+              "available": 118
+            },
+            "source": "fresh",
+            "price": 6.99
+          },
+          {
+            "cinema": "ODEON Coventry",
+            "cinema_id": "040",
+            "time": "10:20",
+            "formats": [
+              "English",
+              "Hindi"
+            ],
+            "showtime_id": "040-86712",
+            "seats": {
+              "sold": 47,
+              "total": 338,
+              "available": 291
+            },
+            "source": "fresh",
+            "price": 11.99
+          },
+          {
+            "cinema": "ODEON Coventry",
+            "cinema_id": "040",
+            "time": "14:45",
+            "formats": [
+              "English",
+              "Hindi"
+            ],
+            "showtime_id": "040-86371",
+            "seats": {
+              "sold": 83,
+              "total": 338,
+              "available": 255
+            },
+            "source": "fresh",
+            "price": 11.99
+          },
+          {
+            "cinema": "ODEON Coventry",
+            "cinema_id": "040",
+            "time": "18:15",
+            "formats": [
+              "English",
+              "Hindi"
+            ],
+            "showtime_id": "040-86372",
+            "seats": {
+              "sold": 44,
+              "total": 144,
+              "available": 100
+            },
+            "source": "fresh",
+            "price": 11.99
+          },
+          {
+            "cinema": "ODEON Coventry",
+            "cinema_id": "040",
+            "time": "19:15",
+            "formats": [
+              "English",
+              "Hindi"
+            ],
+            "showtime_id": "040-86046",
+            "seats": {
+              "sold": 130,
+              "total": 338,
+              "available": 208
+            },
+            "source": "fresh",
+            "price": 11.99
+          },
+          {
+            "cinema": "ODEON Derby",
+            "cinema_id": "917",
+            "time": "18:45",
+            "formats": [
+              "English",
+              "Hindi",
+              "LUXE"
+            ],
+            "showtime_id": "917-93444",
+            "seats": {
+              "sold": 60,
+              "total": 65,
+              "available": 5
+            },
+            "source": "fresh",
+            "price": 9.99
+          },
+          {
+            "cinema": "ODEON Edinburgh West",
+            "cinema_id": "841",
+            "time": "18:45",
+            "formats": [
+              "English",
+              "Hindi",
+              "LUXE"
+            ],
+            "showtime_id": "841-77003",
+            "seats": {
+              "sold": 38,
+              "total": 88,
+              "available": 50
+            },
+            "source": "fresh",
+            "price": 9.99
+          },
+          {
+            "cinema": "ODEON Glasgow Quay",
+            "cinema_id": "530",
+            "time": "09:20",
+            "formats": [
+              "English",
+              "Hindi",
+              "LUXE"
+            ],
+            "showtime_id": "530-108484",
+            "seats": {
+              "sold": 34,
+              "total": 100,
+              "available": 66
+            },
+            "source": "fresh",
+            "price": 11.5
+          },
+          {
+            "cinema": "ODEON Glasgow Quay",
+            "cinema_id": "530",
+            "time": "14:00",
+            "formats": [
+              "English",
+              "Hindi",
+              "LUXE"
+            ],
+            "showtime_id": "530-107560",
+            "seats": {
+              "sold": 76,
+              "total": 100,
+              "available": 24
+            },
+            "source": "fresh",
+            "price": 11.5
+          },
+          {
+            "cinema": "ODEON Glasgow Quay",
+            "cinema_id": "530",
+            "time": "17:40",
+            "formats": [
+              "English",
+              "Hindi",
+              "LUXE"
+            ],
+            "showtime_id": "530-107527",
+            "seats": {
+              "sold": 61,
+              "total": 70,
+              "available": 9
+            },
+            "source": "fresh",
+            "price": 11.5
+          },
+          {
+            "cinema": "ODEON Glasgow Quay",
+            "cinema_id": "530",
+            "time": "18:10",
+            "formats": [
+              "English",
+              "Hindi",
+              "LUXE"
+            ],
+            "showtime_id": "530-108550",
+            "seats": {
+              "sold": 28,
+              "total": 34,
+              "available": 6
+            },
+            "source": "fresh",
+            "price": 11.5
+          },
+          {
+            "cinema": "ODEON Glasgow Quay",
+            "cinema_id": "530",
+            "time": "18:40",
+            "formats": [
+              "English",
+              "Hindi",
+              "LUXE"
+            ],
+            "showtime_id": "530-107526",
+            "seats": {
+              "sold": 95,
+              "total": 100,
+              "available": 5
+            },
+            "source": "fresh",
+            "price": 11.5
+          },
+          {
+            "cinema": "ODEON Greenwich",
+            "cinema_id": "963",
+            "time": "10:00",
+            "formats": [
+              "English",
+              "Hindi"
+            ],
+            "showtime_id": "963-132215",
+            "seats": {
+              "sold": 11,
+              "total": 384,
+              "available": 373
+            },
+            "source": "fresh",
+            "price": 11.99
+          },
+          {
+            "cinema": "ODEON Greenwich",
+            "cinema_id": "963",
+            "time": "14:40",
+            "formats": [
+              "English",
+              "Hindi"
+            ],
+            "showtime_id": "963-131463",
+            "seats": {
+              "sold": 41,
+              "total": 384,
+              "available": 343
+            },
+            "source": "fresh",
+            "price": 11.99
+          },
+          {
+            "cinema": "ODEON Greenwich",
+            "cinema_id": "963",
+            "time": "17:40",
+            "formats": [
+              "English",
+              "Hindi"
+            ],
+            "showtime_id": "963-131964",
+            "seats": {
+              "sold": 10,
+              "total": 191,
+              "available": 181
+            },
+            "source": "fresh",
+            "price": 11.99
+          },
+          {
+            "cinema": "ODEON Greenwich",
+            "cinema_id": "963",
+            "time": "19:10",
+            "formats": [
+              "English",
+              "Hindi"
+            ],
+            "showtime_id": "963-131466",
+            "seats": {
+              "sold": 91,
+              "total": 384,
+              "available": 293
+            },
+            "source": "fresh",
+            "price": 11.99
+          },
+          {
+            "cinema": "ODEON Guildford",
+            "cinema_id": "510",
+            "time": "18:30",
+            "formats": [
+              "English",
+              "Hindi"
+            ],
+            "showtime_id": "510-83280",
+            "seats": {
+              "sold": 41,
+              "total": 237,
+              "available": 196
+            },
+            "source": "fresh",
+            "price": 4.99
+          },
+          {
+            "cinema": "ODEON Hatfield",
+            "cinema_id": "929",
+            "time": "18:45",
+            "formats": [
+              "English",
+              "Hindi"
+            ],
+            "showtime_id": "929-82969",
+            "seats": {
+              "sold": 71,
+              "total": 137,
+              "available": 66
+            },
+            "source": "fresh",
+            "price": 13.49
+          },
+          {
+            "cinema": "ODEON Huddersfield",
+            "cinema_id": "953",
+            "time": "18:45",
+            "formats": [
+              "English",
+              "Hindi"
+            ],
+            "showtime_id": "953-77535",
+            "seats": {
+              "sold": 55,
+              "total": 267,
+              "available": 212
+            },
+            "source": "fresh",
+            "price": 4.99
+          },
+          {
+            "cinema": "ODEON Kingston",
+            "cinema_id": "536",
+            "time": "15:00",
+            "formats": [
+              "English",
+              "Hindi"
+            ],
+            "showtime_id": "536-137719",
+            "seats": {
+              "sold": 31,
+              "total": 153,
+              "available": 122
+            },
+            "source": "fresh",
+            "price": 9.99
+          },
+          {
+            "cinema": "ODEON Kingston",
+            "cinema_id": "536",
+            "time": "17:30",
+            "formats": [
+              "English",
+              "Hindi"
+            ],
+            "showtime_id": "536-138569",
+            "seats": {
+              "sold": 14,
+              "total": 143,
+              "available": 129
+            },
+            "source": "fresh",
+            "price": 9.99
+          },
+          {
+            "cinema": "ODEON Kingston",
+            "cinema_id": "536",
+            "time": "19:15",
+            "formats": [
+              "English",
+              "Hindi"
+            ],
+            "showtime_id": "536-137718",
+            "seats": {
+              "sold": 24,
+              "total": 153,
+              "available": 129
+            },
+            "source": "fresh",
+            "price": 9.99
+          },
+          {
+            "cinema": "ODEON Lee Valley",
+            "cinema_id": "949",
+            "time": "10:10",
+            "formats": [
+              "English",
+              "Hindi",
+              "LUXE"
+            ],
+            "showtime_id": "949-116338",
+            "seats": {
+              "sold": 16,
+              "total": 69,
+              "available": 53
+            },
+            "source": "fresh",
+            "price": 11.5
+          },
+          {
+            "cinema": "ODEON Lee Valley",
+            "cinema_id": "949",
+            "time": "14:50",
+            "formats": [
+              "English",
+              "Hindi",
+              "LUXE"
+            ],
+            "showtime_id": "949-115683",
+            "seats": {
+              "sold": 45,
+              "total": 69,
+              "available": 24
+            },
+            "source": "fresh",
+            "price": 11.5
+          },
+          {
+            "cinema": "ODEON Lee Valley",
+            "cinema_id": "949",
+            "time": "19:10",
+            "formats": [
+              "English",
+              "Hindi",
+              "LUXE"
+            ],
+            "showtime_id": "949-115259",
+            "seats": {
+              "sold": 53,
+              "total": 69,
+              "available": 16
+            },
+            "source": "fresh",
+            "price": 11.5
+          },
+          {
+            "cinema": "ODEON Leeds Bradford",
+            "cinema_id": "484",
+            "time": "10:20",
+            "formats": [
+              "English",
+              "Hindi",
+              "LUXE"
+            ],
+            "showtime_id": "484-123538",
+            "seats": {
+              "sold": 20,
+              "total": 135,
+              "available": 115
+            },
+            "source": "fresh",
+            "price": 11.5
+          },
+          {
+            "cinema": "ODEON Leeds Bradford",
+            "cinema_id": "484",
+            "time": "12:45",
+            "formats": [
+              "English",
+              "Hindi",
+              "LUXE"
+            ],
+            "showtime_id": "484-123540",
+            "seats": {
+              "sold": 8,
+              "total": 44,
+              "available": 36
+            },
+            "source": "fresh",
+            "price": 11.5
+          },
+          {
+            "cinema": "ODEON Leeds Bradford",
+            "cinema_id": "484",
+            "time": "13:45",
+            "formats": [
+              "English",
+              "Hindi",
+              "LUXE"
+            ],
+            "showtime_id": "484-123535",
+            "seats": {
+              "sold": 20,
+              "total": 120,
+              "available": 100
+            },
+            "source": "fresh",
+            "price": 11.5
+          },
+          {
+            "cinema": "ODEON Leeds Bradford",
+            "cinema_id": "484",
+            "time": "14:45",
+            "formats": [
+              "English",
+              "Hindi",
+              "LUXE"
+            ],
+            "showtime_id": "484-122852",
+            "seats": {
+              "sold": 49,
+              "total": 135,
+              "available": 86
+            },
+            "source": "fresh",
+            "price": 11.5
+          },
+          {
+            "cinema": "ODEON Leeds Bradford",
+            "cinema_id": "484",
+            "time": "17:15",
+            "formats": [
+              "English",
+              "Hindi",
+              "LUXE"
+            ],
+            "showtime_id": "484-123539",
+            "seats": {
+              "sold": 30,
+              "total": 44,
+              "available": 14
+            },
+            "source": "fresh",
+            "price": 11.5
+          },
+          {
+            "cinema": "ODEON Leeds Bradford",
+            "cinema_id": "484",
+            "time": "18:15",
+            "formats": [
+              "English",
+              "Hindi",
+              "LUXE"
+            ],
+            "showtime_id": "484-123060",
+            "seats": {
+              "sold": 92,
+              "total": 120,
+              "available": 28
+            },
+            "source": "fresh",
+            "price": 11.5
+          },
+          {
+            "cinema": "ODEON Leeds Bradford",
+            "cinema_id": "484",
+            "time": "19:15",
+            "formats": [
+              "English",
+              "Hindi",
+              "LUXE"
+            ],
+            "showtime_id": "484-122853",
+            "seats": {
+              "sold": 121,
+              "total": 135,
+              "available": 14
+            },
+            "source": "fresh",
+            "price": 11.5
+          },
+          {
+            "cinema": "ODEON Leicester",
+            "cinema_id": "505",
+            "time": "13:45",
+            "formats": [
+              "English",
+              "Hindi",
+              "LUXE"
+            ],
+            "showtime_id": "505-117397",
+            "seats": {
+              "sold": 95,
+              "total": 127,
+              "available": 32
+            },
+            "source": "fresh",
+            "price": 9.5
+          },
+          {
+            "cinema": "ODEON Leicester",
+            "cinema_id": "505",
+            "time": "14:45",
+            "formats": [
+              "English",
+              "Hindi",
+              "iSense",
+              "LUXE"
+            ],
+            "showtime_id": "505-117199",
+            "seats": {
+              "sold": 127,
+              "total": 143,
+              "available": 16
+            },
+            "source": "fresh",
+            "price": 14.5
+          },
+          {
+            "cinema": "ODEON Leicester",
+            "cinema_id": "505",
+            "time": "18:15",
+            "formats": [
+              "English",
+              "Hindi",
+              "LUXE"
+            ],
+            "showtime_id": "505-117396",
+            "seats": {
+              "sold": 110,
+              "total": 127,
+              "available": 17
+            },
+            "source": "fresh",
+            "price": 9.5
+          },
+          {
+            "cinema": "ODEON Leicester",
+            "cinema_id": "505",
+            "time": "19:15",
+            "formats": [
+              "English",
+              "Hindi",
+              "iSense",
+              "LUXE"
+            ],
+            "showtime_id": "505-116787",
+            "seats": {
+              "sold": 127,
+              "total": 143,
+              "available": 16
+            },
+            "source": "fresh",
+            "price": 14.5
+          },
+          {
+            "cinema": "ODEON Lincoln",
+            "cinema_id": "568",
+            "time": "18:30",
+            "formats": [
+              "English",
+              "Hindi"
+            ],
+            "showtime_id": "568-81258",
+            "seats": {
+              "sold": 12,
+              "total": 140,
+              "available": 128
+            },
+            "source": "fresh",
+            "price": 11.99
+          },
+          {
+            "cinema": "ODEON Liverpool One",
+            "cinema_id": "560",
+            "time": "14:40",
+            "formats": [
+              "English",
+              "Hindi"
+            ],
+            "showtime_id": "560-143949",
+            "seats": {
+              "sold": 70,
+              "total": 184,
+              "available": 114
+            },
+            "source": "fresh",
+            "price": 12.99
+          },
+          {
+            "cinema": "ODEON Liverpool One",
+            "cinema_id": "560",
+            "time": "19:10",
+            "formats": [
+              "English",
+              "Hindi"
+            ],
+            "showtime_id": "560-143536",
+            "seats": {
+              "sold": 96,
+              "total": 184,
+              "available": 88
+            },
+            "source": "fresh",
+            "price": 12.99
+          },
+          {
+            "cinema": "ODEON Liverpool Switch Island",
+            "cinema_id": "522",
+            "time": "14:50",
+            "formats": [
+              "English",
+              "Hindi",
+              "LUXE"
+            ],
+            "showtime_id": "522-117329",
+            "seats": {
+              "sold": 6,
+              "total": 48,
+              "available": 42
+            },
+            "source": "fresh",
+            "price": 11.5
+          },
+          {
+            "cinema": "ODEON Liverpool Switch Island",
+            "cinema_id": "522",
+            "time": "19:10",
+            "formats": [
+              "English",
+              "Hindi",
+              "LUXE"
+            ],
+            "showtime_id": "522-117328",
+            "seats": {
+              "sold": 34,
+              "total": 48,
+              "available": 14
+            },
+            "source": "fresh",
+            "price": 11.5
+          },
+          {
+            "cinema": "ODEON London Leicester Square",
+            "cinema_id": "153",
+            "time": "13:30",
+            "formats": [
+              "English",
+              "Hindi"
+            ],
+            "showtime_id": "153-42543",
+            "seats": {
+              "sold": 39,
+              "total": 41,
+              "available": 2
+            },
+            "source": "fresh",
+            "price": 16.5
+          },
+          {
+            "cinema": "ODEON London Leicester Square",
+            "cinema_id": "153",
+            "time": "18:00",
+            "formats": [
+              "English",
+              "Hindi"
+            ],
+            "showtime_id": "153-42539",
+            "seats": {
+              "sold": 33,
+              "total": 41,
+              "available": 8
+            },
+            "source": "fresh",
+            "price": 16.5
+          },
+          {
+            "cinema": "ODEON Maidenhead",
+            "cinema_id": "962",
+            "time": "18:45",
+            "formats": [
+              "English",
+              "Hindi",
+              "LUXE"
+            ],
+            "showtime_id": "962-73927",
+            "seats": {
+              "sold": 56,
+              "total": 61,
+              "available": 5
+            },
+            "source": "fresh",
+            "price": 9.99
+          },
+          {
+            "cinema": "ODEON Maidstone",
+            "cinema_id": "159",
+            "time": "18:45",
+            "formats": [
+              "English",
+              "Hindi",
+              "LUXE"
+            ],
+            "showtime_id": "159-73913",
+            "seats": {
+              "sold": 35,
+              "total": 40,
+              "available": 5
+            },
+            "source": "fresh",
+            "price": 9.99
+          },
+          {
+            "cinema": "ODEON Manchester Great Northern",
+            "cinema_id": "856",
+            "time": "14:30",
+            "formats": [
+              "English",
+              "Hindi"
+            ],
+            "showtime_id": "856-114807",
+            "seats": {
+              "sold": 31,
+              "total": 123,
+              "available": 92
+            },
+            "source": "fresh",
+            "price": 5.99
+          },
+          {
+            "cinema": "ODEON Manchester Great Northern",
+            "cinema_id": "856",
+            "time": "19:15",
+            "formats": [
+              "English",
+              "Hindi"
+            ],
+            "showtime_id": "856-114806",
+            "seats": {
+              "sold": 47,
+              "total": 241,
+              "available": 194
+            },
+            "source": "fresh",
+            "price": 5.99
+          },
+          {
+            "cinema": "ODEON Metrocentre",
+            "cinema_id": "980",
+            "time": "14:40",
+            "formats": [
+              "English",
+              "Hindi"
+            ],
+            "showtime_id": "980-118003",
+            "seats": {
+              "sold": 62,
+              "total": 160,
+              "available": 98
+            },
+            "source": "fresh",
+            "price": 6.99
+          },
+          {
+            "cinema": "ODEON Metrocentre",
+            "cinema_id": "980",
+            "time": "19:10",
+            "formats": [
+              "English",
+              "Hindi"
+            ],
+            "showtime_id": "980-118004",
+            "seats": {
+              "sold": 93,
+              "total": 160,
+              "available": 67
+            },
+            "source": "fresh",
+            "price": 6.99
+          },
+          {
+            "cinema": "ODEON Middlesbrough",
+            "cinema_id": "395",
+            "time": "17:40",
+            "formats": [
+              "English",
+              "Hindi"
+            ],
+            "showtime_id": "395-31688",
+            "seats": {
+              "sold": 33,
+              "total": 55,
+              "available": 22
+            },
+            "source": "fresh",
+            "price": 6.95
+          },
+          {
+            "cinema": "ODEON Middlesbrough",
+            "cinema_id": "395",
+            "time": "18:45",
+            "formats": [
+              "English",
+              "Hindi"
+            ],
+            "showtime_id": "395-31136",
+            "seats": {
+              "sold": 99,
+              "total": 114,
+              "available": 15
+            },
+            "source": "fresh",
+            "price": 6.95
+          },
+          {
+            "cinema": "ODEON Milton Keynes Stadium",
+            "cinema_id": "849",
+            "time": "15:00",
+            "formats": [
+              "English",
+              "Hindi"
+            ],
+            "showtime_id": "849-108070",
+            "seats": {
+              "sold": 50,
+              "total": 128,
+              "available": 78
+            },
+            "source": "fresh",
+            "price": 13.49
+          },
+          {
+            "cinema": "ODEON Milton Keynes Stadium",
+            "cinema_id": "849",
+            "time": "19:30",
+            "formats": [
+              "English",
+              "Hindi"
+            ],
+            "showtime_id": "849-108069",
+            "seats": {
+              "sold": 57,
+              "total": 128,
+              "available": 71
+            },
+            "source": "fresh",
+            "price": 13.49
+          },
+          {
+            "cinema": "ODEON Northampton",
+            "cinema_id": "380",
+            "time": "19:15",
+            "formats": [
+              "English",
+              "Hindi"
+            ],
+            "showtime_id": "380-27281",
+            "seats": {
+              "sold": 45,
+              "total": 52,
+              "available": 7
+            },
+            "source": "fresh",
+            "price": 6.95
+          },
+          {
+            "cinema": "ODEON Norwich",
+            "cinema_id": "957",
+            "time": "15:30",
+            "formats": [
+              "English",
+              "Hindi"
+            ],
+            "showtime_id": "957-127493",
+            "seats": {
+              "sold": 37,
+              "total": 53,
+              "available": 16
+            },
+            "source": "fresh",
+            "price": 6.99
+          },
+          {
+            "cinema": "ODEON Norwich",
+            "cinema_id": "957",
+            "time": "17:45",
+            "formats": [
+              "English",
+              "Hindi"
+            ],
+            "showtime_id": "957-127626",
+            "seats": {
+              "sold": 37,
+              "total": 54,
+              "available": 17
+            },
+            "source": "fresh",
+            "price": 6.99
+          },
+          {
+            "cinema": "ODEON Norwich",
+            "cinema_id": "957",
+            "time": "19:45",
+            "formats": [
+              "English",
+              "Hindi"
+            ],
+            "showtime_id": "957-127437",
+            "seats": {
+              "sold": 37,
+              "total": 53,
+              "available": 16
+            },
+            "source": "fresh",
+            "price": 6.99
+          },
+          {
+            "cinema": "ODEON Nuneaton",
+            "cinema_id": "244",
+            "time": "18:45",
+            "formats": [
+              "English",
+              "Hindi",
+              "LUXE"
+            ],
+            "showtime_id": "244-74901",
+            "seats": {
+              "sold": 74,
+              "total": 118,
+              "available": 44
+            },
+            "source": "fresh",
+            "price": 9.99
+          },
+          {
+            "cinema": "ODEON Peterborough",
+            "cinema_id": "998",
+            "time": "14:45",
+            "formats": [
+              "English",
+              "Hindi"
+            ],
+            "showtime_id": "998-32711",
+            "seats": {
+              "sold": 13,
+              "total": 73,
+              "available": 60
+            },
+            "source": "fresh",
+            "price": 14.5
+          },
+          {
+            "cinema": "ODEON Peterborough",
+            "cinema_id": "998",
+            "time": "18:45",
+            "formats": [
+              "English",
+              "Hindi"
+            ],
+            "showtime_id": "998-32220",
+            "seats": {
+              "sold": 48,
+              "total": 78,
+              "available": 30
+            },
+            "source": "fresh",
+            "price": 14.5
+          },
+          {
+            "cinema": "ODEON Preston",
+            "cinema_id": "925",
+            "time": "14:50",
+            "formats": [
+              "English",
+              "Hindi"
+            ],
+            "showtime_id": "925-85232",
+            "seats": {
+              "sold": 22,
+              "total": 258,
+              "available": 236
+            },
+            "source": "fresh",
+            "price": 4.99
+          },
+          {
+            "cinema": "ODEON Preston",
+            "cinema_id": "925",
+            "time": "19:20",
+            "formats": [
+              "English",
+              "Hindi"
+            ],
+            "showtime_id": "925-85231",
+            "seats": {
+              "sold": 67,
+              "total": 258,
+              "available": 191
+            },
+            "source": "fresh",
+            "price": 4.99
+          },
+          {
+            "cinema": "ODEON Rochdale",
+            "cinema_id": "843",
+            "time": "18:45",
+            "formats": [
+              "English",
+              "Hindi"
+            ],
+            "showtime_id": "843-80125",
+            "seats": {
+              "sold": 138,
+              "total": 228,
+              "available": 90
+            },
+            "source": "fresh",
+            "price": 4.99
+          },
+          {
+            "cinema": "ODEON Sheffield",
+            "cinema_id": "209",
+            "time": "18:20",
+            "formats": [
+              "English",
+              "Hindi",
+              "LUXE"
+            ],
+            "showtime_id": "209-92079",
+            "seats": {
+              "sold": 9,
+              "total": 41,
+              "available": 32
+            },
+            "source": "fresh",
+            "price": 9.99
+          },
+          {
+            "cinema": "ODEON Sheffield",
+            "cinema_id": "209",
+            "time": "18:40",
+            "formats": [
+              "English",
+              "Hindi",
+              "LUXE"
+            ],
+            "showtime_id": "209-91389",
+            "seats": {
+              "sold": 35,
+              "total": 44,
+              "available": 9
+            },
+            "source": "fresh",
+            "price": 9.99
+          },
+          {
+            "cinema": "ODEON Southend",
+            "cinema_id": "500",
+            "time": "18:45",
+            "formats": [
+              "English",
+              "Hindi"
+            ],
+            "showtime_id": "500-70980",
+            "seats": {
+              "sold": 44,
+              "total": 158,
+              "available": 114
+            },
+            "source": "fresh",
+            "price": 13.49
+          },
+          {
+            "cinema": "ODEON Stoke",
+            "cinema_id": "430",
+            "time": "18:45",
+            "formats": [
+              "English",
+              "Hindi"
+            ],
+            "showtime_id": "430-77840",
+            "seats": {
+              "sold": 69,
+              "total": 131,
+              "available": 62
+            },
+            "source": "fresh",
+            "price": 4.99
+          },
+          {
+            "cinema": "ODEON Swansea",
+            "cinema_id": "920",
+            "time": "14:50",
+            "formats": [
+              "English",
+              "Hindi"
+            ],
+            "showtime_id": "920-84296",
+            "seats": {
+              "sold": 5,
+              "total": 149,
+              "available": 144
+            },
+            "source": "fresh",
+            "price": 4.99
+          },
+          {
+            "cinema": "ODEON Swansea",
+            "cinema_id": "920",
+            "time": "18:15",
+            "formats": [
+              "English",
+              "Hindi"
+            ],
+            "showtime_id": "920-84299",
+            "seats": {
+              "sold": 1,
+              "total": 146,
+              "available": 145
+            },
+            "source": "fresh",
+            "price": 4.99
+          },
+          {
+            "cinema": "ODEON Swansea",
+            "cinema_id": "920",
+            "time": "19:20",
+            "formats": [
+              "English",
+              "Hindi"
+            ],
+            "showtime_id": "920-84297",
+            "seats": {
+              "sold": 8,
+              "total": 149,
+              "available": 141
+            },
+            "source": "fresh",
+            "price": 4.99
+          },
+          {
+            "cinema": "ODEON Trafford Centre",
+            "cinema_id": "955",
+            "time": "10:15",
+            "formats": [
+              "English",
+              "Hindi"
+            ],
+            "showtime_id": "955-201371",
+            "seats": {
+              "sold": 28,
+              "total": 196,
+              "available": 168
+            },
+            "source": "fresh",
+            "price": 11.99
+          },
+          {
+            "cinema": "ODEON Trafford Centre",
+            "cinema_id": "955",
+            "time": "13:30",
+            "formats": [
+              "English",
+              "Hindi"
+            ],
+            "showtime_id": "955-200539",
+            "seats": {
+              "sold": 34,
+              "total": 231,
+              "available": 197
+            },
+            "source": "fresh",
+            "price": 11.99
+          },
+          {
+            "cinema": "ODEON Trafford Centre",
+            "cinema_id": "955",
+            "time": "15:00",
+            "formats": [
+              "English",
+              "Hindi"
+            ],
+            "showtime_id": "955-200538",
+            "seats": {
+              "sold": 43,
+              "total": 196,
+              "available": 153
+            },
+            "source": "fresh",
+            "price": 11.99
+          },
+          {
+            "cinema": "ODEON Trafford Centre",
+            "cinema_id": "955",
+            "time": "17:45",
+            "formats": [
+              "English",
+              "Hindi"
+            ],
+            "showtime_id": "955-200536",
+            "seats": {
+              "sold": 106,
+              "total": 231,
+              "available": 125
+            },
+            "source": "fresh",
+            "price": 11.99
+          },
+          {
+            "cinema": "ODEON Trafford Centre",
+            "cinema_id": "955",
+            "time": "18:45",
+            "formats": [
+              "English",
+              "Hindi"
+            ],
+            "showtime_id": "955-201357",
+            "seats": {
+              "sold": 83,
+              "total": 136,
+              "available": 53
+            },
+            "source": "fresh",
+            "price": 11.99
+          },
+          {
+            "cinema": "ODEON Trafford Centre",
+            "cinema_id": "955",
+            "time": "19:45",
+            "formats": [
+              "English",
+              "Hindi"
+            ],
+            "showtime_id": "955-200537",
+            "seats": {
+              "sold": 140,
+              "total": 196,
+              "available": 56
+            },
+            "source": "fresh",
+            "price": 11.99
+          },
+          {
+            "cinema": "ODEON Tunbridge Wells",
+            "cinema_id": "512",
+            "time": "18:45",
+            "formats": [
+              "English",
+              "Hindi"
+            ],
+            "showtime_id": "512-81536",
+            "seats": {
+              "sold": 30,
+              "total": 187,
+              "available": 157
+            },
+            "source": "fresh",
+            "price": 13.49
+          },
+          {
+            "cinema": "ODEON Uxbridge",
+            "cinema_id": "593",
+            "time": "15:00",
+            "formats": [
+              "English",
+              "Hindi"
+            ],
+            "showtime_id": "593-90888",
+            "seats": {
+              "sold": 80,
+              "total": 91,
+              "available": 11
+            },
+            "source": "fresh",
+            "price": 9.99
+          },
+          {
+            "cinema": "ODEON Uxbridge",
+            "cinema_id": "593",
+            "time": "18:15",
+            "formats": [
+              "English",
+              "Hindi"
+            ],
+            "showtime_id": "593-91300",
+            "seats": {
+              "sold": 46,
+              "total": 52,
+              "available": 6
+            },
+            "source": "fresh",
+            "price": 9.99
+          },
+          {
+            "cinema": "ODEON Uxbridge",
+            "cinema_id": "593",
+            "time": "19:30",
+            "formats": [
+              "English",
+              "Hindi"
+            ],
+            "showtime_id": "593-90584",
+            "seats": {
+              "sold": 85,
+              "total": 91,
+              "available": 6
+            },
+            "source": "fresh",
+            "price": 9.99
+          },
+          {
+            "cinema": "ODEON West Bromwich",
+            "cinema_id": "761",
+            "time": "14:30",
+            "formats": [
+              "English",
+              "Hindi"
+            ],
+            "showtime_id": "761-45591",
+            "seats": {
+              "sold": 72,
+              "total": 141,
+              "available": 69
+            },
+            "source": "fresh",
+            "price": 4.99
+          },
+          {
+            "cinema": "ODEON West Bromwich",
+            "cinema_id": "761",
+            "time": "19:00",
+            "formats": [
+              "English",
+              "Hindi"
+            ],
+            "showtime_id": "761-45387",
+            "seats": {
+              "sold": 89,
+              "total": 141,
+              "available": 52
+            },
+            "source": "fresh",
+            "price": 4.99
+          },
+          {
+            "cinema": "ODEON Wimbledon",
+            "cinema_id": "555",
+            "time": "14:40",
+            "formats": [
+              "English",
+              "Hindi"
+            ],
+            "showtime_id": "555-112816",
+            "seats": {
+              "sold": 40,
+              "total": 215,
+              "available": 175
+            },
+            "source": "fresh",
+            "price": 9.99
+          },
+          {
+            "cinema": "ODEON Wimbledon",
+            "cinema_id": "555",
+            "time": "19:10",
+            "formats": [
+              "English",
+              "Hindi"
+            ],
+            "showtime_id": "555-112817",
+            "seats": {
+              "sold": 105,
+              "total": 215,
+              "available": 110
+            },
+            "source": "fresh",
+            "price": 9.99
+          }
+        ]
+      },
+      "thelight": {
+        "shows": 6,
+        "tickets": 234,
+        "capacity": 555,
+        "atp": 13.09,
+        "gross": 3062.4,
+        "source_breakdown": {
+          "fresh": 6,
+          "advance_only": 0
+        },
+        "showtimes": [
+          {
+            "cinema": "The Light Banbury",
+            "cinema_id": "banbury",
+            "time": "18:00",
+            "formats": [
+              "2D"
+            ],
+            "showtime_id": "The Light:banbury:2026-12-24:18:00:76761",
+            "seats": {
+              "sold": 23,
+              "total": 54,
+              "available": 31
+            },
+            "source": "fresh",
+            "price": 14.25
+          },
+          {
+            "cinema": "The Light Cambridge",
+            "cinema_id": "cambridge",
+            "time": "11:30",
+            "formats": [
+              "2D"
+            ],
+            "showtime_id": "The Light:cambridge:2026-12-24:11:30:85530",
+            "seats": {
+              "sold": 61,
+              "total": 110,
+              "available": 49
+            },
+            "source": "fresh",
+            "price": 12.95
+          },
+          {
+            "cinema": "The Light Cambridge",
+            "cinema_id": "cambridge",
+            "time": "18:10",
+            "formats": [
+              "2D"
+            ],
+            "showtime_id": "The Light:cambridge:2026-12-24:18:10:84561",
+            "seats": {
+              "sold": 82,
+              "total": 110,
+              "available": 28
+            },
+            "source": "fresh",
+            "price": 12.95
+          },
+          {
+            "cinema": "The Light Redhill",
+            "cinema_id": "redhill",
+            "time": "18:10",
+            "formats": [
+              "2D"
+            ],
+            "showtime_id": "The Light:redhill:2026-12-24:18:10:54522",
+            "seats": {
+              "sold": 45,
+              "total": 76,
+              "available": 31
+            },
+            "source": "fresh",
+            "price": 13.57
+          },
+          {
+            "cinema": "The Light Walsall",
+            "cinema_id": "walsall",
+            "time": "18:10",
+            "formats": [
+              "2D"
+            ],
+            "showtime_id": "The Light:walsall:2026-12-24:18:10:108452",
+            "seats": {
+              "sold": 17,
+              "total": 109,
+              "available": 92
+            },
+            "source": "fresh",
+            "price": 11.95
+          },
+          {
+            "cinema": "The Light Wisbech",
+            "cinema_id": "wisbech",
+            "time": "17:00",
+            "formats": [
+              "2D"
+            ],
+            "showtime_id": "The Light:wisbech:2026-12-24:17:00:75245",
+            "seats": {
+              "sold": 6,
+              "total": 96,
+              "available": 90
+            },
+            "source": "fresh",
+            "price": 11.5
+          }
+        ]
+      },
+      "reel": {
+        "shows": 2,
+        "tickets": 64,
+        "capacity": 142,
+        "atp": 6.99,
+        "gross": 447.36,
+        "source_breakdown": {
+          "fresh": 2,
+          "advance_only": 0
+        },
+        "showtimes": [
+          {
+            "cinema": "Reel Blackburn",
+            "cinema_id": "REEBLA",
+            "time": "14:00",
+            "formats": [
+              "2D"
+            ],
+            "showtime_id": "Reel:REEBLA:2026-12-24:14:00:49583",
+            "seats": {
+              "sold": 20,
+              "total": 71,
+              "available": 51
+            },
+            "source": "fresh",
+            "price": 6.99
+          },
+          {
+            "cinema": "Reel Blackburn",
+            "cinema_id": "REEBLA",
+            "time": "16:30",
+            "formats": [
+              "2D"
+            ],
+            "showtime_id": "Reel:REEBLA:2026-12-24:16:30:49378",
+            "seats": {
+              "sold": 44,
+              "total": 71,
+              "available": 27
+            },
+            "source": "fresh",
+            "price": 6.99
+          }
+        ]
+      },
+      "omniplex": {
+        "shows": 3,
+        "tickets": 56,
+        "capacity": 173,
+        "atp": 8.5,
+        "gross": 475.94,
+        "source_breakdown": {
+          "fresh": 3,
+          "advance_only": 0
+        },
+        "showtimes": [
+          {
+            "cinema": "Omniplex Ipswich",
+            "cinema_id": "OMP_IPSW",
+            "time": "14:20",
+            "formats": [
+              "2D"
+            ],
+            "showtime_id": "Omniplex:OMP_IPSW:2026-12-24:14:20:59284",
+            "seats": {
+              "sold": 0,
+              "total": 28,
+              "available": 28
+            },
+            "source": "fresh",
+            "price": 7.95
+          },
+          {
+            "cinema": "Omniplex Lisburn",
+            "cinema_id": "OMP_LISB",
+            "time": "11:10",
+            "formats": [
+              "2D"
+            ],
+            "showtime_id": "Omniplex:OMP_LISB:2026-12-24:11:10:162298",
+            "seats": {
+              "sold": 3,
+              "total": 45,
+              "available": 42
+            },
+            "source": "fresh",
+            "price": 7.95
+          },
+          {
+            "cinema": "Omniplex Sutton Surrey",
+            "cinema_id": "OMP_SUTT",
+            "time": "13:50",
+            "formats": [
+              "2D"
+            ],
+            "showtime_id": "Omniplex:OMP_SUTT:2026-12-24:13:50:52164",
+            "seats": {
+              "sold": 53,
+              "total": 100,
+              "available": 47
+            },
+            "source": "fresh",
+            "price": 8.53
+          }
+        ]
+      },
+      "combined": {
+        "shows": 277,
+        "tickets": 13821,
+        "capacity": 48243,
+        "gross": 122186.64,
+        "atp": 8.84,
+        "source_breakdown": {
+          "fresh": 277,
+          "advance_only": 0
+        }
+      }
+    },
+    "Athimanoharam": {
+      "slug": "athimanoharam",
+      "title": "Athimanoharam",
+      "vue": {
+        "shows": 0,
+        "tickets": 0,
+        "capacity": 0,
+        "atp": 0.0,
+        "gross": 0.0,
+        "source_breakdown": {
+          "fresh": 0,
+          "advance_only": 0
+        },
+        "showtimes": []
+      },
+      "cineworld": {
+        "shows": 41,
+        "tickets": 2839,
+        "capacity": 8608,
+        "atp": 8.0,
+        "gross": 22712.0,
+        "source_breakdown": {
+          "fresh": 41,
+          "advance_only": 0
+        },
+        "showtimes": [
+          {
+            "cinema": "Cineworld Aberdeen Queens Links",
+            "time": "18:30",
+            "formats": [],
+            "showtime_id": "022-205021",
+            "seats": {
+              "sold": 53,
+              "total": 292
+            },
+            "estimated_price": 8.0,
+            "source": "fresh"
+          },
+          {
+            "cinema": "Cineworld Belfast",
+            "time": "18:40",
+            "formats": [],
+            "showtime_id": "117-93614",
+            "seats": {
+              "sold": 98,
+              "total": 125
+            },
+            "estimated_price": 8.0,
+            "source": "fresh"
+          },
+          {
+            "cinema": "Cineworld Birmingham Broad Street",
+            "time": "14:50",
+            "formats": [],
+            "showtime_id": "044-276741",
+            "seats": {
+              "sold": 86,
+              "total": 300
+            },
+            "estimated_price": 8.0,
+            "source": "fresh"
+          },
+          {
+            "cinema": "Cineworld Birmingham Broad Street",
+            "time": "19:00",
+            "formats": [],
+            "showtime_id": "044-276742",
+            "seats": {
+              "sold": 80,
+              "total": 300
+            },
+            "estimated_price": 8.0,
+            "source": "fresh"
+          },
+          {
+            "cinema": "Cineworld Bolton",
+            "time": "15:10",
+            "formats": [],
+            "showtime_id": "032-296990",
+            "seats": {
+              "sold": 10,
+              "total": 108
+            },
+            "estimated_price": 8.0,
+            "source": "fresh"
+          },
+          {
+            "cinema": "Cineworld Bolton",
+            "time": "19:20",
+            "formats": [],
+            "showtime_id": "032-296991",
+            "seats": {
+              "sold": 14,
+              "total": 108
+            },
+            "estimated_price": 8.0,
+            "source": "fresh"
+          },
+          {
+            "cinema": "Cineworld Cardiff",
+            "time": "14:50",
+            "formats": [],
+            "showtime_id": "055-332077",
+            "seats": {
+              "sold": 111,
+              "total": 374
+            },
+            "estimated_price": 8.0,
+            "source": "fresh"
+          },
+          {
+            "cinema": "Cineworld Cardiff",
+            "time": "19:00",
+            "formats": [],
+            "showtime_id": "055-332078",
+            "seats": {
+              "sold": 90,
+              "total": 374
+            },
+            "estimated_price": 8.0,
+            "source": "fresh"
+          },
+          {
+            "cinema": "Cineworld Crawley",
+            "time": "19:00",
+            "formats": [],
+            "showtime_id": "034-356003",
+            "seats": {
+              "sold": 78,
+              "total": 117
+            },
+            "estimated_price": 8.0,
+            "source": "fresh"
+          },
+          {
+            "cinema": "Cineworld Edinburgh",
+            "time": "18:30",
+            "formats": [],
+            "showtime_id": "037-297498",
+            "seats": {
+              "sold": 84,
+              "total": 230
+            },
+            "estimated_price": 8.0,
+            "source": "fresh"
+          },
+          {
+            "cinema": "Cineworld Edinburgh",
+            "time": "19:10",
+            "formats": [],
+            "showtime_id": "037-297062",
+            "seats": {
+              "sold": 130,
+              "total": 220
+            },
+            "estimated_price": 8.0,
+            "source": "fresh"
+          },
+          {
+            "cinema": "Cineworld Harlow Queensgate",
+            "time": "19:00",
+            "formats": [],
+            "showtime_id": "013-124125",
+            "seats": {
+              "sold": 12,
+              "total": 122
+            },
+            "estimated_price": 8.0,
+            "source": "fresh"
+          },
+          {
+            "cinema": "Cineworld Ipswich",
+            "time": "19:10",
+            "formats": [],
+            "showtime_id": "028-252840",
+            "seats": {
+              "sold": 119,
+              "total": 187
+            },
+            "estimated_price": 8.0,
+            "source": "fresh"
+          },
+          {
+            "cinema": "Cineworld London - Feltham",
+            "time": "11:20",
+            "formats": [],
+            "showtime_id": "023-321033",
+            "seats": {
+              "sold": 15,
+              "total": 100
+            },
+            "estimated_price": 8.0,
+            "source": "fresh"
+          },
+          {
+            "cinema": "Cineworld London - Feltham",
+            "time": "15:30",
+            "formats": [],
+            "showtime_id": "023-321034",
+            "seats": {
+              "sold": 4,
+              "total": 100
+            },
+            "estimated_price": 8.0,
+            "source": "fresh"
+          },
+          {
+            "cinema": "Cineworld London - Feltham",
+            "time": "19:40",
+            "formats": [],
+            "showtime_id": "023-321035",
+            "seats": {
+              "sold": 11,
+              "total": 100
+            },
+            "estimated_price": 8.0,
+            "source": "fresh"
+          },
+          {
+            "cinema": "Cineworld London - Hounslow",
+            "time": "11:20",
+            "formats": [],
+            "showtime_id": "118-70790",
+            "seats": {
+              "sold": 36,
+              "total": 188
+            },
+            "estimated_price": 8.0,
+            "source": "fresh"
+          },
+          {
+            "cinema": "Cineworld London - Hounslow",
+            "time": "15:30",
+            "formats": [],
+            "showtime_id": "118-70791",
+            "seats": {
+              "sold": 35,
+              "total": 188
+            },
+            "estimated_price": 8.0,
+            "source": "fresh"
+          },
+          {
+            "cinema": "Cineworld London - Hounslow",
+            "time": "19:40",
+            "formats": [],
+            "showtime_id": "118-70792",
+            "seats": {
+              "sold": 45,
+              "total": 188
+            },
+            "estimated_price": 8.0,
+            "source": "fresh"
+          },
+          {
+            "cinema": "Cineworld London - Ilford",
+            "time": "10:00",
+            "formats": [],
+            "showtime_id": "060-237165",
+            "seats": {
+              "sold": 42,
+              "total": 204
+            },
+            "estimated_price": 8.0,
+            "source": "fresh"
+          },
+          {
+            "cinema": "Cineworld London - Ilford",
+            "time": "11:20",
+            "formats": [],
+            "showtime_id": "060-236579",
+            "seats": {
+              "sold": 118,
+              "total": 282
+            },
+            "estimated_price": 8.0,
+            "source": "fresh"
+          },
+          {
+            "cinema": "Cineworld London - Ilford",
+            "time": "15:30",
+            "formats": [],
+            "showtime_id": "060-236580",
+            "seats": {
+              "sold": 72,
+              "total": 282
+            },
+            "estimated_price": 8.0,
+            "source": "fresh"
+          },
+          {
+            "cinema": "Cineworld London - Ilford",
+            "time": "19:40",
+            "formats": [],
+            "showtime_id": "060-236581",
+            "seats": {
+              "sold": 153,
+              "total": 282
+            },
+            "estimated_price": 8.0,
+            "source": "fresh"
+          },
+          {
+            "cinema": "Cineworld London - South Ruislip",
+            "time": "18:30",
+            "formats": [],
+            "showtime_id": "106-140670",
+            "seats": {
+              "sold": 27,
+              "total": 81
+            },
+            "estimated_price": 8.0,
+            "source": "fresh"
+          },
+          {
+            "cinema": "Cineworld London - The O2 Greenwich",
+            "time": "10:40",
+            "formats": [],
+            "showtime_id": "077-300789",
+            "seats": {
+              "sold": 106,
+              "total": 318
+            },
+            "estimated_price": 8.0,
+            "source": "fresh"
+          },
+          {
+            "cinema": "Cineworld London - The O2 Greenwich",
+            "time": "14:50",
+            "formats": [],
+            "showtime_id": "077-300790",
+            "seats": {
+              "sold": 62,
+              "total": 318
+            },
+            "estimated_price": 8.0,
+            "source": "fresh"
+          },
+          {
+            "cinema": "Cineworld London - The O2 Greenwich",
+            "time": "19:00",
+            "formats": [],
+            "showtime_id": "077-300791",
+            "seats": {
+              "sold": 122,
+              "total": 318
+            },
+            "estimated_price": 8.0,
+            "source": "fresh"
+          },
+          {
+            "cinema": "Cineworld London - Wembley",
+            "time": "14:50",
+            "formats": [],
+            "showtime_id": "082-174714",
+            "seats": {
+              "sold": 26,
+              "total": 183
+            },
+            "estimated_price": 8.0,
+            "source": "fresh"
+          },
+          {
+            "cinema": "Cineworld London - Wembley",
+            "time": "19:00",
+            "formats": [],
+            "showtime_id": "082-174713",
+            "seats": {
+              "sold": 23,
+              "total": 183
+            },
+            "estimated_price": 8.0,
+            "source": "fresh"
+          },
+          {
+            "cinema": "Cineworld London - Wood Green",
+            "time": "19:00",
+            "formats": [],
+            "showtime_id": "046-256522",
+            "seats": {
+              "sold": 22,
+              "total": 74
+            },
+            "estimated_price": 8.0,
+            "source": "fresh"
+          },
+          {
+            "cinema": "Cineworld Luton",
+            "time": "14:50",
+            "formats": [],
+            "showtime_id": "030-228952",
+            "seats": {
+              "sold": 109,
+              "total": 219
+            },
+            "estimated_price": 8.0,
+            "source": "fresh"
+          },
+          {
+            "cinema": "Cineworld Luton",
+            "time": "19:00",
+            "formats": [],
+            "showtime_id": "030-228953",
+            "seats": {
+              "sold": 121,
+              "total": 219
+            },
+            "estimated_price": 8.0,
+            "source": "fresh"
+          },
+          {
+            "cinema": "Cineworld Milton Keynes",
+            "time": "15:20",
+            "formats": [],
+            "showtime_id": "042-357262",
+            "seats": {
+              "sold": 50,
+              "total": 255
+            },
+            "estimated_price": 8.0,
+            "source": "fresh"
+          },
+          {
+            "cinema": "Cineworld Milton Keynes",
+            "time": "19:30",
+            "formats": [],
+            "showtime_id": "042-357263",
+            "seats": {
+              "sold": 57,
+              "total": 255
+            },
+            "estimated_price": 8.0,
+            "source": "fresh"
+          },
+          {
+            "cinema": "Cineworld Newcastle upon Tyne",
+            "time": "15:20",
+            "formats": [],
+            "showtime_id": "105-201476",
+            "seats": {
+              "sold": 61,
+              "total": 279
+            },
+            "estimated_price": 8.0,
+            "source": "fresh"
+          },
+          {
+            "cinema": "Cineworld Newcastle upon Tyne",
+            "time": "19:00",
+            "formats": [],
+            "showtime_id": "105-201477",
+            "seats": {
+              "sold": 89,
+              "total": 279
+            },
+            "estimated_price": 8.0,
+            "source": "fresh"
+          },
+          {
+            "cinema": "Cineworld Rushden Lakes",
+            "time": "18:30",
+            "formats": [],
+            "showtime_id": "112-133777",
+            "seats": {
+              "sold": 30,
+              "total": 51
+            },
+            "estimated_price": 8.0,
+            "source": "fresh"
+          },
+          {
+            "cinema": "Cineworld Sheffield",
+            "time": "15:00",
+            "formats": [],
+            "showtime_id": "031-469930",
+            "seats": {
+              "sold": 137,
+              "total": 249
+            },
+            "estimated_price": 8.0,
+            "source": "fresh"
+          },
+          {
+            "cinema": "Cineworld Sheffield",
+            "time": "19:00",
+            "formats": [],
+            "showtime_id": "031-469931",
+            "seats": {
+              "sold": 142,
+              "total": 249
+            },
+            "estimated_price": 8.0,
+            "source": "fresh"
+          },
+          {
+            "cinema": "Cineworld Stevenage",
+            "time": "19:10",
+            "formats": [],
+            "showtime_id": "019-334106",
+            "seats": {
+              "sold": 50,
+              "total": 134
+            },
+            "estimated_price": 8.0,
+            "source": "fresh"
+          },
+          {
+            "cinema": "Cineworld Stoke-on-Trent",
+            "time": "19:10",
+            "formats": [],
+            "showtime_id": "093-138538",
+            "seats": {
+              "sold": 109,
+              "total": 173
+            },
+            "estimated_price": 8.0,
+            "source": "fresh"
+          }
+        ]
+      },
+      "showcase": {
+        "shows": 0,
+        "tickets": 0,
+        "capacity": 0,
+        "atp": 0.0,
+        "gross": 0.0,
+        "source_breakdown": {
+          "fresh": 0,
+          "advance_only": 0
+        },
+        "showtimes": []
+      },
+      "odeon": {
+        "shows": 27,
+        "tickets": 1076,
+        "capacity": 3472,
+        "atp": 10.3,
+        "gross": 11083.61,
+        "source_breakdown": {
+          "fresh": 27,
+          "advance_only": 0
+        },
+        "showtimes": [
+          {
+            "cinema": "ODEON Braehead",
+            "cinema_id": "615",
+            "time": "15:20",
+            "formats": [
+              "English",
+              "Malayalam"
+            ],
+            "showtime_id": "615-102037",
+            "seats": {
+              "sold": 14,
+              "total": 137,
+              "available": 123
+            },
+            "source": "fresh",
+            "price": 6.95
+          },
+          {
+            "cinema": "ODEON Braehead",
+            "cinema_id": "615",
+            "time": "19:40",
+            "formats": [
+              "English",
+              "Malayalam"
+            ],
+            "showtime_id": "615-102036",
+            "seats": {
+              "sold": 17,
+              "total": 137,
+              "available": 120
+            },
+            "source": "fresh",
+            "price": 6.95
+          },
+          {
+            "cinema": "ODEON Cardiff",
+            "cinema_id": "954",
+            "time": "15:50",
+            "formats": [
+              "English",
+              "Malayalam"
+            ],
+            "showtime_id": "954-117348",
+            "seats": {
+              "sold": 11,
+              "total": 144,
+              "available": 133
+            },
+            "source": "fresh",
+            "price": 5.99
+          },
+          {
+            "cinema": "ODEON Cardiff",
+            "cinema_id": "954",
+            "time": "19:40",
+            "formats": [
+              "English",
+              "Malayalam"
+            ],
+            "showtime_id": "954-117347",
+            "seats": {
+              "sold": 13,
+              "total": 144,
+              "available": 131
+            },
+            "source": "fresh",
+            "price": 5.99
+          },
+          {
+            "cinema": "ODEON Coventry",
+            "cinema_id": "040",
+            "time": "10:00",
+            "formats": [
+              "English",
+              "Malayalam"
+            ],
+            "showtime_id": "040-86713",
+            "seats": {
+              "sold": 100,
+              "total": 144,
+              "available": 44
+            },
+            "source": "fresh",
+            "price": 11.99
+          },
+          {
+            "cinema": "ODEON Coventry",
+            "cinema_id": "040",
+            "time": "14:10",
+            "formats": [
+              "English",
+              "Malayalam"
+            ],
+            "showtime_id": "040-86707",
+            "seats": {
+              "sold": 91,
+              "total": 144,
+              "available": 53
+            },
+            "source": "fresh",
+            "price": 11.99
+          },
+          {
+            "cinema": "ODEON Greenwich",
+            "cinema_id": "963",
+            "time": "15:40",
+            "formats": [
+              "English",
+              "Malayalam"
+            ],
+            "showtime_id": "963-132211",
+            "seats": {
+              "sold": 7,
+              "total": 130,
+              "available": 123
+            },
+            "source": "fresh",
+            "price": 11.99
+          },
+          {
+            "cinema": "ODEON Greenwich",
+            "cinema_id": "963",
+            "time": "19:30",
+            "formats": [
+              "English",
+              "Malayalam"
+            ],
+            "showtime_id": "963-132212",
+            "seats": {
+              "sold": 8,
+              "total": 130,
+              "available": 122
+            },
+            "source": "fresh",
+            "price": 11.99
+          },
+          {
+            "cinema": "ODEON Kingston",
+            "cinema_id": "536",
+            "time": "19:45",
+            "formats": [
+              "English",
+              "Malayalam"
+            ],
+            "showtime_id": "536-138573",
+            "seats": {
+              "sold": 21,
+              "total": 221,
+              "available": 200
+            },
+            "source": "fresh",
+            "price": 9.99
+          },
+          {
+            "cinema": "ODEON Leicester",
+            "cinema_id": "505",
+            "time": "18:10",
+            "formats": [
+              "English",
+              "Malayalam",
+              "LUXE"
+            ],
+            "showtime_id": "505-117853",
+            "seats": {
+              "sold": 55,
+              "total": 55,
+              "available": 0
+            },
+            "source": "fresh",
+            "price": 9.5
+          },
+          {
+            "cinema": "ODEON Liverpool One",
+            "cinema_id": "560",
+            "time": "15:40",
+            "formats": [
+              "English",
+              "Malayalam"
+            ],
+            "showtime_id": "560-144631",
+            "seats": {
+              "sold": 127,
+              "total": 176,
+              "available": 49
+            },
+            "source": "fresh",
+            "price": 11.99
+          },
+          {
+            "cinema": "ODEON Liverpool One",
+            "cinema_id": "560",
+            "time": "19:40",
+            "formats": [
+              "English",
+              "Malayalam"
+            ],
+            "showtime_id": "560-144632",
+            "seats": {
+              "sold": 119,
+              "total": 176,
+              "available": 57
+            },
+            "source": "fresh",
+            "price": 11.99
+          },
+          {
+            "cinema": "ODEON Liverpool Switch Island",
+            "cinema_id": "522",
+            "time": "15:40",
+            "formats": [
+              "English",
+              "Malayalam",
+              "LUXE"
+            ],
+            "showtime_id": "522-117903",
+            "seats": {
+              "sold": 41,
+              "total": 47,
+              "available": 6
+            },
+            "source": "fresh",
+            "price": 11.5
+          },
+          {
+            "cinema": "ODEON Liverpool Switch Island",
+            "cinema_id": "522",
+            "time": "19:40",
+            "formats": [
+              "English",
+              "Malayalam",
+              "LUXE"
+            ],
+            "showtime_id": "522-117902",
+            "seats": {
+              "sold": 37,
+              "total": 47,
+              "available": 10
+            },
+            "source": "fresh",
+            "price": 11.5
+          },
+          {
+            "cinema": "ODEON Manchester Great Northern",
+            "cinema_id": "856",
+            "time": "15:45",
+            "formats": [
+              "English",
+              "Malayalam"
+            ],
+            "showtime_id": "856-114804",
+            "seats": {
+              "sold": 17,
+              "total": 156,
+              "available": 139
+            },
+            "source": "fresh",
+            "price": 5.99
+          },
+          {
+            "cinema": "ODEON Manchester Great Northern",
+            "cinema_id": "856",
+            "time": "19:45",
+            "formats": [
+              "English",
+              "Malayalam"
+            ],
+            "showtime_id": "856-114805",
+            "seats": {
+              "sold": 22,
+              "total": 156,
+              "available": 134
+            },
+            "source": "fresh",
+            "price": 5.99
+          },
+          {
+            "cinema": "ODEON Metrocentre",
+            "cinema_id": "980",
+            "time": "19:40",
+            "formats": [
+              "English",
+              "Malayalam"
+            ],
+            "showtime_id": "980-118513",
+            "seats": {
+              "sold": 17,
+              "total": 79,
+              "available": 62
+            },
+            "source": "fresh",
+            "price": 6.99
+          },
+          {
+            "cinema": "ODEON Middlesbrough",
+            "cinema_id": "395",
+            "time": "18:00",
+            "formats": [
+              "English",
+              "Malayalam"
+            ],
+            "showtime_id": "395-31696",
+            "seats": {
+              "sold": 43,
+              "total": 51,
+              "available": 8
+            },
+            "source": "fresh",
+            "price": 6.95
+          },
+          {
+            "cinema": "ODEON Milton Keynes Stadium",
+            "cinema_id": "849",
+            "time": "19:45",
+            "formats": [
+              "English",
+              "Malayalam"
+            ],
+            "showtime_id": "849-108527",
+            "seats": {
+              "sold": 21,
+              "total": 130,
+              "available": 109
+            },
+            "source": "fresh",
+            "price": 13.49
+          },
+          {
+            "cinema": "ODEON Norwich",
+            "cinema_id": "957",
+            "time": "19:30",
+            "formats": [
+              "English",
+              "Malayalam"
+            ],
+            "showtime_id": "957-128168",
+            "seats": {
+              "sold": 50,
+              "total": 55,
+              "available": 5
+            },
+            "source": "fresh",
+            "price": 6.99
+          },
+          {
+            "cinema": "ODEON Preston",
+            "cinema_id": "925",
+            "time": "15:00",
+            "formats": [
+              "English",
+              "Malayalam"
+            ],
+            "showtime_id": "925-85667",
+            "seats": {
+              "sold": 48,
+              "total": 167,
+              "available": 119
+            },
+            "source": "fresh",
+            "price": 4.99
+          },
+          {
+            "cinema": "ODEON Swansea",
+            "cinema_id": "920",
+            "time": "19:10",
+            "formats": [
+              "English",
+              "Malayalam"
+            ],
+            "showtime_id": "920-84866",
+            "seats": {
+              "sold": 22,
+              "total": 138,
+              "available": 116
+            },
+            "source": "fresh",
+            "price": 4.99
+          },
+          {
+            "cinema": "ODEON Trafford Centre",
+            "cinema_id": "955",
+            "time": "12:15",
+            "formats": [
+              "English",
+              "Malayalam"
+            ],
+            "showtime_id": "955-201354",
+            "seats": {
+              "sold": 57,
+              "total": 138,
+              "available": 81
+            },
+            "source": "fresh",
+            "price": 11.99
+          },
+          {
+            "cinema": "ODEON Trafford Centre",
+            "cinema_id": "955",
+            "time": "16:15",
+            "formats": [
+              "English",
+              "Malayalam"
+            ],
+            "showtime_id": "955-201353",
+            "seats": {
+              "sold": 26,
+              "total": 138,
+              "available": 112
+            },
+            "source": "fresh",
+            "price": 11.99
+          },
+          {
+            "cinema": "ODEON Trafford Centre",
+            "cinema_id": "955",
+            "time": "20:15",
+            "formats": [
+              "English",
+              "Malayalam"
+            ],
+            "showtime_id": "955-200600",
+            "seats": {
+              "sold": 64,
+              "total": 138,
+              "available": 74
+            },
+            "source": "fresh",
+            "price": 11.99
+          },
+          {
+            "cinema": "ODEON Wimbledon",
+            "cinema_id": "555",
+            "time": "15:40",
+            "formats": [
+              "English",
+              "Malayalam"
+            ],
+            "showtime_id": "555-113347",
+            "seats": {
+              "sold": 8,
+              "total": 147,
+              "available": 139
+            },
+            "source": "fresh",
+            "price": 9.99
+          },
+          {
+            "cinema": "ODEON Wimbledon",
+            "cinema_id": "555",
+            "time": "19:40",
+            "formats": [
+              "English",
+              "Malayalam"
+            ],
+            "showtime_id": "555-113346",
+            "seats": {
+              "sold": 20,
+              "total": 147,
+              "available": 127
+            },
+            "source": "fresh",
+            "price": 9.99
+          }
+        ]
+      },
+      "thelight": {
+        "shows": 0,
+        "tickets": 0,
+        "capacity": 0,
+        "atp": 0.0,
+        "gross": 0.0,
+        "source_breakdown": {
+          "fresh": 0,
+          "advance_only": 0
+        },
+        "showtimes": []
+      },
+      "reel": {
+        "shows": 0,
+        "tickets": 0,
+        "capacity": 0,
+        "atp": 0.0,
+        "gross": 0.0,
+        "source_breakdown": {
+          "fresh": 0,
+          "advance_only": 0
+        },
+        "showtimes": []
+      },
+      "omniplex": {
+        "shows": 3,
+        "tickets": 54,
+        "capacity": 284,
+        "atp": 10.53,
+        "gross": 568.37,
+        "source_breakdown": {
+          "fresh": 3,
+          "advance_only": 0
+        },
+        "showtimes": [
+          {
+            "cinema": "Omniplex Ipswich",
+            "cinema_id": "OMP_IPSW",
+            "time": "10:40",
+            "formats": [
+              "2D"
+            ],
+            "showtime_id": "Omniplex:OMP_IPSW:2026-12-24:10:40:59285",
+            "seats": {
+              "sold": 10,
+              "total": 28,
+              "available": 18
+            },
+            "source": "fresh",
+            "price": 9.15
+          },
+          {
+            "cinema": "Omniplex Sutton Surrey",
+            "cinema_id": "OMP_SUTT",
+            "time": "15:10",
+            "formats": [
+              "2D"
+            ],
+            "showtime_id": "Omniplex:OMP_SUTT:2026-12-24:15:10:52166",
+            "seats": {
+              "sold": 29,
+              "total": 144,
+              "available": 115
+            },
+            "source": "fresh",
+            "price": 11.23
+          },
+          {
+            "cinema": "Omniplex Wigan",
+            "cinema_id": "OMP_WIGA",
+            "time": "15:00",
+            "formats": [
+              "2D"
+            ],
+            "showtime_id": "Omniplex:OMP_WIGA:2026-12-24:15:00:40234",
+            "seats": {
+              "sold": 15,
+              "total": 112,
+              "available": 97
+            },
+            "source": "fresh",
+            "price": 10.08
+          }
+        ]
+      },
+      "combined": {
+        "shows": 71,
+        "tickets": 3969,
+        "capacity": 12364,
+        "gross": 34363.98,
+        "atp": 8.66,
+        "source_breakdown": {
+          "fresh": 71,
+          "advance_only": 0
+        }
+      }
+    },
+    "Dada (2026)": {
+      "slug": "dada-2026",
+      "title": "Dada (2026)",
+      "vue": {
+        "shows": 0,
+        "tickets": 0,
+        "capacity": 0,
+        "atp": 0.0,
+        "gross": 0.0,
+        "source_breakdown": {
+          "fresh": 0,
+          "advance_only": 0
+        },
+        "showtimes": []
+      },
+      "cineworld": {
+        "shows": 17,
+        "tickets": 480,
+        "capacity": 2473,
+        "atp": 8.0,
+        "gross": 3840.0,
+        "source_breakdown": {
+          "fresh": 17,
+          "advance_only": 0
+        },
+        "showtimes": [
+          {
+            "cinema": "Cineworld Birmingham Broad Street",
+            "time": "19:40",
+            "formats": [],
+            "showtime_id": "044-277216",
+            "seats": {
+              "sold": 55,
+              "total": 151
+            },
+            "estimated_price": 8.0,
+            "source": "fresh"
+          },
+          {
+            "cinema": "Cineworld London - Feltham",
+            "time": "18:40",
+            "formats": [],
+            "showtime_id": "023-320950",
+            "seats": {
+              "sold": 1,
+              "total": 90
+            },
+            "estimated_price": 8.0,
+            "source": "fresh"
+          },
+          {
+            "cinema": "Cineworld London - Hounslow",
+            "time": "12:40",
+            "formats": [],
+            "showtime_id": "118-68807",
+            "seats": {
+              "sold": 16,
+              "total": 84
+            },
+            "estimated_price": 8.0,
+            "source": "fresh"
+          },
+          {
+            "cinema": "Cineworld London - Hounslow",
+            "time": "18:30",
+            "formats": [],
+            "showtime_id": "118-71189",
+            "seats": {
+              "sold": 39,
+              "total": 188
+            },
+            "estimated_price": 8.0,
+            "source": "fresh"
+          },
+          {
+            "cinema": "Cineworld London - Hounslow",
+            "time": "20:10",
+            "formats": [],
+            "showtime_id": "118-71179",
+            "seats": {
+              "sold": 35,
+              "total": 156
+            },
+            "estimated_price": 8.0,
+            "source": "fresh"
+          },
+          {
+            "cinema": "Cineworld London - Ilford",
+            "time": "11:50",
+            "formats": [],
+            "showtime_id": "060-237011",
+            "seats": {
+              "sold": 32,
+              "total": 191
+            },
+            "estimated_price": 8.0,
+            "source": "fresh"
+          },
+          {
+            "cinema": "Cineworld London - Ilford",
+            "time": "15:40",
+            "formats": [],
+            "showtime_id": "060-237012",
+            "seats": {
+              "sold": 30,
+              "total": 191
+            },
+            "estimated_price": 8.0,
+            "source": "fresh"
+          },
+          {
+            "cinema": "Cineworld London - Ilford",
+            "time": "18:30",
+            "formats": [],
+            "showtime_id": "060-237004",
+            "seats": {
+              "sold": 40,
+              "total": 180
+            },
+            "estimated_price": 8.0,
+            "source": "fresh"
+          },
+          {
+            "cinema": "Cineworld London - Ilford",
+            "time": "19:30",
+            "formats": [],
+            "showtime_id": "060-237013",
+            "seats": {
+              "sold": 64,
+              "total": 191
+            },
+            "estimated_price": 8.0,
+            "source": "fresh"
+          },
+          {
+            "cinema": "Cineworld London - South Ruislip",
+            "time": "18:50",
+            "formats": [],
+            "showtime_id": "106-140725",
+            "seats": {
+              "sold": 6,
+              "total": 61
+            },
+            "estimated_price": 8.0,
+            "source": "fresh"
+          },
+          {
+            "cinema": "Cineworld London - Wembley",
+            "time": "15:10",
+            "formats": [],
+            "showtime_id": "082-174969",
+            "seats": {
+              "sold": 5,
+              "total": 117
+            },
+            "estimated_price": 8.0,
+            "source": "fresh"
+          },
+          {
+            "cinema": "Cineworld Luton",
+            "time": "11:00",
+            "formats": [],
+            "showtime_id": "030-229328",
+            "seats": {
+              "sold": 8,
+              "total": 114
+            },
+            "estimated_price": 8.0,
+            "source": "fresh"
+          },
+          {
+            "cinema": "Cineworld Luton",
+            "time": "15:00",
+            "formats": [],
+            "showtime_id": "030-229329",
+            "seats": {
+              "sold": 12,
+              "total": 114
+            },
+            "estimated_price": 8.0,
+            "source": "fresh"
+          },
+          {
+            "cinema": "Cineworld Luton",
+            "time": "18:50",
+            "formats": [],
+            "showtime_id": "030-229330",
+            "seats": {
+              "sold": 13,
+              "total": 114
+            },
+            "estimated_price": 8.0,
+            "source": "fresh"
+          },
+          {
+            "cinema": "Cineworld Luton",
+            "time": "20:00",
+            "formats": [],
+            "showtime_id": "030-229332",
+            "seats": {
+              "sold": 34,
+              "total": 210
+            },
+            "estimated_price": 8.0,
+            "source": "fresh"
+          },
+          {
+            "cinema": "Cineworld Milton Keynes",
+            "time": "19:45",
+            "formats": [],
+            "showtime_id": "042-357815",
+            "seats": {
+              "sold": 41,
+              "total": 192
+            },
+            "estimated_price": 8.0,
+            "source": "fresh"
+          },
+          {
+            "cinema": "Cineworld Newcastle upon Tyne",
+            "time": "19:30",
+            "formats": [],
+            "showtime_id": "105-202056",
+            "seats": {
+              "sold": 49,
+              "total": 129
+            },
+            "estimated_price": 8.0,
+            "source": "fresh"
+          }
+        ]
+      },
+      "showcase": {
+        "shows": 0,
+        "tickets": 0,
+        "capacity": 0,
+        "atp": 0.0,
+        "gross": 0.0,
+        "source_breakdown": {
+          "fresh": 0,
+          "advance_only": 0
+        },
+        "showtimes": []
+      },
+      "odeon": {
+        "shows": 9,
+        "tickets": 322,
+        "capacity": 683,
+        "atp": 10.55,
+        "gross": 3397.96,
+        "source_breakdown": {
+          "fresh": 9,
+          "advance_only": 0
+        },
+        "showtimes": [
+          {
+            "cinema": "ODEON Coventry",
+            "cinema_id": "040",
+            "time": "19:10",
+            "formats": [
+              "English",
+              "Telugu"
+            ],
+            "showtime_id": "040-86709",
+            "seats": {
+              "sold": 115,
+              "total": 137,
+              "available": 22
+            },
+            "source": "fresh",
+            "price": 11.99
+          },
+          {
+            "cinema": "ODEON Greenwich",
+            "cinema_id": "963",
+            "time": "19:40",
+            "formats": [
+              "English",
+              "Telugu"
+            ],
+            "showtime_id": "963-132213",
+            "seats": {
+              "sold": 9,
+              "total": 49,
+              "available": 40
+            },
+            "source": "fresh",
+            "price": 11.99
+          },
+          {
+            "cinema": "ODEON Leeds Bradford",
+            "cinema_id": "484",
+            "time": "18:10",
+            "formats": [
+              "English",
+              "Telugu",
+              "LUXE"
+            ],
+            "showtime_id": "484-123500",
+            "seats": {
+              "sold": 6,
+              "total": 44,
+              "available": 38
+            },
+            "source": "fresh",
+            "price": 11.5
+          },
+          {
+            "cinema": "ODEON Leicester",
+            "cinema_id": "505",
+            "time": "15:30",
+            "formats": [
+              "English",
+              "Telugu",
+              "LUXE"
+            ],
+            "showtime_id": "505-117854",
+            "seats": {
+              "sold": 36,
+              "total": 38,
+              "available": 2
+            },
+            "source": "fresh",
+            "price": 9.5
+          },
+          {
+            "cinema": "ODEON Leicester",
+            "cinema_id": "505",
+            "time": "19:35",
+            "formats": [
+              "English",
+              "Telugu",
+              "LUXE"
+            ],
+            "showtime_id": "505-118035",
+            "seats": {
+              "sold": 36,
+              "total": 38,
+              "available": 2
+            },
+            "source": "fresh",
+            "price": 9.5
+          },
+          {
+            "cinema": "ODEON Middlesbrough",
+            "cinema_id": "395",
+            "time": "14:00",
+            "formats": [
+              "English",
+              "Telugu"
+            ],
+            "showtime_id": "395-31697",
+            "seats": {
+              "sold": 48,
+              "total": 51,
+              "available": 3
+            },
+            "source": "fresh",
+            "price": 6.95
+          },
+          {
+            "cinema": "ODEON Peterborough",
+            "cinema_id": "998",
+            "time": "19:30",
+            "formats": [
+              "English",
+              "Telugu"
+            ],
+            "showtime_id": "998-32710",
+            "seats": {
+              "sold": 32,
+              "total": 39,
+              "available": 7
+            },
+            "source": "fresh",
+            "price": 14.5
+          },
+          {
+            "cinema": "ODEON Preston",
+            "cinema_id": "925",
+            "time": "18:50",
+            "formats": [
+              "English",
+              "Telugu"
+            ],
+            "showtime_id": "925-85668",
+            "seats": {
+              "sold": 17,
+              "total": 150,
+              "available": 133
+            },
+            "source": "fresh",
+            "price": 4.99
+          },
+          {
+            "cinema": "ODEON Trafford Centre",
+            "cinema_id": "955",
+            "time": "19:45",
+            "formats": [
+              "English",
+              "Telugu"
+            ],
+            "showtime_id": "955-200596",
+            "seats": {
+              "sold": 23,
+              "total": 137,
+              "available": 114
+            },
+            "source": "fresh",
+            "price": 11.99
+          }
+        ]
+      },
+      "thelight": {
+        "shows": 0,
+        "tickets": 0,
+        "capacity": 0,
+        "atp": 0.0,
+        "gross": 0.0,
+        "source_breakdown": {
+          "fresh": 0,
+          "advance_only": 0
+        },
+        "showtimes": []
+      },
+      "reel": {
+        "shows": 0,
+        "tickets": 0,
+        "capacity": 0,
+        "atp": 0.0,
+        "gross": 0.0,
+        "source_breakdown": {
+          "fresh": 0,
+          "advance_only": 0
+        },
+        "showtimes": []
+      },
+      "omniplex": {
+        "shows": 0,
+        "tickets": 0,
+        "capacity": 0,
+        "atp": 0.0,
+        "gross": 0.0,
+        "source_breakdown": {
+          "fresh": 0,
+          "advance_only": 0
+        },
+        "showtimes": []
+      },
+      "combined": {
+        "shows": 26,
+        "tickets": 802,
+        "capacity": 3156,
+        "gross": 7237.96,
+        "atp": 9.02,
+        "source_breakdown": {
+          "fresh": 26,
+          "advance_only": 0
+        }
+      }
+    }
+  }
+}
