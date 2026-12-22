@@ -2,39 +2,39 @@
   "HO00011697": {
     "movieName": "Athimanoharam (Malayalam, Eng Sub)",
     "slug": "athimanoharam",
-    "totalShows": 38,
-    "totalSeats": 3337,
-    "totalSold": 919,
+    "totalShows": 60,
+    "totalSeats": 5808,
+    "totalSold": 987,
     "days": {
       "2026-12-26": {
         "shows": 5,
         "seats": 439,
-        "sold": 135,
-        "occupancy": 30.751708428246015
+        "sold": 142,
+        "occupancy": 32.346241457858774
       },
       "2026-12-27": {
         "shows": 4,
         "seats": 371,
-        "sold": 78,
-        "occupancy": 21.024258760107816
-      },
-      "2026-12-24": {
-        "shows": 8,
-        "seats": 639,
-        "sold": 335,
-        "occupancy": 52.42566510172144
+        "sold": 84,
+        "occupancy": 22.641509433962266
       },
       "2026-12-25": {
-        "shows": 8,
-        "seats": 704,
-        "sold": 265,
-        "occupancy": 37.64204545454545
+        "shows": 12,
+        "seats": 1206,
+        "sold": 286,
+        "occupancy": 23.71475953565506
+      },
+      "2026-12-24": {
+        "shows": 12,
+        "seats": 1200,
+        "sold": 364,
+        "occupancy": 30.333333333333336
       },
       "2026-12-28": {
         "shows": 5,
         "seats": 431,
-        "sold": 33,
-        "occupancy": 7.65661252900232
+        "sold": 38,
+        "occupancy": 8.816705336426914
       },
       "2026-12-29": {
         "shows": 4,
@@ -42,65 +42,149 @@
         "sold": 67,
         "occupancy": 18.662952646239557
       },
+      "2026-12-31": {
+        "shows": 2,
+        "seats": 136,
+        "sold": 0,
+        "occupancy": 0.0
+      },
       "2026-12-30": {
         "shows": 4,
         "seats": 394,
         "sold": 6,
         "occupancy": 1.5228426395939088
+      },
+      "2027-01-01": {
+        "shows": 2,
+        "seats": 212,
+        "sold": 0,
+        "occupancy": 0.0
+      },
+      "2027-01-02": {
+        "shows": 2,
+        "seats": 212,
+        "sold": 0,
+        "occupancy": 0.0
+      },
+      "2027-01-03": {
+        "shows": 2,
+        "seats": 212,
+        "sold": 0,
+        "occupancy": 0.0
+      },
+      "2027-01-04": {
+        "shows": 2,
+        "seats": 212,
+        "sold": 0,
+        "occupancy": 0.0
+      },
+      "2027-01-05": {
+        "shows": 2,
+        "seats": 212,
+        "sold": 0,
+        "occupancy": 0.0
+      },
+      "2027-01-06": {
+        "shows": 2,
+        "seats": 212,
+        "sold": 0,
+        "occupancy": 0.0
       }
     },
-    "occupancy": 27.539706323044648
+    "occupancy": 16.99380165289256
   },
   "HO00011253": {
     "movieName": "King (Hindi, Eng Sub)",
     "slug": "king-hindi",
-    "totalShows": 706,
-    "totalSeats": 79416,
-    "totalSold": 14328,
+    "totalShows": 770,
+    "totalSeats": 88657,
+    "totalSold": 14832,
     "days": {
       "2026-12-24": {
         "shows": 124,
         "seats": 13969,
-        "sold": 5928,
-        "occupancy": 42.436824396878805
+        "sold": 6074,
+        "occupancy": 43.48199584794903
       },
       "2026-12-25": {
-        "shows": 151,
-        "seats": 17702,
-        "sold": 3815,
-        "occupancy": 21.55123714834482
+        "shows": 152,
+        "seats": 17784,
+        "sold": 3946,
+        "occupancy": 22.188484030589294
       },
       "2026-12-26": {
         "shows": 91,
-        "seats": 10093,
-        "sold": 1675,
-        "occupancy": 16.59566035866442
+        "seats": 10109,
+        "sold": 1775,
+        "occupancy": 17.558611138589374
       },
       "2026-12-27": {
         "shows": 89,
-        "seats": 9768,
-        "sold": 1256,
-        "occupancy": 12.858312858312859
+        "seats": 9784,
+        "sold": 1298,
+        "occupancy": 13.266557645134913
       },
       "2026-12-28": {
         "shows": 84,
-        "seats": 9323,
-        "sold": 659,
-        "occupancy": 7.068540169473346
+        "seats": 9339,
+        "sold": 680,
+        "occupancy": 7.281293500374772
       },
       "2026-12-29": {
         "shows": 85,
-        "seats": 9372,
-        "sold": 818,
-        "occupancy": 8.728126333760136
+        "seats": 9388,
+        "sold": 874,
+        "occupancy": 9.309757136770346
       },
       "2026-12-30": {
         "shows": 82,
-        "seats": 9189,
-        "sold": 177,
-        "occupancy": 1.9262161279791055
+        "seats": 9205,
+        "sold": 185,
+        "occupancy": 2.009777294948398
+      },
+      "2026-12-31": {
+        "shows": 9,
+        "seats": 1185,
+        "sold": 0,
+        "occupancy": 0.0
+      },
+      "2027-01-01": {
+        "shows": 9,
+        "seats": 1316,
+        "sold": 0,
+        "occupancy": 0.0
+      },
+      "2027-01-02": {
+        "shows": 9,
+        "seats": 1316,
+        "sold": 0,
+        "occupancy": 0.0
+      },
+      "2027-01-03": {
+        "shows": 9,
+        "seats": 1316,
+        "sold": 0,
+        "occupancy": 0.0
+      },
+      "2027-01-04": {
+        "shows": 9,
+        "seats": 1298,
+        "sold": 0,
+        "occupancy": 0.0
+      },
+      "2027-01-05": {
+        "shows": 9,
+        "seats": 1324,
+        "sold": 0,
+        "occupancy": 0.0
+      },
+      "2027-01-06": {
+        "shows": 9,
+        "seats": 1324,
+        "sold": 0,
+        "occupancy": 0.0
       }
     },
-    "occupancy": 18.041704442429737
+    "occupancy": 16.729643457369413
   }
 }
