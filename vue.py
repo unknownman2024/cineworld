@@ -2,8 +2,9 @@
 """
 Vue UK — "King" (2026) — 2026-12-24
 
-Cloudflare Turnstile handled by cfts-solver on 403.
-curl_cffi does all subsequent HTTP (TLS fingerprint preserved).
+Flicks removed. "King" hardcoded. No /auth/token call — Vue data endpoints
+are readable with a fingerprinted session alone. turnstile-curl is an
+optional fallback if a 403 interstitial ever appears.
 """
 
 import json
@@ -15,7 +16,6 @@ from collections import defaultdict
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from typing import Any, Dict, List, Optional, Tuple, Set
 
-import cfts_solver
 from curl_cffi import requests as cffi_requests
 
 # ─── config ────────────────────────────────────────────────────────────────
@@ -29,6 +29,10 @@ TARGET_MOVIE = {
 }
 
 MAX_WORKERS = 8
+
+# Optional: set PEAK_API_KEY to enable turnstile-curl fallback on 403.
+# Free key at https://peak.fo — 1,000 solves included.
+PEAK_API_KEY = os.getenv("PEAK_API_KEY")
 
 IMPERSONATE_CANDIDATES = ("chrome131", "chrome124", "chrome120", "chrome")
 
@@ -44,6 +48,7 @@ BASE_HEADERS = {
 SESSION: Optional[cffi_requests.Session] = None
 
 
+# ─── safe price parser ────────────────────────────────────────────────────
 def safe_price(raw: Any) -> float:
     if raw is None:
         return 0.0
@@ -60,6 +65,7 @@ def safe_price(raw: Any) -> float:
         return 0.0
 
 
+# ─── session factory ──────────────────────────────────────────────────────
 def make_session() -> cffi_requests.Session:
     last_err = None
     for target in IMPERSONATE_CANDIDATES:
@@ -74,44 +80,51 @@ def make_session() -> cffi_requests.Session:
     raise RuntimeError(f"No supported impersonate target. Last error: {last_err}")
 
 
-def solve_turnstile_if_needed(url: str, resp: Any) -> None:
-    """If resp looks like a Cloudflare challenge, solve it once and apply clearance."""
-    if not cfts_solver.is_challenged(resp.headers, resp.text):
-        return
-    print("  ▸ Cloudflare Turnstile detected — solving (one-time browser) …")
-    clearance = cfts_solver.solve_challenge(url)
-    clearance.apply(SESSION)
-    print("  ✓ Turnstile clearance applied to session")
+# ─── optional Turnstile fallback ──────────────────────────────────────────
+def try_turnstile_fallback(url: str, resp: Any) -> bool:
+    """If resp is a Cloudflare challenge and PEAK_API_KEY is set, solve once."""
+    if not PEAK_API_KEY:
+        return False
+    try:
+        from turnstile_curl import solve
+    except ImportError:
+        print("  · turnstile-curl not installed (pip install turnstile-curl)")
+        return False
+
+    # Check for Cloudflare interstitial markers
+    text = resp.text or ""
+    headers = resp.headers or {}
+    if not (
+        "cf-chl" in str(headers).lower()
+        or "Just a moment" in text
+        or "Checking your browser" in text
+        or "turnstile" in text.lower()
+    ):
+        return False
+
+    print("  ▸ Cloudflare challenge detected — solving via turnstile-curl …")
+    try:
+        token = solve(url)  # reads PEAK_API_KEY from env
+        # Inject the token as a cookie and retry
+        SESSION.cookies.set("cf_clearance", token, domain=".myvue.com", path="/")
+        print("  ✓ cf_clearance injected")
+        return True
+    except Exception as exc:
+        print(f"  · turnstile-curl failed: {exc}")
+        return False
 
 
-def acquire_guest_token() -> str:
-    """POST /auth/token; solve Turnstile on 403, then retry."""
+# ─── Vue API helpers ─────────────────────────────────────────────────────
+def vue_get(path: str, retry_with_turnstile: bool = True) -> Dict[str, Any]:
+    """GET a Vue API path. No token is required for read endpoints."""
     assert SESSION is not None
-    url = f"{VUE_API}/auth/token"
-    print(f"  ▸ POST {url}")
+    url = f"{VUE_API}{path}"
+    r = SESSION.get(url, headers=BASE_HEADERS, timeout=20)
 
-    r = SESSION.post(url, headers={**BASE_HEADERS, "Content-Length": "0"}, timeout=30)
+    if r.status_code == 403 and retry_with_turnstile:
+        if try_turnstile_fallback(url, r):
+            r = SESSION.get(url, headers=BASE_HEADERS, timeout=20)
 
-    # 403 → likely Turnstile interstitial
-    if r.status_code == 403:
-        print("  · 403 from token endpoint — checking for Turnstile …")
-        solve_turnstile_if_needed(url, r)
-        # Retry once with clearance cookies now in SESSION
-        r = SESSION.post(url, headers={**BASE_HEADERS, "Content-Length": "0"}, timeout=30)
-
-    r.raise_for_status()
-
-    token = SESSION.cookies.get("microservicesToken")
-    if not token:
-        raise RuntimeError(f"No microservicesToken after POST; status={r.status_code}")
-    print(f"  ✓ microservicesToken acquired ({len(token)} chars)")
-    return token
-
-
-# ─── Vue API helpers (unchanged from prior version) ─────────────────────
-def vue_get(path: str) -> Dict[str, Any]:
-    assert SESSION is not None
-    r = SESSION.get(f"{VUE_API}{path}", headers=BASE_HEADERS, timeout=20)
     r.raise_for_status()
     return r.json()
 
@@ -200,13 +213,6 @@ def main() -> int:
     print("\n▸ creating HTTP session …")
     SESSION = make_session()
     SESSION.headers.update(BASE_HEADERS)
-
-    print("\n▸ bootstrapping guest token …")
-    try:
-        acquire_guest_token()
-    except Exception as exc:
-        print(f"✗ token acquisition failed: {exc}")
-        return 1
 
     print("\n▸ fetching Vue cinema directory …")
     cinemas = fetch_all_cinemas()
