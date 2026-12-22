@@ -33,6 +33,10 @@ MAX_WORKERS = 8
 # Optional: install cfts-solver if Cloudflare ever challenges the token call.
 USE_CFTS_FALLBACK = os.getenv("USE_CFTS_FALLBACK", "0") == "1"
 
+# Fingerprint preference order. chrome131 needs curl_cffi>=0.8.0;
+# older versions fall back to chrome124, then to the generic "chrome" alias.
+IMPERSONATE_CANDIDATES = ("chrome131", "chrome124", "chrome120", "chrome")
+
 BASE_HEADERS = {
     "Accept": "application/json, text/plain, */*",
     "Accept-Language": "en-GB,en;q=0.9",
@@ -61,6 +65,29 @@ def safe_price(raw: Any) -> float:
         return float(cleaned)
     except ValueError:
         return 0.0
+
+
+# ─── session factory with fingerprint fallback ────────────────────────────
+def make_session() -> cffi_requests.Session:
+    """Try impersonation candidates in order; use the first one that works."""
+    last_err: Optional[Exception] = None
+    for target in IMPERSONATE_CANDIDATES:
+        try:
+            sess = cffi_requests.Session(impersonate=target)
+            # Trigger fingerprint validation early by making a request.
+            # A plain HEAD is cheap and will surface "not supported" immediately.
+            sess.get(f"{VUE_BASE}/", timeout=15)
+            print(f"  ✓ session created with impersonate={target!r}")
+            return sess
+        except Exception as exc:
+            last_err = exc
+            print(f"  · impersonate={target!r} unavailable: {exc}")
+            continue
+
+    raise RuntimeError(
+        f"No supported impersonate target in {IMPERSONATE_CANDIDATES}. "
+        f"Upgrade curl_cffi (pip install 'curl_cffi>=0.8.0'). Last error: {last_err}"
+    )
 
 
 # ─── guest token bootstrap ────────────────────────────────────────────────
@@ -93,7 +120,11 @@ def acquire_guest_token() -> str:
             if cfts_solver.is_challenged(r.headers, r.text):
                 clearance = cfts_solver.solve_challenge(url)
                 clearance.apply(SESSION)
-                r = SESSION.post(url, headers={**BASE_HEADERS, "Content-Length": "0"}, timeout=30)
+                r = SESSION.post(
+                    url,
+                    headers={**BASE_HEADERS, "Content-Length": "0"},
+                    timeout=30,
+                )
                 r.raise_for_status()
                 token = SESSION.cookies.get("microservicesToken")
                 if token:
@@ -106,7 +137,7 @@ def acquire_guest_token() -> str:
 
     raise RuntimeError(
         "Could not obtain microservicesToken. "
-        "Response status: {r.status_code}; first 200 chars: {r.text[:200]!r}"
+        f"Response status: {r.status_code}; first 200 chars: {r.text[:200]!r}"
     )
 
 
@@ -224,7 +255,12 @@ def main() -> int:
     t_start = time.time()
 
     # ── Create session with browser-grade TLS fingerprint ─────────────
-    SESSION = cffi_requests.Session(impersonate="chrome131")
+    print("\n▸ creating HTTP session …")
+    try:
+        SESSION = make_session()
+    except Exception as exc:
+        print(f"✗ session creation failed: {exc}")
+        return 1
     SESSION.headers.update(BASE_HEADERS)
 
     # ── Guest token ───────────────────────────────────────────────────
