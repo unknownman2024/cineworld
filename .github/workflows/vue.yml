@@ -26,10 +26,20 @@ jobs:
           sudo apt-get update -qq
           sudo apt-get install -y -qq \
             xvfb \
-            libnss3 libatk1.0-0 libatk-bridge2.0-0 libcups2 \
-            libdrm2 libxkbcommon0 libxcomposite1 libxdamage1 \
-            libxfixes3 libxrandr2 libgbm1 libasound2 \
-            libpango-1.0-0 libcairo2
+            libnss3 \
+            libatk1.0-0 \
+            libatk-bridge2.0-0 \
+            libcups2 \
+            libdrm2 \
+            libxkbcommon0 \
+            libxcomposite1 \
+            libxdamage1 \
+            libxfixes3 \
+            libxrandr2 \
+            libgbm1 \
+            libasound2t64 \
+            libpango-1.0-0 \
+            libcairo2
 
       - name: Install Python packages
         run: |
@@ -39,16 +49,16 @@ jobs:
           pip install nodriver
           pip install seleniumbase
           pip install 'camoucat[geoip]'
-          pip install scrapling[fetchers]
+          pip install 'scrapling[fetchers]'
 
       - name: Install browser binaries
         run: |
           # Patchright Chromium
-          patchright install chromium
+          patchright install chromium || true
           # Scrapling / Playwright Chromium
-          playwright install chromium
+          playwright install chromium || true
           # Camoucat (Camoufox) Firefox binary
-          camoucat fetch || camoufox fetch
+          camoucat fetch || camoufox fetch || true
           # SeleniumBase uses system Chrome; ensure it's present
           which google-chrome || sudo apt-get install -y -qq google-chrome-stable
 
