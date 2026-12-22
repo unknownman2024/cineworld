@@ -84,7 +84,7 @@ TARGET_DATE = os.environ.get("TARGET_DATE") or (
 ).strftime("%Y-%m-%d")
 
 OUTPUT_DIR = "data/advance"
-TOP_N_MOVIES = 1099
+TOP_N_MOVIES = 1000
 
 FLICKS_BASE = "https://www.flicks.co.uk"
 FLICKS_GENRE = f"{FLICKS_BASE}/genre/bollywood-indian-cinema/"
@@ -1772,8 +1772,41 @@ def _discover_from_flicks_mirrors_and_showcase(limit: int) -> Tuple[List[Dict[st
     for item in [*mirror_now, *mirror_soon]:
         push(item)
 
+    ordered = [
+        it for it in ordered
+        if not NON_INDIAN_EVENT_RE.search(f"{it['slug'].replace('-', ' ')} {it['title']}")
+    ]
     src = "+".join(used_sources) if used_sources else "none"
     return ordered[:limit], src
+
+
+NON_INDIAN_EVENT_RE = re.compile(
+    r"\b("
+    r"dune|avengers|hunger\s+games|hexed|behemoth|focker|ebenezer|how\s+to\s+rob\s+a\s+bank|"
+    r"you\s+can\s+see\s+everything|ray\s+gunn|zootropolis|zootopia|jumanji|wicked|moana|mufasa|"
+    r"avatar|toy\s+story|frozen|shrek|spider-?man|jurassic\s+world|superman|fantastic\s+four|"
+    r"thunderbolts|captain\s+america|snow\s+white|minecraft|lilo\s*&\s*stitch|how\s+to\s+train\s+your\s+dragon|"
+    r"met\s+opera|royal\s+opera|royal\s+ballet|nt\s+live|national\s+theatre|andre\s+rieu|"
+    r"peppa|baby\s+shark|cbeebies|panto|polar\s+express|home\s+alone|die\s+hard|elf|"
+    r"muppet\s+christmas|grinch|it'?s\s+a\s+wonderful\s+life|bollywoof|la\s+bayad|"
+    r"billy\s+bragg|bts\s+world\s+tour|live\s+viewing|secret\s+screaming|gladiator|paddington|"
+    r"nosferatu|kraven|sonic|wild\s+robot|conjuring|exorcist|evil\s+dead|scream\s+\d"
+    r")\b",
+    re.I,
+)
+
+
+def _extract_flicks_main_soup(html: str) -> BeautifulSoup:
+    """Scope Flicks genre HTML to <main> and strip footer/aside/nav/header/trending search modal."""
+    soup = BeautifulSoup(html, "html.parser")
+    main_el = soup.find("main")
+    root = main_el if main_el is not None else soup
+    for tag in root.select(
+        "footer, aside, nav, header, script, style, noscript, "
+        ".modal, .search-nav, .search-nav__trending, .footer, .footer-v6"
+    ):
+        tag.decompose()
+    return root
 
 
 def discover_top_movies(max_movies: Optional[int] = None,
@@ -1784,7 +1817,7 @@ def discover_top_movies(max_movies: Optional[int] = None,
     _LAST_DISCOVERY_SOURCE = "flicks_uk"
 
     movies_ordered: List[Dict[str, str]] = []
-    seen: Set[str] = set()
+    seen_idx: Dict[str, int] = {}
 
     if _FLICKS_ALL_DEAD and not _FLICKS_BOOTSTRAP_HTML:
         print("▸ Flicks UK blocked across all routes — skipping dead genre retries")
@@ -1807,25 +1840,30 @@ def discover_top_movies(max_movies: Optional[int] = None,
                 if _FLICKS_DIRECT_DEAD and _FLICKS_BYPARR_DIRECT_DEAD and not _FLICKS_GOOD_PROXIES:
                     break
                 continue
-            soup = BeautifulSoup(html, "html.parser")
-            for a in soup.select("a[href]"):
-                if len(movies_ordered) >= limit:
-                    break
+            root = _extract_flicks_main_soup(html)
+            for a in root.select("a[href]"):
                 href = urljoin(FLICKS_BASE, a["href"].strip())
                 m = re.match(r"^https?://(?:www\.)?flicks\.co\.uk/movie/([a-z0-9-]+)/?$", href)
                 if not m:
                     continue
                 slug = m.group(1)
-                if slug in NON_MOVIE_SLUGS or slug in seen:
+                if slug in NON_MOVIE_SLUGS:
                     continue
-                seen.add(slug)
-                title = " ".join(a.get_text(" ", strip=True).split()) or slug.replace("-", " ").title()
-                movies_ordered.append({"slug": slug, "title": title[:120]})
+                raw_text = " ".join(a.get_text(" ", strip=True).split())
+                if slug in seen_idx:
+                    if raw_text and len(raw_text) > 1:
+                        movies_ordered[seen_idx[slug]]["title"] = raw_text[:120]
+                    continue
                 if len(movies_ordered) >= limit:
-                    break
+                    continue
+                title = raw_text or slug.replace("-", " ").title()
+                if NON_INDIAN_EVENT_RE.search(f"{slug.replace('-', ' ')} {title}"):
+                    continue
+                seen_idx[slug] = len(movies_ordered)
+                movies_ordered.append({"slug": slug, "title": title[:120]})
             if len(movies_ordered) >= limit:
                 break
-            for a in soup.select('a[href*="page="]'):
+            for a in root.select('a[href*="page="]'):
                 nxt = urljoin(FLICKS_BASE, a["href"])
                 if nxt not in visited and nxt not in queue:
                     queue.append(nxt)
@@ -1996,6 +2034,8 @@ def _match_movie_fuzzy(
     threshold: float = 0.85,
 ) -> Optional[Dict[str, Any]]:
     """Return the best-matching movie dict from `movies` for a CinemaGuide title/key."""
+    if NON_INDIAN_EVENT_RE.search(f"{cg_title} {cg_key}"):
+        return None
     best_movie = None
     best_score = 0.0
     for m in movies:
@@ -7276,9 +7316,7 @@ def run_discovery_only(args):
     _start_watchdog()
     boot_ok = bootstrap_flicks()
 
-    discover_max = args.discover_max if args.discover_max is not None else (
-        100 if args.match else TOP_N_MOVIES
-    )
+    discover_max = args.discover_max if args.discover_max is not None else TOP_N_MOVIES
     max_pages = args.max_pages if args.max_pages is not None else (
         8 if args.match else FLICKS_MAX_PAGES
     )
@@ -7297,19 +7335,48 @@ def run_discovery_only(args):
             return 1
         print(f"▸ Filtered to {len(movies)} movie(s) matching '{args.match}'")
 
+    # Run CinemaGuide UK ONCE in discovery and embed matched sessions per movie
+    # so parallel shard runners don't duplicate CinemaGuide/Flicks calls.
+    cg_movies_data, cg_stats = scan_movies_via_cinemaguide(movies, TARGET_DATE)
+    showtimes_source = "cinemaguide_uk" if cg_movies_data else "flicks_fallback"
+    if cg_movies_data:
+        out_movies: List[Dict[str, Any]] = []
+        for md in cg_movies_data:
+            out_movies.append({
+                "slug": md["slug"],
+                "title": md["title"],
+                "cinemaguide_prefetched": True,
+                "cineworld_sessions": md.get("cineworld_sessions") or {},
+                "vue_sessions": md.get("vue_sessions") or {},
+                "showcase_sessions": md.get("showcase_sessions") or {},
+                "regions_found": md.get("regions_found") or ["cinemaguide-uk"],
+                "cinemaguide_matched_titles": md.get("cinemaguide_matched_titles") or [],
+            })
+        print(f"▸ Prepared {len(out_movies)} CinemaGuide-matched Indian shard(s) (1 movie per shard)")
+    else:
+        out_movies = movies
+        print(f"  ⚠ CinemaGuide UK matched 0 movies — keeping {len(out_movies)} discovered Indian title(s) for fallback/Trio/ODEON")
+
     payload = {
         "schema_version": 3,
         "target_date": TARGET_DATE,
         "generated_at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
         "discovery_source": _LAST_DISCOVERY_SOURCE,
+        "showtimes_source": showtimes_source,
+        "cinemaguide_stats": cg_stats,
         "match": args.match,
-        "movies": movies,
+        "movies": out_movies,
     }
     if args.output:
         Path(args.output).parent.mkdir(parents=True, exist_ok=True)
-        Path(args.output).write_text(json.dumps(payload, indent=2))
+        Path(args.output).write_text(json.dumps(payload, indent=2, ensure_ascii=False))
         print(f"\n  → movie list written to {args.output}")
-    print(f"\nMOVIES_JSON={json.dumps(payload)}")
+
+    compact_payload = {
+        **payload,
+        "movies": [{"slug": m["slug"], "title": m["title"]} for m in out_movies],
+    }
+    print(f"\nMOVIES_JSON={json.dumps(compact_payload)}")
     _WATCHDOG_STOP.set()
     return 0
 
@@ -7317,7 +7384,7 @@ def run_discovery_only(args):
 def run_shard(args):
     _start_watchdog()
 
-    movies: Optional[List[Dict[str, str]]] = None
+    movies: Optional[List[Dict[str, Any]]] = None
     if args.movies_file:
         raw = json.loads(Path(args.movies_file).read_text())
         movies = raw.get("movies", []) if isinstance(raw, dict) else raw
@@ -7354,26 +7421,44 @@ def run_shard(args):
     print(f"▸ Shard {args.shard}/{args.total_shards}: "
           f"{movie['title']} ({movie['slug']})")
 
-    bootstrap_flicks()
-    movies_data = scan_all_movies([movie])
+    if movie.get("cinemaguide_prefetched"):
+        cw_n = len(movie.get("cineworld_sessions") or {})
+        vue_n = len(movie.get("vue_sessions") or {})
+        sh_n = len(movie.get("showcase_sessions") or {})
+        print(f"  ✓ Using pre-fetched CinemaGuide UK sessions (CW={cw_n}, VUE={vue_n}, SH={sh_n}) — skipping Flicks/CG rescan")
+        movies_data = [{
+            "slug": movie["slug"],
+            "title": movie["title"],
+            "cineworld_sessions": dict(movie.get("cineworld_sessions") or {}),
+            "vue_sessions": dict(movie.get("vue_sessions") or {}),
+            "showcase_sessions": dict(movie.get("showcase_sessions") or {}),
+            "regions_found": list(movie.get("regions_found") or ["cinemaguide-uk"]),
+            "cinemaguide_matched_titles": list(movie.get("cinemaguide_matched_titles") or []),
+        }]
+    else:
+        bootstrap_flicks()
+        movies_data = scan_all_movies([movie])
 
     summaries = []
     if movies_data:
-        try:
-            global CW_GUEST_TOKEN
-            CW_GUEST_TOKEN = fetch_cineworld_guest_token()
-            enrich_cineworld_three_phase(movies_data)
-        except Exception as exc:
-            print(f"  ⚠ Cineworld enrichment failed: {exc}")
-        try:
-            bootstrap_vue()
-            enrich_vue_parallel(movies_data)
-        except Exception as exc:
-            print(f"  ⚠ Vue enrichment failed: {exc}")
-        try:
-            enrich_showcase_parallel(movies_data)
-        except Exception as exc:
-            print(f"  ⚠ Showcase enrichment failed: {exc}")
+        if any((info.get("cineworld_sessions") or {}) for info in movies_data):
+            try:
+                global CW_GUEST_TOKEN
+                CW_GUEST_TOKEN = fetch_cineworld_guest_token()
+                enrich_cineworld_three_phase(movies_data)
+            except Exception as exc:
+                print(f"  ⚠ Cineworld enrichment failed: {exc}")
+        if any((info.get("showcase_sessions") or {}) for info in movies_data):
+            try:
+                enrich_showcase_parallel(movies_data)
+            except Exception as exc:
+                print(f"  ⚠ Showcase enrichment failed: {exc}")
+        if any((info.get("vue_sessions") or {}) for info in movies_data):
+            try:
+                bootstrap_vue()
+                enrich_vue_parallel(movies_data)
+            except Exception as exc:
+                print(f"  ⚠ Vue enrichment failed (Byparr): {exc}")
         summaries = [compute_summary(info) for info in movies_data]
 
     payload = {
@@ -7466,19 +7551,6 @@ def run_combine(args):
 
     effective_include_extra = bool(args.odeon_include_extra or no_fresh_shards)
 
-    if not args.skip_odeon:
-        try:
-            print(f"\n▸ ODEON UK enrichment (single combine pass) …")
-            all_movies = enrich_odeon_into_movies(
-                all_movies,
-                TARGET_DATE,
-                match_filter=args.output_filter_match,
-                max_passes=args.odeon_retries,
-                include_extra=effective_include_extra,
-            )
-        except Exception as exc:
-            print(f"  ⚠ ODEON UK enrichment failed (keeping other chains): {exc}")
-
     if not args.skip_trio:
         try:
             print(f"\n▸ The Light + Reel + Omniplex UK enrichment (single combine pass) …")
@@ -7493,6 +7565,19 @@ def run_combine(args):
             )
         except Exception as exc:
             print(f"  ⚠ Trio (Light/Reel/Omniplex) enrichment failed (keeping other chains): {exc}")
+
+    if not args.skip_odeon:
+        try:
+            print(f"\n▸ ODEON UK enrichment (last, single combine pass) …")
+            all_movies = enrich_odeon_into_movies(
+                all_movies,
+                TARGET_DATE,
+                match_filter=args.output_filter_match,
+                max_passes=args.odeon_retries,
+                include_extra=effective_include_extra,
+            )
+        except Exception as exc:
+            print(f"  ⚠ ODEON UK enrichment failed (keeping other chains): {exc}")
 
     if seeded_keys:
         pruned = [
@@ -7671,7 +7756,7 @@ def run_full(args):
             for title, vs in vue_summaries.items():
                 if title in all_movies and vs.get("vue", {}).get("shows", 0) > 0:
                     all_movies[title]["vue"] = _merge_chain(all_movies[title].get("vue") or _recompute_chain([]), vs["vue"])
-                    all_movies[title]["combined"] = _combine_chain_totals({ck: all_movies[title].get(ck) or _recompute_chain([]) for ck in ALL_CHAIN_KEYS})
+                    all_movies[title]["combined"] = _combine_chain_totals(*(all_movies[title].get(ck) or _recompute_chain([]) for ck in ALL_CHAIN_KEYS))
         except Exception as exc:
             print(f"  ⚠ Vue enrichment failed (keeping other chains): {exc}")
 
@@ -7764,7 +7849,7 @@ def main():
                              "on title or slug (e.g. 'king')")
     parser.add_argument("--discover-max", type=int, default=None,
                         help="Max movies to collect during discovery "
-                             "(default: TOP_N, or 100 when --match is set)")
+                             "(default: TOP_N_MOVIES = 1000)")
     parser.add_argument("--max-pages", type=int, default=None,
                         help="Max Flicks genre pages to scan "
                              "(default: FLICKS_MAX_PAGES, or 8 when --match is set)")
