@@ -1,0 +1,128 @@
+name: "Custom Advance (UK)"
+
+on:
+  workflow_dispatch:
+    inputs:
+      target_date:
+        description: 'Target date (YYYY-MM-DD)'
+        required: true
+        type: string
+      movie_match:
+        description: 'Optional movie name/slug filter (case-insensitive substring, e.g. king)'
+        required: false
+        default: ''
+        type: string
+
+permissions:
+  contents: write
+
+concurrency:
+  group: custom-${{ github.ref }}-${{ inputs.target_date }}
+  cancel-in-progress: false
+
+jobs:
+  scrape:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - run: pip install -r requirements.txt
+
+      - name: Start Byparr (Camoufox CF bypass)
+        run: |
+          if docker run -d --name byparr --shm-size=1g -p 8191:8191 \
+            -e LOG_LEVEL=INFO \
+            ghcr.io/thephaseless/byparr:latest; then
+            for i in $(seq 1 90); do
+              if curl -sf http://localhost:8191/ >/dev/null 2>&1 || curl -sf http://localhost:8191/docs >/dev/null 2>&1; then
+                echo "✓ Byparr ready"
+                exit 0
+              fi
+              sleep 1
+            done
+            echo "⚠ Byparr did not become ready in time (will fall back to Patchright)"
+            docker logs byparr || true
+          else
+            echo "⚠ Byparr container failed to start (will fall back to Patchright)"
+          fi
+
+      - name: Install Chromium + Xvfb (Patchright fallback + ODEON Turnstile JWT)
+        run: |
+          sudo apt-get update && sudo apt-get install -y xvfb
+          python -m patchright install --with-deps chromium || python -m patchright install chromium
+
+      - name: "Run UK scraper (7 UK chains, single pass via Byparr + CinemaGuide UK + ODEON last)"
+        env:
+          BYPARR_URL: http://localhost:8191/v1
+          ODEON_JWT_FILE: data/jwttoken.json
+          ODEON_UK_OCAPI_TOKEN: ${{ secrets.ODEON_UK_OCAPI_TOKEN }}
+        run: |
+          set +e
+          export TARGET_DATE="${{ inputs.target_date }}"
+          echo "Target date: $TARGET_DATE"
+          mkdir -p data/advance
+          ARGS=(--mode full --mode-label custom --output data/advance --merge-from "data/advance")
+          MOVIE_MATCH="${{ inputs.movie_match }}"
+          if [ -n "$MOVIE_MATCH" ]; then
+            ARGS+=(--match "$MOVIE_MATCH" --output-filter-match "$MOVIE_MATCH")
+          fi
+          MAX_ATTEMPTS=3
+          for attempt in $(seq 1 $MAX_ATTEMPTS); do
+            echo "══════════ Attempt $attempt / $MAX_ATTEMPTS — custom ($TARGET_DATE) ══════════"
+            if command -v xvfb-run >/dev/null 2>&1; then
+              xvfb-run -a --server-args="-screen 0 1366x768x24" \
+                python main.py "${ARGS[@]}"
+            else
+              python main.py "${ARGS[@]}"
+            fi
+            rc=$?
+            case $rc in
+              0) echo "✓ Success on attempt $attempt"; exit 0 ;;
+              1) echo "✗ No data (rc=1) — not retrying"; exit 1 ;;
+              3) echo "✗ Auth/repo check failed (rc=3) — not retrying"; exit 3 ;;
+              2)
+                if [ $attempt -lt $MAX_ATTEMPTS ]; then
+                  wait=$((attempt * 30))
+                  echo "⚠ Push failed (rc=2) — retry in ${wait}s"
+                  sleep $wait
+                else
+                  echo "✗ Push failed after $MAX_ATTEMPTS attempts"; exit 2
+                fi
+                ;;
+              *)
+                if [ $attempt -lt $MAX_ATTEMPTS ]; then
+                  wait=$((attempt * 20))
+                  echo "⚠ Exit code $rc — retry in ${wait}s"
+                  sleep $wait
+                else
+                  echo "✗ Failed after $MAX_ATTEMPTS attempts (rc=$rc)"; exit $rc
+                fi
+                ;;
+            esac
+          done
+
+      - name: Commit final output
+        run: |
+          set -euo pipefail
+          export TARGET_DATE="${{ inputs.target_date }}"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/advance/
+          if [ -f data/jwttoken.json ]; then
+            git add data/jwttoken.json
+          fi
+          git diff --cached --quiet && exit 0
+          git commit -m "chore(custom): publish UK $TARGET_DATE"
+          for i in 1 2 3 4 5; do
+            git pull --rebase --autostash origin "${GITHUB_REF_NAME}" &&
+            git push origin "HEAD:${GITHUB_REF_NAME}" && exit 0
+            sleep $((i*3))
+          done
+          exit 1
