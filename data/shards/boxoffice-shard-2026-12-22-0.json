@@ -3,6 +3,227 @@
   "target_date": "2026-12-22",
   "shard": 0,
   "total_shards": 10,
-  "generated_at": "2026-12-22T12:07:11Z",
-  "movies": {}
+  "generated_at": "2026-12-22T12:23:28Z",
+  "movies": {
+    "Love Bite": {
+      "slug": "love-bite",
+      "title": "Love Bite",
+      "vue": {
+        "shows": 0,
+        "tickets": 0,
+        "capacity": 0,
+        "atp": 0.0,
+        "gross": 0.0,
+        "source_breakdown": {
+          "fresh": 0,
+          "advance_only": 0
+        },
+        "showtimes": []
+      },
+      "cineworld": {
+        "shows": 10,
+        "tickets": 60,
+        "capacity": 1268,
+        "atp": 8.0,
+        "gross": 480.0,
+        "source_breakdown": {
+          "fresh": 10,
+          "advance_only": 0
+        },
+        "showtimes": [
+          {
+            "cinema": "Cineworld London - Feltham",
+            "time": "16:20",
+            "formats": [],
+            "showtime_id": "023-320865",
+            "seats": {
+              "sold": 4,
+              "total": 105
+            },
+            "estimated_price": 8.0,
+            "source": "fresh"
+          },
+          {
+            "cinema": "Cineworld London - Feltham",
+            "time": "19:50",
+            "formats": [],
+            "showtime_id": "023-320914",
+            "seats": {
+              "sold": 2,
+              "total": 250
+            },
+            "estimated_price": 8.0,
+            "source": "fresh"
+          },
+          {
+            "cinema": "Cineworld London - Hounslow",
+            "time": "16:10",
+            "formats": [],
+            "showtime_id": "118-71133",
+            "seats": {
+              "sold": 1,
+              "total": 84
+            },
+            "estimated_price": 8.0,
+            "source": "fresh"
+          },
+          {
+            "cinema": "Cineworld London - Hounslow",
+            "time": "19:50",
+            "formats": [],
+            "showtime_id": "118-71134",
+            "seats": {
+              "sold": 9,
+              "total": 84
+            },
+            "estimated_price": 8.0,
+            "source": "fresh"
+          },
+          {
+            "cinema": "Cineworld London - Ilford",
+            "time": "16:10",
+            "formats": [],
+            "showtime_id": "060-237045",
+            "seats": {
+              "sold": 8,
+              "total": 116
+            },
+            "estimated_price": 8.0,
+            "source": "fresh"
+          },
+          {
+            "cinema": "Cineworld London - Ilford",
+            "time": "19:50",
+            "formats": [],
+            "showtime_id": "060-237046",
+            "seats": {
+              "sold": 8,
+              "total": 116
+            },
+            "estimated_price": 8.0,
+            "source": "fresh"
+          },
+          {
+            "cinema": "Cineworld London - South Ruislip",
+            "time": "12:40",
+            "formats": [],
+            "showtime_id": "106-140683",
+            "seats": {
+              "sold": 9,
+              "total": 49
+            },
+            "estimated_price": 8.0,
+            "source": "fresh"
+          },
+          {
+            "cinema": "Cineworld London - South Ruislip",
+            "time": "20:20",
+            "formats": [],
+            "showtime_id": "106-140643",
+            "seats": {
+              "sold": 13,
+              "total": 137
+            },
+            "estimated_price": 8.0,
+            "source": "fresh"
+          },
+          {
+            "cinema": "Cineworld London - Wembley",
+            "time": "20:10",
+            "formats": [],
+            "showtime_id": "082-174979",
+            "seats": {
+              "sold": 4,
+              "total": 117
+            },
+            "estimated_price": 8.0,
+            "source": "fresh"
+          },
+          {
+            "cinema": "Cineworld Luton",
+            "time": "19:30",
+            "formats": [],
+            "showtime_id": "030-229289",
+            "seats": {
+              "sold": 2,
+              "total": 210
+            },
+            "estimated_price": 8.0,
+            "source": "fresh"
+          }
+        ]
+      },
+      "showcase": {
+        "shows": 0,
+        "tickets": 0,
+        "capacity": 0,
+        "atp": 0.0,
+        "gross": 0.0,
+        "source_breakdown": {
+          "fresh": 0,
+          "advance_only": 0
+        },
+        "showtimes": []
+      },
+      "odeon": {
+        "shows": 0,
+        "tickets": 0,
+        "capacity": 0,
+        "atp": 0.0,
+        "gross": 0.0,
+        "source_breakdown": {
+          "fresh": 0,
+          "advance_only": 0
+        },
+        "showtimes": []
+      },
+      "thelight": {
+        "shows": 0,
+        "tickets": 0,
+        "capacity": 0,
+        "atp": 0.0,
+        "gross": 0.0,
+        "source_breakdown": {
+          "fresh": 0,
+          "advance_only": 0
+        },
+        "showtimes": []
+      },
+      "reel": {
+        "shows": 0,
+        "tickets": 0,
+        "capacity": 0,
+        "atp": 0.0,
+        "gross": 0.0,
+        "source_breakdown": {
+          "fresh": 0,
+          "advance_only": 0
+        },
+        "showtimes": []
+      },
+      "omniplex": {
+        "shows": 0,
+        "tickets": 0,
+        "capacity": 0,
+        "atp": 0.0,
+        "gross": 0.0,
+        "source_breakdown": {
+          "fresh": 0,
+          "advance_only": 0
+        },
+        "showtimes": []
+      },
+      "combined": {
+        "shows": 10,
+        "tickets": 60,
+        "capacity": 1268,
+        "gross": 480.0,
+        "atp": 8.0,
+        "source_breakdown": {
+          "fresh": 10,
+          "advance_only": 0
+        }
+      }
+    }
+  }
 }
