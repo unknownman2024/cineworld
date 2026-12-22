@@ -1879,7 +1879,385 @@ def fetch_region_sessions(movie_slug, region):
     return parser.cinemas
 
 
+
+# ─── CinemaGuide UK API + Fuzzy Movie Name Matching ────────────────────
+CINEMAGUIDE_VENUES_URL = "https://europe-west2-cinema-viewer1.cloudfunctions.net/getAllVenues"
+CINEMAGUIDE_SCREENINGS_URL = "https://europe-west2-cinema-viewer1.cloudfunctions.net/api/getScreenings"
+CINEMAGUIDE_UA = "DesiScreenUK-PythonFetcher/1.0 (https://cinemaguide.co.uk)"
+CINEMAGUIDE_CHUNK_SIZE = 20
+CINEMAGUIDE_CONCURRENCY = 2
+CINEMAGUIDE_DELAY_SEC = 0.35
+CINEMAGUIDE_MAX_RETRIES = 3
+CINEMAGUIDE_TIMEOUT_SEC = 20
+
+_FUZZY_LANG_TOKENS = {
+    "hindi", "tamil", "telugu", "malayalam", "punjabi", "kannada",
+    "bengali", "bangla", "marathi", "gujarati", "urdu", "english",
+    "indian", "dubbed", "subtitled", "sub", "subs", "eng", "original",
+    "language", "version", "edition", "uncut", "extended",
+}
+_FUZZY_FORMAT_TOKENS = {
+    "imax", "4dx", "screenx", "dolby", "isense", "3d", "2d", "atmos",
+    "superscreen", "vip", "reissue", "rerelease", "release", "classic",
+    "special", "event", "preview", "early", "access", "live", "theatrical",
+    "cinema", "screening", "show", "qna", "qa", "in", "with", "the",
+}
+_FUZZY_STRIP_RE = re.compile(r"\([^)]*\)|\[[^\]]*\]")
+_FUZZY_YEAR_RE = re.compile(r"\b(19|20)\d{2}\b")
+_FUZZY_NON_ALNUM_RE = re.compile(r"[^a-z0-9]+")
+
+
+def _canonical_movie_core(text: str) -> str:
+    """Normalize a movie title/slug for fuzzy matching.
+
+    Treats 'king-2026' == 'king' == 'king hindi' == 'king (language)' == 'king YYYY'.
+    """
+    import html as _h_mod
+    s = _h_mod.unescape(str(text or "")).lower().strip()
+    s = s.replace("&", " and ")
+    # Remove parenthetical/bracketed tags like (Hindi), (2026), (Subtitled), [IMAX]
+    s = _FUZZY_STRIP_RE.sub(" ", s)
+    s = _FUZZY_NON_ALNUM_RE.sub(" ", s)
+    s = _FUZZY_YEAR_RE.sub(" ", s)
+    raw_tokens = [t for t in s.split() if t]
+    # Strip language & format noise tokens (keep at least 1 token if all would be dropped)
+    core_tokens = [
+        t for t in raw_tokens
+        if t not in _FUZZY_LANG_TOKENS and t not in _FUZZY_FORMAT_TOKENS
+    ]
+    if not core_tokens:
+        core_tokens = [t for t in raw_tokens if t not in _FUZZY_FORMAT_TOKENS] or raw_tokens
+    return " ".join(core_tokens).strip()
+
+
+def _squash_movie_key(text: str) -> str:
+    return re.sub(r"[^a-z0-9]+", "", _canonical_movie_core(text))
+
+
+def _fuzzy_title_score(cand_a: str, cand_b: str) -> float:
+    """Score similarity between two movie titles/slugs (0.0..1.0)."""
+    import difflib as _difflib
+    core_a = _canonical_movie_core(cand_a)
+    core_b = _canonical_movie_core(cand_b)
+    if not core_a or not core_b:
+        return 0.0
+    if core_a == core_b:
+        return 1.0
+    sq_a = re.sub(r"\s+", "", core_a)
+    sq_b = re.sub(r"\s+", "", core_b)
+    if sq_a and sq_a == sq_b:
+        return 1.0
+
+    # Strip leading "the " for comparison
+    ta = re.sub(r"^the\s+", "", core_a)
+    tb = re.sub(r"^the\s+", "", core_b)
+    if ta and tb and ta == tb:
+        return 0.98
+
+    toks_a = set(core_a.split())
+    toks_b = set(core_b.split())
+    # Guard against short single-word titles falsely matching unrelated films
+    # e.g. 'king' must NOT match 'lion king', 'king kong', or 'king lear'.
+    if len(toks_a) == 1 or len(toks_b) == 1:
+        # Still allow exact squashed prefix when a movie has a trailing language glued on
+        # (CinemaGuide keys look like 'kinghindi', 'kingtelugu', 'king2026').
+        shorter, longer = (sq_a, sq_b) if len(sq_a) <= len(sq_b) else (sq_b, sq_a)
+        if shorter and longer.startswith(shorter):
+            tail = longer[len(shorter):]
+            if re.fullmatch(r"(19|20)\d{2}", tail) or tail in _FUZZY_LANG_TOKENS or tail in _FUZZY_FORMAT_TOKENS:
+                return 0.97
+        # Allow concatenated Hindi/language variants e.g. 'dhurandhar' vs 'dhurandharhindi2026'
+        if shorter and longer.startswith(shorter):
+            tail_clean = re.sub(r"(19|20)\d{2}", "", longer[len(shorter):])
+            if tail_clean in _FUZZY_LANG_TOKENS or tail_clean == "":
+                return 0.96
+        if len(shorter) >= 6:
+            r = _difflib.SequenceMatcher(None, sq_a, sq_b).ratio()
+            if r >= 0.88:
+                return r
+        return 0.0
+
+    # Multi-word fuzzy match: token containment + SequenceMatcher
+    inter = toks_a & toks_b
+    min_len = min(len(toks_a), len(toks_b))
+    max_len = max(len(toks_a), len(toks_b))
+    if inter and len(inter) == min_len and (min_len / max_len) >= 0.65:
+        return 0.91
+    r_core = _difflib.SequenceMatcher(None, core_a, core_b).ratio()
+    r_sq = _difflib.SequenceMatcher(None, sq_a, sq_b).ratio()
+    best = max(r_core, r_sq)
+    return best if best >= 0.85 else 0.0
+
+
+def _match_movie_fuzzy(
+    cg_title: str,
+    cg_key: str,
+    movies: List[Dict[str, Any]],
+    threshold: float = 0.85,
+) -> Optional[Dict[str, Any]]:
+    """Return the best-matching movie dict from `movies` for a CinemaGuide title/key."""
+    best_movie = None
+    best_score = 0.0
+    for m in movies:
+        s1 = _fuzzy_title_score(cg_title, m.get("title", ""))
+        s2 = _fuzzy_title_score(cg_title, m.get("slug", ""))
+        s3 = _fuzzy_title_score(cg_key, m.get("title", ""))
+        s4 = _fuzzy_title_score(cg_key, m.get("slug", ""))
+        sc = max(s1, s2, s3, s4)
+        if sc > best_score:
+            best_score = sc
+            best_movie = m
+    if best_movie is not None and best_score >= threshold:
+        return best_movie
+    return None
+
+
+def _cg_polite_post_json(url: str, payload: Dict[str, Any], label: str) -> Dict[str, Any]:
+    import email.utils as _eu
+    headers = {
+        "Content-Type": "application/json",
+        "Accept": "application/json",
+        "User-Agent": CINEMAGUIDE_UA,
+    }
+    last_err = None
+    for attempt in range(1, CINEMAGUIDE_MAX_RETRIES + 1):
+        try:
+            r = requests.post(url, json=payload, headers=headers, timeout=CINEMAGUIDE_TIMEOUT_SEC)
+            if r.status_code == 429 or r.status_code in (500, 502, 503, 504):
+                if attempt < CINEMAGUIDE_MAX_RETRIES:
+                    ra = r.headers.get("Retry-After")
+                    wait = None
+                    if ra:
+                        try:
+                            wait = min(max(float(ra), 0.0), 30.0)
+                        except ValueError:
+                            try:
+                                parsed = _eu.parsedate_to_datetime(ra)
+                                wait = min(max(parsed.timestamp() - time.time(), 0.0), 30.0)
+                            except Exception:
+                                wait = None
+                    if wait is None:
+                        wait = 0.8 * (2 ** (attempt - 1)) + random.uniform(0, 0.25)
+                    print(f"  [retry {attempt}/{CINEMAGUIDE_MAX_RETRIES}] {label}: HTTP {r.status_code}, waiting {wait:.2f}s")
+                    time.sleep(wait)
+                    continue
+            r.raise_for_status()
+            return r.json()
+        except Exception as exc:
+            last_err = exc
+            if attempt < CINEMAGUIDE_MAX_RETRIES:
+                wait = 0.8 * (2 ** (attempt - 1)) + random.uniform(0, 0.25)
+                time.sleep(wait)
+                continue
+            raise RuntimeError(f"{label} failed: {exc}") from exc
+    raise RuntimeError(f"{label} failed: {last_err}")
+
+
+def _cg_normalize_url(raw_url: str) -> str:
+    return re.sub(r"^(https?://[^/]+)//+", r"\1/", (raw_url or "").strip(), flags=re.I)
+
+
+def _cg_iso_to_local(iso_utc: str, tz_name: str = "Europe/London") -> Tuple[str, str, str]:
+    """Return (YYYY-MM-DD, HH:MM, display_12h) in local UK/IE timezone."""
+    from datetime import timezone as _tz_utc
+    try:
+        from zoneinfo import ZoneInfo as _ZI
+        tz = _ZI(tz_name)
+    except Exception:
+        tz = _tz_utc.utc
+    try:
+        parsed = datetime.fromisoformat(str(iso_utc).replace("Z", "+00:00"))
+        if parsed.tzinfo is None:
+            parsed = parsed.replace(tzinfo=_tz_utc.utc)
+        local = parsed.astimezone(tz)
+        d_str = local.strftime("%Y-%m-%d")
+        t24 = local.strftime("%H:%M")
+        h = local.hour
+        ampm = "AM" if h < 12 else "PM"
+        h12 = h % 12 or 12
+        tdisp = f"{h12}:{local.minute:02d} {ampm}"
+        return d_str, t24, tdisp
+    except Exception:
+        m_d = re.match(r"^(\d{4}-\d{2}-\d{2})", str(iso_utc or ""))
+        m_t = re.search(r"T(\d{2}:\d{2})", str(iso_utc or ""))
+        t24 = m_t.group(1) if m_t else ""
+        return (m_d.group(1) if m_d else ""), t24, t24
+
+
+def _cg_detect_formats(title: str) -> List[str]:
+    low = (title or "").lower()
+    fmts: List[str] = []
+    for kw, label in (
+        ("imax", "IMAX"),
+        ("4dx", "4DX"),
+        ("screenx", "ScreenX"),
+        ("dolby", "Dolby"),
+        ("isense", "iSense"),
+        ("3d", "3D"),
+        ("subtitled", "Subtitled"),
+    ):
+        if kw in low:
+            fmts.append(label)
+    return fmts
+
+
+def scan_movies_via_cinemaguide(movies: List[Dict[str, Any]], target_date: str) -> Tuple[List[Dict[str, Any]], Dict[str, Any]]:
+    """Fetch UK showtimes from CinemaGuide UK public API and fuzzy-match against Flicks movie names.
+
+    Populates Cineworld, Vue, and Showcase booking IDs in one polite pass (NO Flicks session scraping,
+    NO shards needed!). Returns (movies_data_list, stats_dict).
+    """
+    print(f"\n▸ CinemaGuide UK API scan for {len(movies)} movie(s) on {target_date} …")
+    try:
+        venues_json = _cg_polite_post_json(CINEMAGUIDE_VENUES_URL, {"data": {}}, "getAllVenues")
+    except Exception as exc:
+        print(f"  ⚠ CinemaGuide UK directory failed: {exc}")
+        return [], {"ok": False, "error": str(exc)}
+
+    all_venues = venues_json.get("result") or []
+    # Keep Cineworld + Vue + Showcase (plus The Light, Reel, Omniplex for complete coverage)
+    target_kws = ("cineworld", "vue", "showcase", "the light", "reel", "omniplex")
+    slugs = [
+        v["venue_slug"] for v in all_venues
+        if v.get("venue_slug") and any(kw in (v.get("venue_name") or "").lower() for kw in target_kws)
+    ]
+    if not slugs:
+        print("  ⚠ CinemaGuide UK returned 0 matching UK chain venues")
+        return [], {"ok": False, "error": "no matching venues"}
+
+    chunks = [slugs[i : i + CINEMAGUIDE_CHUNK_SIZE] for i in range(0, len(slugs), CINEMAGUIDE_CHUNK_SIZE)]
+    print(f"  ▸ Scanning {len(slugs)} UK chain venues across {len(chunks)} polite batch(es) (concurrency={CINEMAGUIDE_CONCURRENCY}) …")
+
+    def _fetch_batch(idx: int, chunk: List[str]) -> Dict[str, Any]:
+        try:
+            return _cg_polite_post_json(
+                CINEMAGUIDE_SCREENINGS_URL,
+                {"venues": chunk, "page": 0, "initial_view": False},
+                f"getScreenings[{idx}/{len(chunks)}]",
+            )
+        finally:
+            time.sleep(CINEMAGUIDE_DELAY_SEC)
+
+    movie_data = {
+        m["slug"]: {
+            "slug": m["slug"],
+            "title": m["title"],
+            "cineworld_sessions": {},
+            "vue_sessions": {},
+            "showcase_sessions": {},
+            "regions_found": set(),
+            "cinemaguide_matched_titles": set(),
+        }
+        for m in movies
+    }
+    chunks_ok = chunks_fail = 0
+    films_seen = 0
+    matched_films: Dict[str, str] = {}
+
+    with ThreadPoolExecutor(max_workers=CINEMAGUIDE_CONCURRENCY) as pool:
+        futs = {pool.submit(_fetch_batch, i + 1, ch): i + 1 for i, ch in enumerate(chunks)}
+        for fut in as_completed(futs):
+            try:
+                res = fut.result()
+                chunks_ok += 1
+            except Exception as exc:
+                chunks_fail += 1
+                print(f"  ⚠ Batch {futs[fut]}/{len(chunks)} skipped: {exc}")
+                continue
+            meta_map = res.get("film_meta_data_map") or {}
+            film_data = (res.get("all_screenings_on_all_dates") or {}).get("film_data") or []
+            for f in film_data:
+                fkey = str(f.get("title") or "").strip()
+                if not fkey:
+                    continue
+                meta = meta_map.get(fkey) or {}
+                display_title = str(meta.get("display_film_title") or fkey).strip()
+                films_seen += 1
+                matched = _match_movie_fuzzy(display_title, fkey, movies)
+                if not matched:
+                    continue
+                mslug = matched["slug"]
+                matched_films[fkey] = matched["title"]
+                bucket = movie_data[mslug]
+                bucket["cinemaguide_matched_titles"].add(display_title)
+                fmts = _cg_detect_formats(display_title)
+
+                for d_obj in f.get("screenings_data") or []:
+                    for s in d_obj.get("screenings") or []:
+                        v_name = str(s.get("venue_name") or "").strip()
+                        iso_t = str(s.get("time") or "").strip()
+                        url = _cg_normalize_url(str(s.get("link") or ""))
+                        if not v_name or not iso_t or not url:
+                            continue
+                        d_str, t24, tdisp = _cg_iso_to_local(iso_t, "Europe/London")
+                        if d_str != target_date:
+                            continue
+                        bucket["regions_found"].add("cinemaguide-uk")
+
+                        cw = CINEWORLD_SESSION_PAT.search(url)
+                        if cw:
+                            bucket["cineworld_sessions"][cw.group(1)] = {
+                                "cinema": v_name,
+                                "time_24h": t24,
+                                "time_display": tdisp,
+                                "formats": fmts,
+                                "region": "cinemaguide-uk",
+                            }
+                            continue
+
+                        vue = VUE_SESSION_PAT.search(url)
+                        if vue:
+                            cid, fid, sid = vue.groups()
+                            bucket["vue_sessions"][sid] = {
+                                "cinema_id": cid,
+                                "cinema": v_name,
+                                "film_id": fid,
+                                "time_24h": t24,
+                                "time_display": tdisp,
+                                "formats": fmts,
+                                "region": "cinemaguide-uk",
+                            }
+                            continue
+
+                        sc_uuid = extract_showcase_uuid(url)
+                        if sc_uuid:
+                            bucket["showcase_sessions"][sc_uuid] = {
+                                "cinema": v_name,
+                                "time_24h": t24,
+                                "time_display": tdisp,
+                                "formats": fmts,
+                                "region": "cinemaguide-uk",
+                                "booking_url": url,
+                            }
+                            continue
+
+    print(f"  ✓ CinemaGuide UK: {chunks_ok}/{len(chunks)} batches OK ({chunks_fail} failed), {len(matched_films)} fuzzy title match(es)")
+    result = []
+    for m in movies:
+        d = movie_data[m["slug"]]
+        cw_n = len(d["cineworld_sessions"])
+        vue_n = len(d["vue_sessions"])
+        sc_n = len(d["showcase_sessions"])
+        if cw_n or vue_n or sc_n:
+            matched_lbl = ", ".join(sorted(d["cinemaguide_matched_titles"]))
+            print(f"    • {m['title'][:36]:<36s} ← [{matched_lbl[:34]}]  CW={cw_n:>3d} VUE={vue_n:>3d} SH={sc_n:>3d}")
+            d["regions_found"] = sorted(d["regions_found"])
+            d["cinemaguide_matched_titles"] = sorted(d["cinemaguide_matched_titles"])
+            result.append(d)
+
+    return result, {
+        "ok": chunks_ok > 0,
+        "venues": len(slugs),
+        "batches_ok": chunks_ok,
+        "batches_fail": chunks_fail,
+        "matched_movies": len(result),
+    }
+
+
 def scan_all_movies(movies):
+    cg_data, _ = scan_movies_via_cinemaguide(movies, TARGET_DATE)
+    if cg_data:
+        return cg_data
     if _FLICKS_ALL_DEAD:
         print(f"\n▸ Skipping Flicks region scan (Flicks UK blocked across all routes)")
         return []
@@ -7222,36 +7600,51 @@ def run_full(args):
 
     movies_data = scan_all_movies(movies)
     if not movies_data:
-        print("No movies with sessions — done")
-        _WATCHDOG_STOP.set()
-        return 0
+        print("  ⚠ No CinemaGuide/Flicks sessions matched — seeding discovered titles for Trio/ODEON")
+        movies_data = []
 
-    print(f"\n▸ Cineworld enrichment …")
-    CW_GUEST_TOKEN = fetch_cineworld_guest_token()
-    enrich_cineworld_three_phase(movies_data)
+    if movies_data:
+        print(f"\n▸ Cineworld enrichment …")
+        try:
+            CW_GUEST_TOKEN = fetch_cineworld_guest_token()
+            enrich_cineworld_three_phase(movies_data)
+        except Exception as exc:
+            print(f"  ⚠ Cineworld enrichment failed (keeping other chains): {exc}")
 
-    bootstrap_vue()
-    print(f"\n▸ Vue enrichment …")
-    enrich_vue_parallel(movies_data)
-
-    print(f"\n▸ Showcase enrichment …")
-    enrich_showcase_parallel(movies_data)
+        print(f"\n▸ Showcase enrichment …")
+        try:
+            enrich_showcase_parallel(movies_data)
+        except Exception as exc:
+            print(f"  ⚠ Showcase enrichment failed (keeping other chains): {exc}")
 
     summaries = [compute_summary(info) for info in movies_data]
-    all_movies = {s["title"]: s for s in summaries}
+    fresh_movies = {s["title"]: s for s in summaries}
 
-    if not args.skip_odeon:
-        try:
-            print(f"\n▸ ODEON UK enrichment …")
-            all_movies = enrich_odeon_into_movies(
-                all_movies,
-                TARGET_DATE,
-                match_filter=args.match,
-                max_passes=args.odeon_retries,
-                include_extra=args.odeon_include_extra,
-            )
-        except Exception as exc:
-            print(f"  ⚠ ODEON UK enrichment failed (keeping other chains): {exc}")
+    # Merge prior advance/boxoffice data when --merge-from is supplied (matches combine output!)
+    all_movies = dict(fresh_movies)
+    merge_stats = {}
+    if getattr(args, "merge_from", None):
+        fname = date_to_filename(TARGET_DATE)
+        for d_str in [x.strip() for x in args.merge_from.split(",") if x.strip()]:
+            p = Path(d_str) / fname
+            if not p.exists():
+                continue
+            try:
+                prior = json.loads(p.read_text(encoding="utf-8")).get("movies") or {}
+                if prior:
+                    merge_stats[str(p)] = len(prior)
+                    all_movies = merge_movie_dicts(prior, all_movies)
+            except Exception as exc:
+                print(f"  ⚠ Merge skipped ({p}): {exc}")
+
+    if not all_movies:
+        for m in movies:
+            all_movies[m["title"]] = {
+                "title": m["title"],
+                "slug": m["slug"],
+                **{ck: _recompute_chain([]) for ck in ALL_CHAIN_KEYS},
+                "combined": _recompute_chain([]),
+            }
 
     if not args.skip_trio:
         try:
@@ -7260,7 +7653,7 @@ def run_full(args):
                 all_movies,
                 TARGET_DATE,
                 match_filter=args.match,
-                include_extra=args.odeon_include_extra,
+                include_extra=bool(args.odeon_include_extra or not movies_data),
                 skip_thelight=args.skip_thelight,
                 skip_reel=args.skip_reel,
                 skip_omniplex=args.skip_omniplex,
@@ -7268,20 +7661,84 @@ def run_full(args):
         except Exception as exc:
             print(f"  ⚠ Trio (Light/Reel/Omniplex) enrichment failed (keeping other chains): {exc}")
 
+    # Vue via Byparr (uses CinemaGuide UK Vue cinema_id/film_id/session_id!)
+    if any((info.get("vue_sessions") or {}) for info in movies_data):
+        try:
+            bootstrap_vue()
+            print(f"\n▸ Vue enrichment (Byparr) …")
+            enrich_vue_parallel(movies_data)
+            vue_summaries = {s["title"]: s for s in (compute_summary(info) for info in movies_data)}
+            for title, vs in vue_summaries.items():
+                if title in all_movies and vs.get("vue", {}).get("shows", 0) > 0:
+                    all_movies[title]["vue"] = _merge_chain(all_movies[title].get("vue") or _recompute_chain([]), vs["vue"])
+                    all_movies[title]["combined"] = _combine_chain_totals({ck: all_movies[title].get(ck) or _recompute_chain([]) for ck in ALL_CHAIN_KEYS})
+        except Exception as exc:
+            print(f"  ⚠ Vue enrichment failed (keeping other chains): {exc}")
+
+    # ODEON UK LAST (Byparr / Patchright Turnstile JWT)
+    if not args.skip_odeon:
+        try:
+            print(f"\n▸ ODEON UK enrichment (last) …")
+            all_movies = enrich_odeon_into_movies(
+                all_movies,
+                TARGET_DATE,
+                match_filter=args.match,
+                max_passes=args.odeon_retries,
+                include_extra=bool(args.odeon_include_extra or not movies_data),
+            )
+        except Exception as exc:
+            print(f"  ⚠ ODEON UK enrichment failed (keeping other chains): {exc}")
+
+    # Filter if --output-filter-match set (custom workflow)
+    if getattr(args, "output_filter_match", None):
+        all_movies = {
+            t: m for t, m in all_movies.items()
+            if _fuzzy_title_score(t, args.output_filter_match) >= 0.85
+            or args.output_filter_match.lower() in t.lower()
+            or args.output_filter_match.lower() in (m.get("slug") or "").lower()
+        }
+
+    # Prune empty placeholder movies with 0 shows across all 7 chains
+    all_movies = {t: m for t, m in all_movies.items() if (m.get("combined") or {}).get("shows", 0) > 0}
+
     out_dir = Path(args.output)
     out_dir.mkdir(parents=True, exist_ok=True)
-    out_path = out_dir / date_to_filename(TARGET_DATE)
+    fname = date_to_filename(TARGET_DATE)
+    out_path = out_dir / fname
     payload = {
         "schema_version": 3,
         "target_date": TARGET_DATE,
         "generated_at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
-        "mode": "full",
+        "mode": args.mode_label,
         "cinema_chains": list(ALL_CHAIN_NAMES),
         "top_n_movies": TOP_N_MOVIES,
+        "data_sources": {
+            "discovery": _LAST_DISCOVERY_SOURCE,
+            "showtimes": "cinemaguide_uk",
+            "merged_from": merge_stats,
+            "movie_count": len(all_movies),
+        },
         "movies": all_movies,
     }
     out_path.write_text(json.dumps(payload, indent=2, ensure_ascii=False))
-    print(f"\n  → {out_path} written")
+    print(f"\n  → {out_path} written ({len(all_movies)} movie(s))")
+
+    index_path = out_dir / "index.json"
+    dates: Dict[str, Dict[str, str]] = {}
+    if index_path.exists():
+        try:
+            dates = {d["date"]: d for d in json.loads(index_path.read_text()).get("dates", [])
+                     if isinstance(d, dict) and "date" in d}
+        except Exception:
+            dates = {}
+    dates[TARGET_DATE] = {"date": TARGET_DATE, "file": fname, "mode": args.mode_label}
+    index_path.write_text(json.dumps({
+        "schema_version": 3,
+        "updated_at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
+        "cinema_chains": list(ALL_CHAIN_NAMES),
+        "dates": sorted(dates.values(), key=lambda d: d["date"]),
+    }, indent=2))
+    print(f"  → {index_path} updated")
     _WATCHDOG_STOP.set()
     print(f"\n  Total time: {time.time() - t_start:.1f}s")
     return 0
