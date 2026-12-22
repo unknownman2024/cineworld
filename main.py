@@ -84,7 +84,7 @@ TARGET_DATE = os.environ.get("TARGET_DATE") or (
 ).strftime("%Y-%m-%d")
 
 OUTPUT_DIR = "data/advance"
-TOP_N_MOVIES = 10
+TOP_N_MOVIES = 1099
 
 FLICKS_BASE = "https://www.flicks.co.uk"
 FLICKS_GENRE = f"{FLICKS_BASE}/genre/bollywood-indian-cinema/"
