@@ -1,128 +1,343 @@
-name: ODEON UK Box Office Tracker
+
+name: Box Office (UK today)
 
 on:
-  schedule:
-    # Runs every 6 hours UTC
-    - cron: "0 */6 * * *"
   workflow_dispatch:
-    inputs:
-      date:
-        description: "Target date (YYYY-MM-DD). Leave blank for today."
-        required: false
-        default: ""
-      scope:
-        description: "Film scope"
-        type: choice
-        options:
-          - indian
-          - all
-        default: indian
-      movie:
-        description: "Optional movie title substring filter"
-        required: false
-        default: ""
-      retry_left:
-        description: "Retry Left only (preserve mapped shows from previous run)"
-        type: boolean
-        default: true
-      retry_passes:
-        description: "Automatic retry passes per run"
-        type: choice
-        options:
-          - "1"
-          - "2"
-          - "3"
-        default: "2"
-      fresh:
-        description: "Fresh wipe (ignore previous output report)"
-        type: boolean
-        default: false
-      use_cache:
-        description: "Use cached seatmaps & proxies (uncheck for 100% live)"
-        type: boolean
-        default: true
-      clear_cache:
-        description: "Clear cache before run"
-        type: choice
-        options:
-          - none
-          - data
-          - proxies
-          - all
-        default: none
+
+  schedule:
+    - cron: '30 22 * * *'
+
+  push:
+    branches:
+      - main
+    paths:
+      - 'main.py'
+      - 'requirements.txt'
+      - '.github/workflows/boxoffice.yml'
 
 permissions:
   contents: write
 
+concurrency:
+  group: boxoffice-${{ github.ref }}
+  cancel-in-progress: false
+
+env:
+  PYTHON_VERSION: '3.11'
+
 jobs:
-  track-uk:
+  discover:
     runs-on: ubuntu-latest
 
+
+    outputs:
+      target_date: ${{ steps.disc.outputs.target_date }}
+      shard_indices: ${{ steps.disc.outputs.shard_indices }}
+      shard_count: ${{ steps.disc.outputs.shard_count }}
+
     steps:
-      - name: Checkout repository
-        uses: actions/checkout@v4
-
-      - name: Set up Python 3.11
-        uses: actions/setup-python@v5
+      - uses: actions/checkout@v4
         with:
-          python-version: "3.11"
-          cache: "pip"
+          fetch-depth: 0
 
-      - name: Install dependencies
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+          cache: pip
+
+      - run: pip install -r requirements.txt
+
+      - name: Start Byparr for Flicks/Vue CF bypass
+        run: |
+          if docker run -d --name byparr --shm-size=1g -p 8191:8191 \
+            -e LOG_LEVEL=INFO \
+            ghcr.io/thephaseless/byparr:latest; then
+            for i in $(seq 1 90); do
+              if curl -sf http://localhost:8191/ >/dev/null 2>&1 || curl -sf http://localhost:8191/docs >/dev/null 2>&1; then
+                echo "✓ Byparr ready for Flicks/Vue CF bypass"
+                exit 0
+              fi
+              sleep 1
+            done
+            echo "⚠ Byparr did not become ready in time (will fall back to Patchright)"
+            docker logs byparr || true
+          else
+            echo "⚠ Byparr container failed to start (will fall back to Patchright)"
+          fi
+
+      - name: Install Chromium + Xvfb for Patchright CF bypass
         run: |
           sudo apt-get update && sudo apt-get install -y xvfb
-          python -m pip install --upgrade pip
-          pip install -r requirements.txt
           python -m patchright install --with-deps chromium || python -m patchright install chromium
 
-      - name: Run ODEON UK live box-office tracker
+      - name: Discover movies (UK today)
+        id: disc
         env:
-          INPUT_DATE: ${{ github.event.inputs.date }}
-          INPUT_SCOPE: ${{ github.event.inputs.scope || 'indian' }}
-          INPUT_MOVIE: ${{ github.event.inputs.movie || '' }}
-          INPUT_RETRY_LEFT: ${{ github.event.inputs.retry_left || 'true' }}
-          INPUT_RETRY_PASSES: ${{ github.event.inputs.retry_passes || '2' }}
-          INPUT_FRESH: ${{ github.event.inputs.fresh || 'false' }}
-          INPUT_USE_CACHE: ${{ github.event.inputs.use_cache || 'true' }}
-          INPUT_CLEAR_CACHE: ${{ github.event.inputs.clear_cache || 'none' }}
+          BYPARR_URL: http://localhost:8191/v1
+          TARGET_DATE: ''
         run: |
-          TARGET_DATE="${INPUT_DATE:-$(date -u +%Y-%m-%d)}"
-          CMD=(python main.py --date "$TARGET_DATE" --scope "$INPUT_SCOPE" --retry-passes "$INPUT_RETRY_PASSES" --clear-cache "$INPUT_CLEAR_CACHE" --out-dir output)
-          if [ -n "$INPUT_MOVIE" ]; then
-            CMD+=(--movie "$INPUT_MOVIE")
-          fi
-          if [ "$INPUT_RETRY_LEFT" = "true" ]; then
-            CMD+=(--retry-left)
-          fi
-          if [ "$INPUT_FRESH" = "true" ]; then
-            CMD+=(--fresh)
-          fi
-          if [ "$INPUT_USE_CACHE" != "true" ]; then
-            CMD+=(--no-cache)
-          fi
+          export TARGET_DATE=$(TZ='Europe/London' date +%Y-%m-%d)
+
+          echo "Target date: $TARGET_DATE"
+
+          mkdir -p data/shards data/boxoffice data/advance
+
           if command -v xvfb-run >/dev/null 2>&1; then
-            xvfb-run -a --server-args="-screen 0 1366x768x24" "${CMD[@]}"
+            xvfb-run -a --server-args="-screen 0 1366x768x24" \
+              python main.py --mode discover --output data/movies.json
           else
-            "${CMD[@]}"
+            python main.py --mode discover --output data/movies.json
           fi
 
-      - name: Upload JSON and CSV artifacts
-        uses: actions/upload-artifact@v4
-        with:
-          name: uk-boxoffice-report-${{ github.run_number }}
-          path: output/
-          retention-days: 30
+          ACTUAL_DATE=$(jq -er '.target_date' data/movies.json)
 
-      - name: Commit updated reports to repository
-        if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+          if [ "$ACTUAL_DATE" != "$TARGET_DATE" ]; then
+            echo "Date mismatch: expected $TARGET_DATE, got $ACTUAL_DATE"
+            exit 1
+          fi
+
+          COUNT=$(jq -er '.movies | length' data/movies.json)
+
+          echo "target_date=$ACTUAL_DATE" >> "$GITHUB_OUTPUT"
+          echo "shard_count=$COUNT" >> "$GITHUB_OUTPUT"
+
+          python3 -c "import json; print('shard_indices=' + json.dumps(list(range($COUNT))))" >> "$GITHUB_OUTPUT"
+
+          jq -r '.movies[] | "  - \(.title) (\(.slug))"' data/movies.json
+
+      - name: Commit movies list
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add output/
-          if ! git diff --cached --quiet; then
-            git commit -m "chore(uk): update ODEON UK tracking reports"
-            git pull --rebase || true
-            git push
-          else
-            echo "No report changes to commit."
+
+          git add data/movies.json
+
+          if git diff --cached --quiet; then
+            exit 0
           fi
+
+          git commit -m "chore(boxoffice): discover movies for ${{ steps.disc.outputs.target_date }}"
+
+          for i in 1 2 3 4 5; do
+            git pull --rebase --autostash origin main &&
+            git push origin HEAD:main && exit 0
+
+            sleep $((i*3))
+          done
+
+          exit 1
+
+  shard:
+    needs: discover
+
+    if: needs.discover.outputs.shard_count != '0'
+
+    runs-on: ubuntu-latest
+
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: ${{ fromJson(needs.discover.outputs.shard_indices) }}
+
+
+    env:
+      TARGET_DATE: ${{ needs.discover.outputs.target_date }}
+      SHARD_COUNT: ${{ needs.discover.outputs.shard_count }}
+      BYPARR_URL: http://localhost:8191/v1
+
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+          cache: pip
+
+      - run: pip install -r requirements.txt
+
+      - name: Start Byparr for Flicks/Vue CF bypass
+        run: |
+          if docker run -d --name byparr --shm-size=1g -p 8191:8191 \
+            -e LOG_LEVEL=INFO \
+            ghcr.io/thephaseless/byparr:latest; then
+            for i in $(seq 1 90); do
+              if curl -sf http://localhost:8191/ >/dev/null 2>&1 || curl -sf http://localhost:8191/docs >/dev/null 2>&1; then
+                echo "✓ Byparr ready for Flicks/Vue CF bypass"
+                exit 0
+              fi
+              sleep 1
+            done
+            echo "⚠ Byparr did not become ready in time (will fall back to Patchright)"
+            docker logs byparr || true
+          else
+            echo "⚠ Byparr container failed to start (will fall back to Patchright)"
+          fi
+
+      - name: Install Chromium + Xvfb for Patchright CF bypass
+        run: |
+          sudo apt-get update && sudo apt-get install -y xvfb
+          python -m patchright install --with-deps chromium || python -m patchright install chromium
+
+      - name: Get latest movies list
+        run: |
+          git pull --rebase origin main
+
+          test -f data/movies.json || {
+            echo "data/movies.json missing"
+            exit 1
+          }
+
+      - name: Run shard ${{ matrix.shard }}
+        run: |
+          if command -v xvfb-run >/dev/null 2>&1; then
+            xvfb-run -a --server-args="-screen 0 1366x768x24" \
+              python main.py --mode shard \
+              --shard "${{ matrix.shard }}" \
+              --total-shards "$SHARD_COUNT" \
+              --movies-file data/movies.json \
+              --shard-output "data/shards/boxoffice-shard-${TARGET_DATE}-${{ matrix.shard }}.json"
+          else
+            python main.py --mode shard \
+            --shard "${{ matrix.shard }}" \
+            --total-shards "$SHARD_COUNT" \
+            --movies-file data/movies.json \
+            --shard-output "data/shards/boxoffice-shard-${TARGET_DATE}-${{ matrix.shard }}.json"
+          fi
+
+      - name: Commit shard
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          git add "data/shards/boxoffice-shard-${TARGET_DATE}-${{ matrix.shard }}.json"
+
+          if git diff --cached --quiet; then
+            exit 0
+          fi
+
+          git commit -m "chore(boxoffice): shard ${{ matrix.shard }} for $TARGET_DATE"
+
+          for i in 1 2 3 4 5; do
+            git pull --rebase --autostash origin main &&
+            git push origin HEAD:main && exit 0
+
+            sleep $((i*3))
+          done
+
+          exit 1
+
+  combine:
+    needs:
+      - discover
+      - shard
+
+    if: >-
+      always() &&
+      needs.discover.result == 'success' &&
+      needs.discover.outputs.target_date != '' &&
+      (needs.shard.result == 'success' || needs.shard.result == 'skipped')
+
+    runs-on: ubuntu-latest
+
+    env:
+      TARGET_DATE: ${{ needs.discover.outputs.target_date }}
+      BYPARR_URL: http://localhost:8191/v1
+      ODEON_JWT_FILE: data/jwttoken.json
+      ODEON_UK_OCAPI_TOKEN: ${{ secrets.ODEON_UK_OCAPI_TOKEN }}
+      SHARD_COUNT: ${{ needs.discover.outputs.shard_count }}
+
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+          cache: pip
+
+      - run: pip install -r requirements.txt
+
+      - name: Start Byparr for ODEON UK Turnstile JWT
+        run: |
+          if docker run -d --name byparr --shm-size=1g -p 8191:8191 \
+            -e LOG_LEVEL=INFO \
+            ghcr.io/thephaseless/byparr:latest; then
+            for i in $(seq 1 90); do
+              if curl -sf http://localhost:8191/ >/dev/null 2>&1 || curl -sf http://localhost:8191/docs >/dev/null 2>&1; then
+                echo "✓ Byparr ready for ODEON UK Turnstile JWT"
+                exit 0
+              fi
+              sleep 1
+            done
+            echo "⚠ Byparr did not become ready in time (will fall back to Patchright)"
+            docker logs byparr || true
+          else
+            echo "⚠ Byparr container failed to start (will fall back to Patchright)"
+          fi
+
+      - name: Install Chromium + Xvfb for ODEON UK Turnstile JWT
+        run: |
+          sudo apt-get update && sudo apt-get install -y xvfb
+          python -m patchright install --with-deps chromium || python -m patchright install chromium
+
+      - name: Get latest files
+        run: |
+          git pull --rebase origin main
+
+      - name: Combine + merge (7 UK chains: CW+Vue+SH+ODEON+Light+Reel+Omniplex)
+        run: |
+          if [ "$SHARD_COUNT" = "0" ]; then
+            echo "No movies discovered for $TARGET_DATE"
+            exit 0
+          fi
+
+          SHARD_GLOB="data/shards/boxoffice-shard-${TARGET_DATE}-*.json"
+
+          if ! compgen -G "$SHARD_GLOB" >/dev/null; then
+            echo "No shard files found for $TARGET_DATE"
+            exit 1
+          fi
+
+          if command -v xvfb-run >/dev/null 2>&1; then
+            xvfb-run -a --server-args="-screen 0 1366x768x24" \
+              python main.py --mode combine \
+                --shards-glob "$SHARD_GLOB" \
+                --output data/boxoffice \
+                --merge-from data/advance,data/boxoffice \
+                --mode-label boxoffice
+          else
+            python main.py --mode combine \
+              --shards-glob "$SHARD_GLOB" \
+              --output data/boxoffice \
+              --merge-from data/advance,data/boxoffice \
+              --mode-label boxoffice
+          fi
+
+      - name: Commit final
+        if: env.SHARD_COUNT != '0'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          git add data/boxoffice/
+          if [ -f data/jwttoken.json ]; then
+            git add data/jwttoken.json
+          fi
+
+          if git diff --cached --quiet; then
+            exit 0
+          fi
+
+          git commit -m "chore(boxoffice): publish $TARGET_DATE"
+
+          for i in 1 2 3 4 5; do
+            git pull --rebase --autostash origin main &&
+            git push origin HEAD:main && exit 0
+
+            sleep $((i*3))
+          done
+
+          exit 1
