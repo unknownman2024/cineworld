@@ -7,25 +7,32 @@ Cloudflare handled by Byparr (drop-in FlareSolverr replacement).
 """
 
 import json
+import os
 import re
 import sys
 import time
 from collections import defaultdict
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from typing import Any, Dict, List, Optional, Tuple, Set
-from urllib.parse import urljoin, urlparse
 
 import requests
 from curl_cffi import requests as cffi_requests
 
 # ─── config ────────────────────────────────────────────────────────────────
-TARGET_DATE = "2026-12-24"
+TARGET_DATE = os.getenv("TARGET_DATE", "2026-12-24")
 VUE_API = "https://www.myvue.com/api/microservice"
-FLARESOLVERR = "http://localhost:8191/v1"   # Byparr speaks the same API
+
+# Byparr speaks the same /v1 API as FlareSolverr.
+# In GitHub Actions this is localhost:8191; in Docker Compose use http://byparr:8191/v1.
+FLARESOLVERR = os.getenv("SOLVER_URL", "http://localhost:8191/v1")
+
+# How long to let the solver work on a single Cloudflare challenge.
+SOLVER_TIMEOUT_MS = int(os.getenv("SOLVER_TIMEOUT_MS", "180000"))
 
 TARGET_MOVIE = {
-    "title": "King",
-    "vue_film_id": "HO00020262",   # from /book-tickets/summary/…/HO00020262/…
+    "title": os.getenv("TARGET_TITLE", "King"),
+    # From a Vue booking URL like /book-tickets/summary/10091/HO00020262/420794
+    "vue_film_id": os.getenv("TARGET_FILM_ID", "HO00020262"),
 }
 
 MAX_WORKERS = 8
@@ -61,16 +68,22 @@ def safe_price(raw: Any) -> float:
 
 
 # ─── Cloudflare solver (Byparr / FlareSolverr API) ────────────────────────
-def fs_solve(url: str, max_timeout_ms: int = 120000) -> Dict[str, Any]:
+def fs_solve(url: str, max_timeout_ms: Optional[int] = None) -> Dict[str, Any]:
+    if max_timeout_ms is None:
+        max_timeout_ms = SOLVER_TIMEOUT_MS
+
     payload = {
         "cmd": "request.get",
         "url": url,
         "maxTimeout": max_timeout_ms,
         "returnOnlyCookies": False,
     }
-    print(f"  ▸ solver: {url[:80]}")
-    r = requests.post(FLARESOLVERR, json=payload,
-                      timeout=max_timeout_ms / 1000 + 30)
+    print(f"  ▸ solver: {url[:80]}  (timeout {max_timeout_ms}ms)")
+    r = requests.post(
+        FLARESOLVERR,
+        json=payload,
+        timeout=max_timeout_ms / 1000 + 30,
+    )
     r.raise_for_status()
     data = r.json()
     if data.get("status") != "ok":
@@ -183,16 +196,21 @@ def parse_seat_totals(seats: Dict[str, Any]) -> Tuple[int, int]:
 def main() -> int:
     global VUE_SESSION
 
-    print(f"▸ Vue UK — {TARGET_MOVIE['title']} — {TARGET_DATE}")
+    title = TARGET_MOVIE["title"]
+    film_id = TARGET_MOVIE["vue_film_id"]
+
+    print(f"▸ Vue UK — {title} — {TARGET_DATE}")
+    print(f"  target film: {title}  (Vue ID {film_id})")
     t_start = time.time()
 
-    film_id = TARGET_MOVIE["vue_film_id"]
-    title = TARGET_MOVIE["title"]
-    print(f"  target film: {title}  (Vue ID {film_id})")
+    # ── Bootstrap Vue session via Byparr ──────────────────────────────
+    print("\n▸ bootstrapping Vue via solver …")
+    try:
+        vue_sol = fs_solve("https://www.myvue.com/")
+    except Exception as exc:
+        print(f"✗ solver failed to bootstrap Vue: {exc}")
+        return 1
 
-    # Bootstrap Vue session via Byparr / FlareSolverr
-    print("\n▸ bootstrapping Vue …")
-    vue_sol = fs_solve("https://www.myvue.com/")
     VUE_SESSION = cffi_requests.Session(impersonate="chrome131")
     for c in vue_sol.get("cookies", []):
         VUE_SESSION.cookies.set(
@@ -205,13 +223,16 @@ def main() -> int:
         VUE_SESSION.headers["User-Agent"] = ua
     print(f"  ✓ Vue session ({len(vue_sol.get('cookies', []))} cookies)")
 
+    # ── Cinema directory ──────────────────────────────────────────────
     print("\n▸ fetching Vue cinema directory …")
     cinemas = fetch_all_cinemas()
     print(f"  {len(cinemas)} Vue cinemas")
 
+    # ── Sessions for the target film ──────────────────────────────────
     print(f"\n▸ fetching {TARGET_DATE} sessions for {title} …")
     tasks = [(c["cinemaId"], c["name"], film_id) for c in cinemas]
     all_sessions: List[Dict[str, Any]] = []
+
     with ThreadPoolExecutor(max_workers=MAX_WORKERS) as pool:
         futures = {
             pool.submit(fetch_sessions_for, cid, cname, fid): (cid, cname, fid)
@@ -228,9 +249,11 @@ def main() -> int:
         print("No sessions — nothing to do.")
         return 0
 
+    # ── Seat maps ─────────────────────────────────────────────────────
     print(f"\n▸ fetching seat maps for {len(all_sessions)} session(s) …")
     seat_results: List[Dict[str, Any]] = []
     failed = 0
+
     with ThreadPoolExecutor(max_workers=MAX_WORKERS) as pool:
         futures = {pool.submit(fetch_seat_stats, s): s for s in all_sessions}
         done = 0
@@ -243,6 +266,7 @@ def main() -> int:
             if done % 20 == 0 or done == len(all_sessions):
                 print(f"    … {done}/{len(all_sessions)} ({failed} failed)")
 
+    # ── Aggregate ─────────────────────────────────────────────────────
     by_film: Dict[str, Dict[str, Any]] = defaultdict(
         lambda: {
             "shows": 0, "tickets": 0, "capacity": 0,
@@ -262,14 +286,17 @@ def main() -> int:
         d["gross"] += sold * price
         d["venues"].add(sess["cinemaId"])
 
+    # ── Report ────────────────────────────────────────────────────────
     print("\n" + "═" * 96)
     print(f"  VUE UK — {title.upper()} — {TARGET_DATE}")
     print("═" * 96)
     print(f"  {'Film':<34s} {'Shows':>6s} {'Venues':>7s} {'Tickets':>8s} "
           f"{'Capacity':>10s} {'Occ%':>7s} {'Gross':>9s}")
     print("  " + "─" * 92)
+
     T = {"s": 0, "t": 0, "c": 0, "g": 0.0}
     all_venues: Set[str] = set()
+
     for fid in sorted(by_film):
         d = by_film[fid]
         occ = (d["tickets"] / d["capacity"] * 100) if d["capacity"] else 0.0
@@ -281,6 +308,7 @@ def main() -> int:
         T["c"] += d["capacity"]
         T["g"] += d["gross"]
         all_venues.update(d["venues"])
+
     print("  " + "─" * 92)
     occ_t = (T["t"] / T["c"] * 100) if T["c"] else 0.0
     print(f"  {'TOTAL':<34s} {T['s']:>6d} {len(all_venues):>7d} {T['t']:>8,d} "
@@ -312,6 +340,7 @@ def main() -> int:
     print(f"\n  Total time  : {elapsed:.1f}s")
     print(f"  Failed seats: {failed}")
 
+    # ── JSON output ───────────────────────────────────────────────────
     out = {
         "date": TARGET_DATE,
         "film": {
