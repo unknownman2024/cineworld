@@ -3,7 +3,7 @@ name: Vue UK — King
 
 on:
   schedule:
-    - cron: "0 6 * * *"      # 06:00 UTC daily
+    - cron: "0 6 * * *"
   workflow_dispatch: {}
 
 jobs:
@@ -24,16 +24,21 @@ jobs:
       - name: Install dependencies
         run: |
           python -m pip install --upgrade pip
-          pip install 'curl_cffi>=0.8.0'
-          # Optional fallback only if a Turnstile wall ever appears:
-          # pip install cfts-solver==0.0.1
+          pip install 'curl_cffi>=0.8.0' cfts-solver
+
+      - name: Ensure Chromium is available for cfts-solver
+        run: |
+          # ubuntu-latest ships google-chrome-stable; if not, install it
+          which google-chrome || which chromium || (
+            sudo apt-get update -qq &&
+            sudo apt-get install -y -qq chromium-browser
+          )
 
       - name: Run vue.py
         env:
           TARGET_DATE: "2026-12-24"
           TARGET_TITLE: "King"
           TARGET_FILM_ID: "HO00020262"
-          # USE_CFTS_FALLBACK: "1"   # uncomment + install cfts-solver if needed
         run: python vue.py
 
       - name: Upload results
