@@ -2,9 +2,12 @@
 """
 Vue UK — "King" (2026) — 2026-12-24
 
-Flicks removed. "King" hardcoded. No /auth/token call — Vue data endpoints
-are readable with a fingerprinted session alone. turnstile-curl is an
-optional fallback if a 403 interstitial ever appears.
+Strategy:
+  1. curl_cffi fallback ladder — try multiple Chrome fingerprints until
+     POST /auth/token returns 200 (not 403).
+  2. SeleniumBase UC Mode fallback — if all fingerprints fail, launch a
+     stealthy headless browser to solve the challenge and harvest cookies.
+  3. Proceed with guest token → cinemas → films → seats.
 """
 
 import json
@@ -30,11 +33,19 @@ TARGET_MOVIE = {
 
 MAX_WORKERS = 8
 
-# Optional: set PEAK_API_KEY to enable turnstile-curl fallback on 403.
-# Free key at https://peak.fo — 1,000 solves included.
-PEAK_API_KEY = os.getenv("PEAK_API_KEY")
+# Fallback ladder — try from newest to oldest Chrome fingerprints.
+# curl_cffi >= 0.8.0 supports chrome131+; older versions fall back safely.
+IMPERSONATE_LADDER = (
+    "chrome136",
+    "chrome131",
+    "chrome124",
+    "chrome120",
+    "chrome110",
+    "chrome",
+)
 
-IMPERSONATE_CANDIDATES = ("chrome131", "chrome124", "chrome120", "chrome")
+# Optional: SeleniumBase fallback (install via pip if CI fingerprints fail)
+USE_SELENIUMBASE_FALLBACK = os.getenv("USE_SELENIUMBASE_FALLBACK", "1") == "1"
 
 BASE_HEADERS = {
     "Accept": "application/json, text/plain, */*",
@@ -48,7 +59,6 @@ BASE_HEADERS = {
 SESSION: Optional[cffi_requests.Session] = None
 
 
-# ─── safe price parser ────────────────────────────────────────────────────
 def safe_price(raw: Any) -> float:
     if raw is None:
         return 0.0
@@ -65,66 +75,83 @@ def safe_price(raw: Any) -> float:
         return 0.0
 
 
-# ─── session factory ──────────────────────────────────────────────────────
-def make_session() -> cffi_requests.Session:
-    last_err = None
-    for target in IMPERSONATE_CANDIDATES:
+# ─── Step 1: curl_cffi fingerprint ladder ─────────────────────────────────
+def try_curl_cffi_ladder() -> Optional[str]:
+    """Try each impersonation profile until POST /auth/token succeeds."""
+    global SESSION
+    url = f"{VUE_API}/auth/token"
+
+    for target in IMPERSONATE_LADDER:
         try:
             sess = cffi_requests.Session(impersonate=target)
-            sess.get(f"{VUE_BASE}/", timeout=15)
-            print(f"  ✓ session created with impersonate={target!r}")
-            return sess
+            r = sess.post(url, headers=BASE_HEADERS, timeout=30)
+            if r.status_code == 200:
+                token = sess.cookies.get("microservicesToken")
+                if token:
+                    print(f"  ✓ token via curl_cffi impersonate={target!r}")
+                    SESSION = sess
+                    SESSION.headers.update(BASE_HEADERS)
+                    return token
+            print(f"  · {target!r} → HTTP {r.status_code}")
         except Exception as exc:
-            last_err = exc
-            print(f"  · impersonate={target!r} unavailable: {exc}")
-    raise RuntimeError(f"No supported impersonate target. Last error: {last_err}")
+            print(f"  · {target!r} failed: {exc}")
+    return None
 
 
-# ─── optional Turnstile fallback ──────────────────────────────────────────
-def try_turnstile_fallback(url: str, resp: Any) -> bool:
-    """If resp is a Cloudflare challenge and PEAK_API_KEY is set, solve once."""
-    if not PEAK_API_KEY:
-        return False
+# ─── Step 2: SeleniumBase UC Mode fallback ────────────────────────────────
+def try_seleniumbase_fallback() -> Optional[str]:
+    """Launch a stealthy headless browser to solve the challenge and harvest cookies."""
+    if not USE_SELENIUMBASE_FALLBACK:
+        return None
+
     try:
-        from turnstile_curl import solve
+        from seleniumbase import SB
     except ImportError:
-        print("  · turnstile-curl not installed (pip install turnstile-curl)")
-        return False
+        print("  · SeleniumBase not installed — skipping fallback")
+        return None
 
-    # Check for Cloudflare interstitial markers
-    text = resp.text or ""
-    headers = resp.headers or {}
-    if not (
-        "cf-chl" in str(headers).lower()
-        or "Just a moment" in text
-        or "Checking your browser" in text
-        or "turnstile" in text.lower()
-    ):
-        return False
-
-    print("  ▸ Cloudflare challenge detected — solving via turnstile-curl …")
+    print("  ▸ launching SeleniumBase UC Mode to solve challenge …")
     try:
-        token = solve(url)  # reads PEAK_API_KEY from env
-        # Inject the token as a cookie and retry
-        SESSION.cookies.set("cf_clearance", token, domain=".myvue.com", path="/")
-        print("  ✓ cf_clearance injected")
-        return True
+        with SB(uc=True, headless=True) as sb:
+            # Load Vue homepage first — this triggers any CF challenge
+            sb.uc_open_with_reconnect(f"{VUE_BASE}/", reconnect_time=5)
+            sb.uc_gui_click_captcha()  # click Turnstile if present
+            sb.sleep(3)
+
+            # Now navigate to the token endpoint from within the browser context
+            # (or just harvest cookies — the browser already solved the challenge)
+            cookies = sb.driver.get_cookies()
+
+        # Build a curl_cffi session with the browser's cookies and UA
+        sess = cffi_requests.Session(impersonate="chrome131")
+        for c in cookies:
+            sess.cookies.set(
+                c["name"], c["value"],
+                domain=c.get("domain", ".myvue.com"),
+                path=c.get("path", "/"),
+            )
+
+        # Retry the token POST with the browser's clearance
+        r = sess.post(f"{VUE_API}/auth/token", headers=BASE_HEADERS, timeout=30)
+        if r.status_code == 200:
+            token = sess.cookies.get("microservicesToken")
+            if token:
+                print(f"  ✓ token via SeleniumBase fallback")
+                global SESSION
+                SESSION = sess
+                SESSION.headers.update(BASE_HEADERS)
+                return token
+
+        print(f"  · SeleniumBase fallback → HTTP {r.status_code}")
     except Exception as exc:
-        print(f"  · turnstile-curl failed: {exc}")
-        return False
+        print(f"  · SeleniumBase fallback failed: {exc}")
+    return None
 
 
 # ─── Vue API helpers ─────────────────────────────────────────────────────
-def vue_get(path: str, retry_with_turnstile: bool = True) -> Dict[str, Any]:
-    """GET a Vue API path. No token is required for read endpoints."""
+def vue_get(path: str) -> Dict[str, Any]:
     assert SESSION is not None
-    url = f"{VUE_API}{path}"
-    r = SESSION.get(url, headers=BASE_HEADERS, timeout=20)
-
-    if r.status_code == 403 and retry_with_turnstile:
-        if try_turnstile_fallback(url, r):
-            r = SESSION.get(url, headers=BASE_HEADERS, timeout=20)
-
+    r = SESSION.get(f"{VUE_API}{path}", headers=BASE_HEADERS, timeout=20)
     r.raise_for_status()
     return r.json()
 
@@ -210,10 +237,20 @@ def main() -> int:
     print(f"  target film: {title}  (Vue ID {film_id})")
     t_start = time.time()
 
-    print("\n▸ creating HTTP session …")
-    SESSION = make_session()
-    SESSION.headers.update(BASE_HEADERS)
+    # ── Step 1: try fingerprint ladder ────────────────────────────────
+    print("\n▸ acquiring guest token (curl_cffi ladder) …")
+    token = try_curl_cffi_ladder()
 
+    # ── Step 2: SeleniumBase fallback ─────────────────────────────────
+    if not token:
+        print("\n▸ fingerprint ladder exhausted — trying SeleniumBase fallback …")
+        token = try_seleniumbase_fallback()
+
+    if not token:
+        print("✗ Could not acquire guest token. All methods failed.")
+        return 1
+
+    # ── Step 3: proceed with authenticated session ────────────────────
     print("\n▸ fetching Vue cinema directory …")
     cinemas = fetch_all_cinemas()
     print(f"  {len(cinemas)} Vue cinemas")
