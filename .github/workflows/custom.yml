@@ -21,13 +21,16 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  scrape:
+  discover:
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    timeout-minutes: 20
+    outputs:
+      shard_indices: ${{ steps.plan.outputs.shard_indices }}
+      shard_count: ${{ steps.plan.outputs.shard_count }}
     steps:
       - uses: actions/checkout@v4
         with:
-          fetch-depth: 0
+          fetch-depth: 1
 
       - uses: actions/setup-python@v5
         with:
@@ -58,24 +61,206 @@ jobs:
           sudo apt-get update && sudo apt-get install -y xvfb
           python -m patchright install --with-deps chromium || python -m patchright install chromium
 
-      - name: "Run UK scraper (7 UK chains, single pass via Byparr + CinemaGuide UK + ODEON last)"
+      - name: "Discover Indian movies (Byparr Flicks) + CinemaGuide UK showtimes match"
+        id: plan
         env:
           BYPARR_URL: http://localhost:8191/v1
+        run: |
+          set -euo pipefail
+          export TARGET_DATE="${{ inputs.target_date }}"
+          echo "Target date: $TARGET_DATE"
+          mkdir -p data
+          ARGS=(--mode discover --mode-label custom --output data/movies.json)
+          MOVIE_MATCH="${{ inputs.movie_match }}"
+          if [ -n "$MOVIE_MATCH" ]; then
+            ARGS+=(--match "$MOVIE_MATCH")
+          fi
+          if command -v xvfb-run >/dev/null 2>&1; then
+            xvfb-run -a --server-args="-screen 0 1366x768x24" \
+              python main.py "${ARGS[@]}"
+          else
+            python main.py "${ARGS[@]}"
+          fi
+          python - <<'PY'
+          import json, os
+          from pathlib import Path
+          data = json.loads(Path("data/movies.json").read_text(encoding="utf-8"))
+          count = len(data.get("movies") or [])
+          indices = list(range(count))
+          print(f"Planned {count} parallel shard(s): {indices}")
+          with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as fh:
+              fh.write(f"shard_count={count}\n")
+              fh.write(f"shard_indices={json.dumps(indices)}\n")
+          PY
+
+      - name: Upload discovered movie list
+        uses: actions/upload-artifact@v4
+        with:
+          name: movies-list
+          path: data/movies.json
+          retention-days: 1
+
+  shard:
+    needs: discover
+    if: ${{ needs.discover.outputs.shard_count != '0' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      max-parallel: 10
+      matrix:
+        shard: ${{ fromJson(needs.discover.outputs.shard_indices) }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - run: pip install -r requirements.txt
+
+      - name: Download discovered movie list
+        uses: actions/download-artifact@v4
+        with:
+          name: movies-list
+          path: data
+
+      - name: Start Byparr (Camoufox CF bypass)
+        run: |
+          if docker run -d --name byparr --shm-size=1g -p 8191:8191 \
+            -e LOG_LEVEL=INFO \
+            ghcr.io/thephaseless/byparr:latest; then
+            for i in $(seq 1 90); do
+              if curl -sf http://localhost:8191/ >/dev/null 2>&1 || curl -sf http://localhost:8191/docs >/dev/null 2>&1; then
+                echo "✓ Byparr ready"
+                exit 0
+              fi
+              sleep 1
+            done
+            echo "⚠ Byparr did not become ready in time (will fall back to Patchright)"
+            docker logs byparr || true
+          else
+            echo "⚠ Byparr container failed to start (will fall back to Patchright)"
+          fi
+
+      - name: Install Chromium + Xvfb (Patchright fallback + ODEON Turnstile JWT)
+        run: |
+          sudo apt-get update && sudo apt-get install -y xvfb
+          python -m patchright install --with-deps chromium || python -m patchright install chromium
+
+      - name: "Enrich 1 movie per shard (Cineworld + Showcase + Vue via Byparr)"
+        env:
+          BYPARR_URL: http://localhost:8191/v1
+        run: |
+          set +e
+          export TARGET_DATE="${{ inputs.target_date }}"
+          echo "Target date: $TARGET_DATE · shard ${{ matrix.shard }}/${{ needs.discover.outputs.shard_count }}"
+          mkdir -p shards
+          ARGS=(--mode shard --mode-label custom --shard "${{ matrix.shard }}" --total-shards "${{ needs.discover.outputs.shard_count }}" --movies-file data/movies.json --shard-output "shards/shard-${{ matrix.shard }}.json")
+          MAX_ATTEMPTS=2
+          for attempt in $(seq 1 $MAX_ATTEMPTS); do
+            echo "══════════ Shard ${{ matrix.shard }} · Attempt $attempt / $MAX_ATTEMPTS ══════════"
+            if command -v xvfb-run >/dev/null 2>&1; then
+              xvfb-run -a --server-args="-screen 0 1366x768x24" \
+                python main.py "${ARGS[@]}"
+            else
+              python main.py "${ARGS[@]}"
+            fi
+            rc=$?
+            if [ $rc -eq 0 ]; then
+              exit 0
+            fi
+            if [ $attempt -lt $MAX_ATTEMPTS ]; then
+              echo "⚠ Shard exit code $rc — retrying in 15s"
+              sleep 15
+            else
+              echo "✗ Shard failed after $MAX_ATTEMPTS attempts (rc=$rc)"
+              exit $rc
+            fi
+          done
+
+      - name: Upload shard output
+        uses: actions/upload-artifact@v4
+        with:
+          name: shard-${{ matrix.shard }}
+          path: shards/shard-${{ matrix.shard }}.json
+          retention-days: 1
+
+  combine:
+    needs: [discover, shard]
+    if: ${{ always() && needs.discover.result == 'success' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - run: pip install -r requirements.txt
+
+      - name: Download discovered movie list
+        uses: actions/download-artifact@v4
+        with:
+          name: movies-list
+          path: data
+        continue-on-error: true
+
+      - name: Download shard outputs
+        uses: actions/download-artifact@v4
+        with:
+          pattern: shard-*
+          path: shards
+          merge-multiple: true
+        continue-on-error: true
+
+      - name: Start Byparr (Camoufox CF bypass)
+        run: |
+          if docker run -d --name byparr --shm-size=1g -p 8191:8191 \
+            -e LOG_LEVEL=INFO \
+            ghcr.io/thephaseless/byparr:latest; then
+            for i in $(seq 1 90); do
+              if curl -sf http://localhost:8191/ >/dev/null 2>&1 || curl -sf http://localhost:8191/docs >/dev/null 2>&1; then
+                echo "✓ Byparr ready"
+                exit 0
+              fi
+              sleep 1
+            done
+            echo "⚠ Byparr did not become ready in time (will fall back to Patchright)"
+            docker logs byparr || true
+          else
+            echo "⚠ Byparr container failed to start (will fall back to Patchright)"
+          fi
+
+      - name: Install Chromium + Xvfb (Patchright fallback + ODEON Turnstile JWT)
+        run: |
+          sudo apt-get update && sudo apt-get install -y xvfb
+          python -m patchright install --with-deps chromium || python -m patchright install chromium
+
+      - name: "Combine shards + The Light/Reel/Omniplex + ODEON UK last"
+        env:
           ODEON_JWT_FILE: data/jwttoken.json
+          BYPARR_URL: http://localhost:8191/v1
           ODEON_UK_OCAPI_TOKEN: ${{ secrets.ODEON_UK_OCAPI_TOKEN }}
         run: |
           set +e
           export TARGET_DATE="${{ inputs.target_date }}"
           echo "Target date: $TARGET_DATE"
-          mkdir -p data/advance
-          ARGS=(--mode full --mode-label custom --output data/advance --merge-from "data/advance")
+          mkdir -p data/advance shards
+          ls -la shards/ || true
+          ARGS=(--mode combine --mode-label custom --shards-glob "shards/shard-*.json" --output data/advance --merge-from "data/advance")
           MOVIE_MATCH="${{ inputs.movie_match }}"
           if [ -n "$MOVIE_MATCH" ]; then
-            ARGS+=(--match "$MOVIE_MATCH" --output-filter-match "$MOVIE_MATCH")
+            ARGS+=(--output-filter-match "$MOVIE_MATCH")
           fi
           MAX_ATTEMPTS=3
           for attempt in $(seq 1 $MAX_ATTEMPTS); do
-            echo "══════════ Attempt $attempt / $MAX_ATTEMPTS — custom ($TARGET_DATE) ══════════"
+            echo "══════════ Combine · Attempt $attempt / $MAX_ATTEMPTS — custom ($TARGET_DATE) ══════════"
             if command -v xvfb-run >/dev/null 2>&1; then
               xvfb-run -a --server-args="-screen 0 1366x768x24" \
                 python main.py "${ARGS[@]}"
@@ -107,7 +292,6 @@ jobs:
                 ;;
             esac
           done
-
       - name: Commit final output
         run: |
           set -euo pipefail
