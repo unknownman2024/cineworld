@@ -9,7 +9,7 @@ on:
 jobs:
   scrape:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 45
 
     steps:
       - name: Checkout
@@ -25,15 +25,21 @@ jobs:
         run: |
           python -m pip install --upgrade pip
           pip install 'curl_cffi>=0.8.0'
-          # Optional Turnstile fallback — only needed if a 403 appears:
-          # pip install turnstile-curl
+          pip install seleniumbase
+
+      - name: Install Chrome (for SeleniumBase fallback)
+        run: |
+          if ! which google-chrome; then
+            sudo apt-get update -qq
+            sudo apt-get install -y -qq google-chrome-stable
+          fi
 
       - name: Run vue.py
         env:
           TARGET_DATE: "2026-12-24"
           TARGET_TITLE: "King"
           TARGET_FILM_ID: "HO00020262"
-          # PEAK_API_KEY: ${{ secrets.PEAK_API_KEY }}   # uncomment if using fallback
+          USE_SELENIUMBASE_FALLBACK: "1"
         run: python vue.py
 
       - name: Upload results
