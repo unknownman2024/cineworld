@@ -2,27 +2,27 @@
   "HO00011697": {
     "movieName": "Athimanoharam (Malayalam, Eng Sub)",
     "slug": "athimanoharam",
-    "totalShows": 78,
-    "totalSeats": 7498,
-    "totalSold": 1294,
+    "totalShows": 80,
+    "totalSeats": 7998,
+    "totalSold": 1618,
     "days": {
       "2026-12-25": {
-        "shows": 19,
-        "seats": 2010,
-        "sold": 424,
-        "occupancy": 21.094527363184078
+        "shows": 20,
+        "seats": 2260,
+        "sold": 573,
+        "occupancy": 25.353982300884958
       },
       "2026-12-24": {
-        "shows": 16,
-        "seats": 1590,
-        "sold": 457,
-        "occupancy": 28.742138364779873
+        "shows": 17,
+        "seats": 1840,
+        "sold": 605,
+        "occupancy": 32.880434782608695
       },
       "2026-12-27": {
         "shows": 4,
         "seats": 371,
-        "sold": 101,
-        "occupancy": 27.22371967654987
+        "sold": 119,
+        "occupancy": 32.075471698113205
       },
       "2026-12-26": {
         "shows": 5,
@@ -30,17 +30,11 @@
         "sold": 175,
         "occupancy": 39.863325740318906
       },
-      "2026-12-28": {
-        "shows": 5,
-        "seats": 431,
-        "sold": 45,
-        "occupancy": 10.440835266821345
-      },
       "2026-12-29": {
         "shows": 4,
         "seats": 359,
-        "sold": 76,
-        "occupancy": 21.16991643454039
+        "sold": 79,
+        "occupancy": 22.00557103064067
       },
       "2026-12-30": {
         "shows": 4,
@@ -48,23 +42,29 @@
         "sold": 12,
         "occupancy": 3.1088082901554404
       },
-      "2027-01-01": {
-        "shows": 3,
-        "seats": 284,
-        "sold": 0,
-        "occupancy": 0.0
-      },
       "2026-12-31": {
         "shows": 3,
         "seats": 208,
         "sold": 0,
         "occupancy": 0.0
       },
+      "2027-01-01": {
+        "shows": 3,
+        "seats": 284,
+        "sold": 0,
+        "occupancy": 0.0
+      },
+      "2026-12-28": {
+        "shows": 5,
+        "seats": 431,
+        "sold": 47,
+        "occupancy": 10.904872389791183
+      },
       "2027-01-02": {
         "shows": 3,
         "seats": 284,
-        "sold": 4,
-        "occupancy": 1.4084507042253522
+        "sold": 8,
+        "occupancy": 2.8169014084507045
       },
       "2027-01-03": {
         "shows": 3,
@@ -72,13 +72,13 @@
         "sold": 0,
         "occupancy": 0.0
       },
-      "2027-01-04": {
+      "2027-01-05": {
         "shows": 3,
         "seats": 284,
         "sold": 0,
         "occupancy": 0.0
       },
-      "2027-01-05": {
+      "2027-01-04": {
         "shows": 3,
         "seats": 284,
         "sold": 0,
@@ -91,100 +91,100 @@
         "occupancy": 0.0
       }
     },
-    "occupancy": 17.25793544945319
+    "occupancy": 20.230057514378593
   },
   "HO00011253": {
     "movieName": "King (Hindi, Eng Sub)",
     "slug": "king-hindi",
-    "totalShows": 977,
-    "totalSeats": 107622,
-    "totalSold": 17149,
+    "totalShows": 1027,
+    "totalSeats": 112993,
+    "totalSold": 19341,
     "days": {
       "2026-12-24": {
-        "shows": 125,
-        "seats": 14079,
-        "sold": 6784,
-        "occupancy": 48.18524042900774
+        "shows": 126,
+        "seats": 14208,
+        "sold": 7620,
+        "occupancy": 53.63175675675676
+      },
+      "2026-12-25": {
+        "shows": 157,
+        "seats": 18096,
+        "sold": 5300,
+        "occupancy": 29.288240495137046
       },
       "2026-12-26": {
         "shows": 91,
         "seats": 10109,
-        "sold": 2042,
-        "occupancy": 20.199821940844792
-      },
-      "2026-12-25": {
-        "shows": 153,
-        "seats": 17839,
-        "sold": 4693,
-        "occupancy": 26.307528448904087
+        "sold": 2338,
+        "occupancy": 23.127905826491247
       },
       "2026-12-27": {
         "shows": 89,
         "seats": 9774,
-        "sold": 1530,
-        "occupancy": 15.65377532228361
+        "sold": 1716,
+        "occupancy": 17.556783302639655
       },
       "2026-12-28": {
         "shows": 84,
         "seats": 9329,
-        "sold": 787,
-        "occupancy": 8.436059599099583
+        "sold": 887,
+        "occupancy": 9.50798585057348
       },
       "2026-12-29": {
         "shows": 85,
         "seats": 9378,
-        "sold": 1051,
-        "occupancy": 11.207080400938366
+        "sold": 1201,
+        "occupancy": 12.806568564725954
       },
       "2026-12-30": {
         "shows": 82,
         "seats": 9196,
-        "sold": 236,
-        "occupancy": 2.566333188342758
+        "sold": 248,
+        "occupancy": 2.6968247063940844
       },
       "2026-12-31": {
-        "shows": 39,
-        "seats": 4105,
+        "shows": 51,
+        "seats": 5326,
         "sold": 9,
-        "occupancy": 0.21924482338611448
+        "occupancy": 0.16898235073225684
       },
       "2027-01-01": {
-        "shows": 38,
-        "seats": 3969,
-        "sold": 0,
-        "occupancy": 0.0
+        "shows": 43,
+        "seats": 4513,
+        "sold": 5,
+        "occupancy": 0.11079104808331486
       },
       "2027-01-02": {
-        "shows": 38,
-        "seats": 3955,
+        "shows": 44,
+        "seats": 4650,
         "sold": 0,
         "occupancy": 0.0
       },
       "2027-01-03": {
-        "shows": 37,
-        "seats": 3902,
+        "shows": 43,
+        "seats": 4597,
         "sold": 4,
-        "occupancy": 0.10251153254741158
+        "occupancy": 0.08701326952360235
       },
       "2027-01-04": {
-        "shows": 39,
-        "seats": 3990,
+        "shows": 44,
+        "seats": 4534,
         "sold": 0,
         "occupancy": 0.0
       },
       "2027-01-05": {
-        "shows": 38,
-        "seats": 3965,
+        "shows": 43,
+        "seats": 4509,
         "sold": 13,
-        "occupancy": 0.32786885245901637
+        "occupancy": 0.28831226436016855
       },
       "2027-01-06": {
-        "shows": 39,
-        "seats": 4032,
+        "shows": 45,
+        "seats": 4774,
         "sold": 0,
         "occupancy": 0.0
       }
     },
-    "occupancy": 15.934474363977625
+    "occupancy": 17.1169895480251
   }
 }
