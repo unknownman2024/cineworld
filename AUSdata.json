@@ -4,67 +4,61 @@
     "slug": "athimanoharam",
     "totalShows": 81,
     "totalSeats": 8098,
-    "totalSold": 1684,
+    "totalSold": 1858,
     "days": {
-      "2026-12-25": {
-        "shows": 21,
-        "seats": 2360,
-        "sold": 599,
-        "occupancy": 25.38135593220339
+      "2026-12-24": {
+        "shows": 17,
+        "seats": 1840,
+        "sold": 724,
+        "occupancy": 39.34782608695652
       },
       "2026-12-27": {
         "shows": 4,
         "seats": 371,
-        "sold": 127,
-        "occupancy": 34.23180592991914
-      },
-      "2026-12-24": {
-        "shows": 17,
-        "seats": 1840,
-        "sold": 631,
-        "occupancy": 34.29347826086956
+        "sold": 131,
+        "occupancy": 35.309973045822105
       },
       "2026-12-26": {
         "shows": 5,
         "seats": 439,
-        "sold": 175,
-        "occupancy": 39.863325740318906
+        "sold": 178,
+        "occupancy": 40.546697038724375
       },
-      "2026-12-28": {
-        "shows": 5,
-        "seats": 431,
-        "sold": 49,
-        "occupancy": 11.36890951276102
-      },
-      "2026-12-30": {
-        "shows": 4,
-        "seats": 386,
-        "sold": 12,
-        "occupancy": 3.1088082901554404
+      "2026-12-25": {
+        "shows": 21,
+        "seats": 2360,
+        "sold": 652,
+        "occupancy": 27.627118644067792
       },
       "2026-12-29": {
         "shows": 4,
         "seats": 359,
-        "sold": 83,
-        "occupancy": 23.119777158774372
+        "sold": 85,
+        "occupancy": 23.676880222841227
+      },
+      "2026-12-28": {
+        "shows": 5,
+        "seats": 431,
+        "sold": 53,
+        "occupancy": 12.296983758700696
+      },
+      "2026-12-30": {
+        "shows": 4,
+        "seats": 386,
+        "sold": 16,
+        "occupancy": 4.145077720207254
       },
       "2026-12-31": {
         "shows": 3,
         "seats": 208,
-        "sold": 0,
-        "occupancy": 0.0
+        "sold": 6,
+        "occupancy": 2.8846153846153846
       },
       "2027-01-01": {
         "shows": 3,
         "seats": 284,
-        "sold": 0,
-        "occupancy": 0.0
-      },
-      "2027-01-03": {
-        "shows": 3,
-        "seats": 284,
-        "sold": 0,
-        "occupancy": 0.0
+        "sold": 5,
+        "occupancy": 1.7605633802816902
       },
       "2027-01-02": {
         "shows": 3,
@@ -78,6 +72,12 @@
         "sold": 0,
         "occupancy": 0.0
       },
+      "2027-01-03": {
+        "shows": 3,
+        "seats": 284,
+        "sold": 0,
+        "occupancy": 0.0
+      },
       "2027-01-05": {
         "shows": 3,
         "seats": 284,
@@ -91,80 +91,80 @@
         "occupancy": 0.0
       }
     },
-    "occupancy": 20.795258088416894
+    "occupancy": 22.943936774512224
   },
   "HO00011253": {
     "movieName": "King (Hindi, Eng Sub)",
     "slug": "king-hindi",
-    "totalShows": 1025,
-    "totalSeats": 112874,
-    "totalSold": 19928,
+    "totalShows": 1013,
+    "totalSeats": 112005,
+    "totalSold": 21597,
     "days": {
       "2026-12-24": {
-        "shows": 127,
-        "seats": 14305,
-        "sold": 7877,
-        "occupancy": 55.06466270534778
+        "shows": 128,
+        "seats": 14420,
+        "sold": 8678,
+        "occupancy": 60.18030513176144
       },
       "2026-12-25": {
-        "shows": 157,
-        "seats": 18096,
-        "sold": 5475,
-        "occupancy": 30.2553050397878
+        "shows": 158,
+        "seats": 18253,
+        "sold": 5969,
+        "occupancy": 32.7014737303457
       },
       "2026-12-26": {
-        "shows": 91,
-        "seats": 10109,
-        "sold": 2395,
-        "occupancy": 23.691759817983975
+        "shows": 90,
+        "seats": 10020,
+        "sold": 2567,
+        "occupancy": 25.6187624750499
       },
       "2026-12-27": {
         "shows": 88,
-        "seats": 9702,
-        "sold": 1746,
-        "occupancy": 17.996289424860855
+        "seats": 9685,
+        "sold": 1810,
+        "occupancy": 18.68869385647909
       },
       "2026-12-28": {
-        "shows": 84,
-        "seats": 9329,
-        "sold": 908,
-        "occupancy": 9.733090363382999
+        "shows": 83,
+        "seats": 9240,
+        "sold": 965,
+        "occupancy": 10.443722943722944
       },
       "2026-12-29": {
         "shows": 84,
-        "seats": 9306,
-        "sold": 1239,
-        "occupancy": 13.313990973565442
+        "seats": 9289,
+        "sold": 1301,
+        "occupancy": 14.005813327591776
       },
       "2026-12-30": {
         "shows": 81,
-        "seats": 9124,
-        "sold": 248,
-        "occupancy": 2.7181060938185007
+        "seats": 9107,
+        "sold": 265,
+        "occupancy": 2.909849566267706
       },
       "2026-12-31": {
-        "shows": 51,
-        "seats": 5326,
+        "shows": 49,
+        "seats": 5174,
         "sold": 13,
-        "occupancy": 0.244085617724371
+        "occupancy": 0.25125628140703515
       },
       "2027-01-01": {
-        "shows": 43,
-        "seats": 4513,
-        "sold": 8,
-        "occupancy": 0.17726567693330378
+        "shows": 41,
+        "seats": 4361,
+        "sold": 10,
+        "occupancy": 0.2293052052281587
       },
       "2027-01-02": {
-        "shows": 44,
-        "seats": 4650,
+        "shows": 42,
+        "seats": 4498,
         "sold": 2,
-        "occupancy": 0.043010752688172046
+        "occupancy": 0.044464206313917294
       },
       "2027-01-03": {
-        "shows": 43,
-        "seats": 4597,
+        "shows": 41,
+        "seats": 4445,
         "sold": 4,
-        "occupancy": 0.08701326952360235
+        "occupancy": 0.08998875140607424
       },
       "2027-01-04": {
         "shows": 44,
@@ -173,18 +173,18 @@
         "occupancy": 0.0
       },
       "2027-01-05": {
-        "shows": 43,
-        "seats": 4509,
+        "shows": 41,
+        "seats": 4357,
         "sold": 13,
-        "occupancy": 0.28831226436016855
+        "occupancy": 0.2983704383750287
       },
       "2027-01-06": {
-        "shows": 45,
-        "seats": 4774,
+        "shows": 43,
+        "seats": 4622,
         "sold": 0,
         "occupancy": 0.0
       }
     },
-    "occupancy": 17.655084430426847
+    "occupancy": 19.28217490290612
   }
 }
