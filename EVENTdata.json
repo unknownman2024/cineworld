@@ -8,42 +8,42 @@
     "rating": "MA15+",
     "releaseDate": "2026-12-24",
     "window": [
-      "2026-12-24",
       "2026-12-25",
-      "2026-12-26"
+      "2026-12-26",
+      "2026-12-27"
     ],
-    "totalShows": 141,
-    "totalSeats": 27634,
-    "totalSold": 6613,
-    "totalAvailable": 20279,
-    "totalGross": 184874.0,
+    "totalShows": 167,
+    "totalSeats": 32748,
+    "totalSold": 5457,
+    "totalAvailable": 26407,
+    "totalGross": 154488.0,
     "days": {
-      "2026-12-24": {
-        "shows": 44,
-        "seats": 8651,
-        "sold": 3447,
-        "available": 4975,
-        "gross": 93959.0,
-        "occupancy": 39.84510461218356
-      },
       "2026-12-25": {
         "shows": 27,
         "seats": 5333,
-        "sold": 1545,
-        "available": 3643,
-        "gross": 43948.0,
-        "occupancy": 28.97056066004125
+        "sold": 2274,
+        "available": 2916,
+        "gross": 63925.0,
+        "occupancy": 42.64016501031315
       },
       "2026-12-26": {
         "shows": 70,
-        "seats": 13650,
-        "sold": 1621,
-        "available": 11661,
-        "gross": 46967.0,
-        "occupancy": 11.875457875457876
+        "seats": 13649,
+        "sold": 1893,
+        "available": 11387,
+        "gross": 54487.0,
+        "occupancy": 13.869147922924757
+      },
+      "2026-12-27": {
+        "shows": 70,
+        "seats": 13766,
+        "sold": 1290,
+        "available": 12104,
+        "gross": 36076.0,
+        "occupancy": 9.370913845706815
       }
     },
-    "occupancy": 23.930665122674966
+    "occupancy": 16.663613045071454
   },
   "21756": {
     "movieName": "Athimanoharam",
@@ -54,42 +54,42 @@
     "rating": "MA15+",
     "releaseDate": "2026-12-24",
     "window": [
-      "2026-12-24",
       "2026-12-25",
-      "2026-12-26"
+      "2026-12-26",
+      "2026-12-27"
     ],
-    "totalShows": 50,
-    "totalSeats": 9135,
-    "totalSold": 2080,
-    "totalAvailable": 6806,
-    "totalGross": 51968.0,
+    "totalShows": 48,
+    "totalSeats": 9268,
+    "totalSold": 1593,
+    "totalAvailable": 7432,
+    "totalGross": 39827.0,
     "days": {
-      "2026-12-24": {
-        "shows": 21,
-        "seats": 3821,
-        "sold": 1220,
-        "available": 2496,
-        "gross": 30254.0,
-        "occupancy": 31.92881444647998
-      },
       "2026-12-25": {
         "shows": 12,
         "seats": 1786,
-        "sold": 544,
-        "available": 1185,
-        "gross": 13821.0,
-        "occupancy": 30.45912653975364
+        "sold": 793,
+        "available": 936,
+        "gross": 20164.0,
+        "occupancy": 44.400895856662935
       },
       "2026-12-26": {
         "shows": 17,
         "seats": 3528,
-        "sold": 316,
-        "available": 3125,
-        "gross": 7893.0,
-        "occupancy": 8.956916099773244
+        "sold": 450,
+        "available": 2991,
+        "gross": 11298.0,
+        "occupancy": 12.755102040816327
+      },
+      "2026-12-27": {
+        "shows": 19,
+        "seats": 3954,
+        "sold": 350,
+        "available": 3505,
+        "gross": 8365.0,
+        "occupancy": 8.851795649974708
       }
     },
-    "occupancy": 22.769567597153802
+    "occupancy": 17.18817436340095
   },
   "21797": {
     "movieName": "Dada",
@@ -100,33 +100,25 @@
     "rating": "MA15+",
     "releaseDate": "2026-12-24",
     "window": [
-      "2026-12-24",
       "2026-12-25",
-      "2026-12-26"
+      "2026-12-26",
+      "2026-12-27"
     ],
-    "totalShows": 18,
-    "totalSeats": 3482,
-    "totalSold": 637,
-    "totalAvailable": 2753,
-    "totalGross": 16163.0,
+    "totalShows": 8,
+    "totalSeats": 1568,
+    "totalSold": 191,
+    "totalAvailable": 1344,
+    "totalGross": 4894.0,
     "days": {
-      "2026-12-24": {
-        "shows": 10,
-        "seats": 1914,
-        "sold": 468,
-        "available": 1387,
-        "gross": 11836.0,
-        "occupancy": 24.45141065830721
-      },
       "2026-12-25": {
         "shows": 8,
         "seats": 1568,
-        "sold": 169,
-        "available": 1366,
-        "gross": 4327.0,
-        "occupancy": 10.778061224489797
+        "sold": 191,
+        "available": 1344,
+        "gross": 4894.0,
+        "occupancy": 12.181122448979592
       }
     },
-    "occupancy": 18.29408385985066
+    "occupancy": 12.181122448979592
   }
 }
