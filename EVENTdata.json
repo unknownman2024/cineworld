@@ -12,38 +12,38 @@
       "2026-12-28",
       "2026-12-29"
     ],
-    "totalShows": 205,
-    "totalSeats": 40161,
-    "totalSold": 6274,
-    "totalAvailable": 32799,
-    "totalGross": 174313.0,
+    "totalShows": 149,
+    "totalSeats": 29092,
+    "totalSold": 3856,
+    "totalAvailable": 24441,
+    "totalGross": 108208.0,
     "days": {
-      "2026-12-27": {
-        "shows": 58,
-        "seats": 11444,
-        "sold": 3025,
-        "available": 8110,
-        "gross": 82549.0,
-        "occupancy": 26.43306536176162
-      },
       "2026-12-28": {
         "shows": 75,
         "seats": 14618,
-        "sold": 1219,
-        "available": 12999,
-        "gross": 35033.0,
-        "occupancy": 8.339034067587905
+        "sold": 1551,
+        "available": 12667,
+        "gross": 44033.0,
+        "occupancy": 10.610206594609386
+      },
+      "2026-12-27": {
+        "shows": 2,
+        "seats": 375,
+        "sold": 88,
+        "available": 271,
+        "gross": 2447.0,
+        "occupancy": 23.466666666666665
       },
       "2026-12-29": {
         "shows": 72,
         "seats": 14099,
-        "sold": 2030,
-        "available": 11690,
-        "gross": 56731.0,
-        "occupancy": 14.398184268387828
+        "sold": 2217,
+        "available": 11503,
+        "gross": 61728.0,
+        "occupancy": 15.72451946946592
       }
     },
-    "occupancy": 15.622120963123429
+    "occupancy": 13.254502956139143
   },
   "21756": {
     "movieName": "Athimanoharam",
@@ -58,37 +58,37 @@
       "2026-12-28",
       "2026-12-29"
     ],
-    "totalShows": 56,
-    "totalSeats": 11367,
-    "totalSold": 2059,
-    "totalAvailable": 9024,
-    "totalGross": 49395.0,
+    "totalShows": 38,
+    "totalSeats": 7754,
+    "totalSold": 1184,
+    "totalAvailable": 6376,
+    "totalGross": 29112.0,
     "days": {
       "2026-12-27": {
-        "shows": 19,
-        "seats": 3828,
-        "sold": 1037,
-        "available": 2693,
-        "gross": 24345.0,
-        "occupancy": 27.089864158829673
+        "shows": 1,
+        "seats": 215,
+        "sold": 72,
+        "available": 135,
+        "gross": 1944.0,
+        "occupancy": 33.48837209302326
       },
       "2026-12-28": {
         "shows": 19,
         "seats": 3787,
-        "sold": 435,
-        "available": 3259,
-        "gross": 11063.0,
-        "occupancy": 11.486664906258252
+        "sold": 457,
+        "available": 3237,
+        "gross": 11633.0,
+        "occupancy": 12.067599683126486
       },
       "2026-12-29": {
         "shows": 18,
         "seats": 3752,
-        "sold": 587,
-        "available": 3072,
-        "gross": 13987.0,
-        "occupancy": 15.644989339019189
+        "sold": 655,
+        "available": 3004,
+        "gross": 15535.0,
+        "occupancy": 17.457356076759062
       }
     },
-    "occupancy": 18.113838303862057
+    "occupancy": 15.269538302811453
   }
 }
