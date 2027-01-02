@@ -8,42 +8,42 @@
     "rating": "MA15+",
     "releaseDate": "2026-12-24",
     "window": [
-      "2027-01-02",
       "2027-01-03",
-      "2027-01-04"
+      "2027-01-04",
+      "2027-01-05"
     ],
-    "totalShows": 115,
-    "totalSeats": 21473,
-    "totalSold": 1153,
-    "totalAvailable": 19749,
-    "totalGross": 29647.0,
+    "totalShows": 117,
+    "totalSeats": 22251,
+    "totalSold": 1013,
+    "totalAvailable": 20662,
+    "totalGross": 25855.0,
     "days": {
-      "2027-01-02": {
-        "shows": 36,
-        "seats": 6655,
-        "sold": 602,
-        "available": 5871,
-        "gross": 16080.0,
-        "occupancy": 9.045830202854996
-      },
       "2027-01-03": {
-        "shows": 40,
-        "seats": 7382,
-        "sold": 328,
-        "available": 6863,
-        "gross": 8273.0,
-        "occupancy": 4.443240314277974
+        "shows": 39,
+        "seats": 7257,
+        "sold": 394,
+        "available": 6677,
+        "gross": 10076.0,
+        "occupancy": 5.429240733085297
       },
       "2027-01-04": {
-        "shows": 39,
-        "seats": 7436,
-        "sold": 223,
-        "available": 7015,
-        "gross": 5294.0,
-        "occupancy": 2.9989241527703063
+        "shows": 38,
+        "seats": 7311,
+        "sold": 229,
+        "available": 6889,
+        "gross": 5438.0,
+        "occupancy": 3.132266447818356
+      },
+      "2027-01-05": {
+        "shows": 40,
+        "seats": 7683,
+        "sold": 390,
+        "available": 7096,
+        "gross": 10341.0,
+        "occupancy": 5.0761421319796955
       }
     },
-    "occupancy": 5.369533833185861
+    "occupancy": 4.552604377331356
   },
   "21717": {
     "movieName": "Irandu Vaanam",
@@ -54,42 +54,42 @@
     "rating": "M",
     "releaseDate": "2026-12-31",
     "window": [
-      "2027-01-02",
       "2027-01-03",
-      "2027-01-04"
+      "2027-01-04",
+      "2027-01-05"
     ],
-    "totalShows": 51,
-    "totalSeats": 11361,
-    "totalSold": 3587,
-    "totalAvailable": 7497,
-    "totalGross": 89870.0,
+    "totalShows": 49,
+    "totalSeats": 10540,
+    "totalSold": 2383,
+    "totalAvailable": 7892,
+    "totalGross": 60971.0,
     "days": {
-      "2027-01-02": {
-        "shows": 18,
-        "seats": 3941,
-        "sold": 2190,
-        "available": 1655,
-        "gross": 54678.0,
-        "occupancy": 55.569652372494296
-      },
       "2027-01-03": {
         "shows": 17,
-        "seats": 3920,
-        "sold": 1003,
-        "available": 2825,
-        "gross": 25251.0,
-        "occupancy": 25.58673469387755
+        "seats": 3919,
+        "sold": 1306,
+        "available": 2521,
+        "gross": 33643.0,
+        "occupancy": 33.32482776218423
       },
       "2027-01-04": {
         "shows": 16,
         "seats": 3500,
-        "sold": 394,
-        "available": 3017,
-        "gross": 9941.0,
-        "occupancy": 11.257142857142858
+        "sold": 456,
+        "available": 2955,
+        "gross": 11618.0,
+        "occupancy": 13.028571428571428
+      },
+      "2027-01-05": {
+        "shows": 16,
+        "seats": 3121,
+        "sold": 621,
+        "available": 2416,
+        "gross": 15710.0,
+        "occupancy": 19.897468760012814
       }
     },
-    "occupancy": 31.572924918581112
+    "occupancy": 22.60910815939279
   },
   "21756": {
     "movieName": "Athimanoharam",
@@ -100,31 +100,23 @@
     "rating": "MA15+",
     "releaseDate": "2026-12-24",
     "window": [
-      "2027-01-02",
       "2027-01-03",
-      "2027-01-04"
+      "2027-01-04",
+      "2027-01-05"
     ],
-    "totalShows": 29,
-    "totalSeats": 5823,
-    "totalSold": 269,
-    "totalAvailable": 5392,
-    "totalGross": 5993.0,
+    "totalShows": 31,
+    "totalSeats": 6128,
+    "totalSold": 284,
+    "totalAvailable": 5672,
+    "totalGross": 6307.0,
     "days": {
-      "2027-01-02": {
-        "shows": 9,
-        "seats": 1811,
-        "sold": 103,
-        "available": 1656,
-        "gross": 2354.0,
-        "occupancy": 5.687465488680287
-      },
       "2027-01-03": {
         "shows": 11,
         "seats": 2113,
-        "sold": 87,
-        "available": 1966,
-        "gross": 1898.0,
-        "occupancy": 4.117368670137245
+        "sold": 95,
+        "available": 1958,
+        "gross": 2064.0,
+        "occupancy": 4.4959772834831995
       },
       "2027-01-04": {
         "shows": 9,
@@ -133,9 +125,17 @@
         "available": 1770,
         "gross": 1741.0,
         "occupancy": 4.160084254870985
+      },
+      "2027-01-05": {
+        "shows": 11,
+        "seats": 2116,
+        "sold": 110,
+        "available": 1944,
+        "gross": 2502.0,
+        "occupancy": 5.198487712665406
       }
     },
-    "occupancy": 4.619611883908639
+    "occupancy": 4.634464751958225
   },
   "21715": {
     "movieName": "Mysaa",
@@ -146,24 +146,16 @@
     "rating": "MA15+",
     "releaseDate": "2027-01-01",
     "window": [
-      "2027-01-02",
       "2027-01-03",
-      "2027-01-04"
+      "2027-01-04",
+      "2027-01-05"
     ],
-    "totalShows": 9,
-    "totalSeats": 1033,
-    "totalSold": 48,
-    "totalAvailable": 938,
-    "totalGross": 1169.0,
+    "totalShows": 10,
+    "totalSeats": 1515,
+    "totalSold": 68,
+    "totalAvailable": 1392,
+    "totalGross": 1649.0,
     "days": {
-      "2027-01-02": {
-        "shows": 2,
-        "seats": 247,
-        "sold": 17,
-        "available": 219,
-        "gross": 416.0,
-        "occupancy": 6.882591093117409
-      },
       "2027-01-03": {
         "shows": 3,
         "seats": 329,
@@ -179,8 +171,16 @@
         "available": 418,
         "gross": 489.0,
         "occupancy": 4.3763676148796495
+      },
+      "2027-01-05": {
+        "shows": 3,
+        "seats": 729,
+        "sold": 37,
+        "available": 673,
+        "gross": 896.0,
+        "occupancy": 5.075445816186557
       }
     },
-    "occupancy": 4.646660212971927
+    "occupancy": 4.488448844884489
   }
 }
